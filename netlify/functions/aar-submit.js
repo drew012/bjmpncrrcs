@@ -1,106 +1,74 @@
-const mssql = require('mssql');
+const { createClient } = require('@supabase/supabase-js');
 
-const dbConfig = {
-  user: process.env.DB_USER,
-  password: process.env.DB_PASSWORD,
-  server: process.env.DB_SERVER, // rjdrew06-63682.portmap.host
-  port: parseInt(process.env.DB_PORT, 10) || 63682,
-  database: process.env.DB_NAME, // BJMP_NCR_DB
-  options: {
-    encrypt: false,
-    trustServerCertificate: true,
-    connectTimeout: 15000 // 15s connection timeout
-  },
-  pool: {
-    max: 10,
-    min: 0,
-    idleTimeoutMillis: 30000
-  }
-};
-
-// Global pool connection cache for Netlify warm starts
-let poolPromise;
+// Initialize Supabase client
+const supabase = createClient(
+    'https://ibdeplhebknhyidqywns.supabase.co',
+    'sb_publishable_158pAO69sV1qQ9kOgl7NTg_rKlU-V5F'
+);
 
 exports.handler = async (event) => {
-  if (event.httpMethod !== 'POST') {
-    return {
-      statusCode: 405,
-      body: JSON.stringify({ success: false, message: 'Method Not Allowed' })
-    };
-  }
-
-  try {
-    const body = JSON.parse(event.body || '{}');
-    const {
-      jailSelections,
-      valuesFocus,
-      activityDate,
-      senderName,
-      fileName,
-      fileData
-    } = body;
-
-    if (!activityDate || !senderName) {
-      return {
-        statusCode: 400,
-        body: JSON.stringify({ success: false, message: 'Activity date and sender name are required.' })
-      };
+    if (event.httpMethod !== 'POST') {
+        return {
+            statusCode: 405,
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ success: false, message: 'Method Not Allowed' })
+        };
     }
 
-    // Convert Base64 data string to Buffer safely
-    let fileBuffer = null;
-    if (fileData) {
-      const cleanBase64 = fileData.includes(',') ? fileData.split(',')[1] : fileData;
-      fileBuffer = Buffer.from(cleanBase64, 'base64');
+    try {
+        const body = JSON.parse(event.body || '{}');
+        const {
+            jailSelections,
+            valuesFocus,
+            activityDate,
+            senderName,
+            fileName,
+            fileData
+        } = body;
+
+        if (!activityDate || !senderName) {
+            return {
+                statusCode: 400,
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ success: false, message: 'Activity date and sender name are required.' })
+            };
+        }
+
+        
+        const { data, error } = await supabase
+            .from('aar_submissions')
+            .insert([
+                {
+                    jail_selections: jailSelections || '',
+                    values_focus: valuesFocus || '',
+                    activity_date: activityDate,
+                    sender_name: senderName,
+                    file_name: fileName || '',
+                    file_data: fileData || null
+                }
+            ]);
+
+        if (error) {
+            console.error('Supabase insert error:', error);
+            return {
+                statusCode: 500,
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ success: false, message: error.message })
+            };
+        }
+
+        return {
+            statusCode: 200,
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ success: true, message: 'AAR submitted successfully.' })
+        };
+
+    } catch (error) {
+        console.error('Server error:', error);
+        return {
+            statusCode: 500,
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ success: false, message: error.message })
+        };
     }
-
-    // Reuse pool connection if existing
-    if (!poolPromise) {
-      poolPromise = mssql.connect(dbConfig);
-    }
-    const pool = await poolPromise;
-
-    await pool.request()
-      .input('JailSelections', mssql.NVarChar(mssql.MAX), jailSelections || '')
-      .input('ValuesFocus', mssql.NVarChar(mssql.MAX), valuesFocus || '')
-      .input('ActivityDate', mssql.Date, activityDate)
-      .input('SenderName', mssql.NVarChar(200), senderName)
-      .input('FileName', mssql.NVarChar(255), fileName || '')
-      .input('FileData', mssql.VarBinary(mssql.MAX), fileBuffer)
-      .query(`
-        INSERT INTO AAR_Submissions (
-          JailSelections,
-          ValuesFocus,
-          ActivityDate,
-          SenderName,
-          FileName,
-          FileData,
-          SubmittedAt
-        )
-        VALUES (
-          @JailSelections,
-          @ValuesFocus,
-          @ActivityDate,
-          @SenderName,
-          @FileName,
-          @FileData,
-          GETDATE()
-        )
-      `);
-
-    return {
-      statusCode: 200,
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ success: true, message: 'AAR submitted successfully.' })
-    };
-
-  } catch (error) {
-    // Reset pool on connection error so it can retry next call
-    poolPromise = null;
-    return {
-      statusCode: 500,
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ success: false, message: error.message })
-    };
-  }
 };

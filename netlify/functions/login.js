@@ -1,20 +1,13 @@
-const mssql = require('mssql');
+const { createClient } = require('@supabase/supabase-js');
 
-const dbConfig = {
-  user: process.env.DB_USER,
-  password: process.env.DB_PASSWORD,
-  server: process.env.DB_SERVER, // rjdrew06-63682.portmap.host
-  port: parseInt(process.env.DB_PORT, 10) || 63682,
-  database: process.env.DB_NAME,
-  options: {
-    encrypt: false,
-    trustServerCertificate: true,
-    connectTimeout: 30000 // Increases timeout limit to 30 seconds
-  }
-};
+
+const supabase = createClient(
+    'https://ibdeplhebknhyidqywns.supabase.co',
+    'sb_publishable_158pAO69sV1qQ9kOgl7NTg_rKlU-V5F'
+);
 
 exports.handler = async (event, context) => {
-    // Restrict request method to POST
+    
     if (event.httpMethod !== 'POST') {
         return { 
             statusCode: 405, 
@@ -23,37 +16,57 @@ exports.handler = async (event, context) => {
     }
 
     try {
-        const { username, password } = JSON.parse(event.body);
+        const body = JSON.parse(event.body || '{}');
+        const username = body.username ? body.username.trim() : '';
+        const password = body.password || '';
 
-        // Connect to SQL Server
-        let pool = await mssql.connect(dbConfig);
+        if (!username || !password) {
+            return {
+                statusCode: 400,
+                body: JSON.stringify({ success: false, message: 'Username and password are required.' })
+            };
+        }
+
         
-        // Query to check if user exists
-        let result = await pool.request()
-            .input('username', mssql.VarChar, username)
-            .query('SELECT * FROM Users WHERE Username = @username');
+        const { data: user, error } = await supabase
+            .from('users')
+            .select('*')
+            .eq('username', username)
+            .maybeSingle(); 
 
-        if (result.recordset.length > 0) {
-            const user = result.recordset[0];
-            
-            // NOTE: Replace with bcrypt password comparison for security in production
-            if (user.Password === password) {
-                return {
-                    statusCode: 200,
-                    body: JSON.stringify({ success: true, message: 'Login successful' })
-                };
-            }
+        if (error) {
+            console.error('Supabase query error:', error);
+            return {
+                statusCode: 500,
+                body: JSON.stringify({ success: false, message: 'Database error occurred.' })
+            };
+        }
+
+        if (!user) {
+            return {
+                statusCode: 401,
+                body: JSON.stringify({ success: false, message: 'Invalid username or password.' })
+            };
+        }
+        
+        
+        if (user.password !== password) {
+            return {
+                statusCode: 401,
+                body: JSON.stringify({ success: false, message: 'Invalid username or password.' })
+            };
         }
 
         return {
-            statusCode: 401,
-            body: JSON.stringify({ success: false, message: 'Invalid username or password' })
+            statusCode: 200,
+            body: JSON.stringify({ success: true, message: 'Login successful' })
         };
 
-    } catch (error) {
+    } catch (err) {
+        console.error('Server error:', err);
         return {
             statusCode: 500,
-            body: JSON.stringify({ success: false, message: error.message })
+            body: JSON.stringify({ success: false, message: 'Internal server error.' })
         };
     }
 };

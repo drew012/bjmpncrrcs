@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jail Unit Details - BJMP NCR</title>
+    <link rel="stylesheet" href="reportstyle.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="home.html" class="logo"><img src="rcs.jpg" alt="Logo"></a>
+        <ul class="nav-links">
+           <li><a href="home.html">Home</a></li>
+           <li><a href="Reports.html">Reports</a></li>
+        </ul>
+        <div class="auth-buttons"><a href="Reports.html" class="btn btn-login">Back to Directory</a></div>
+    </nav>
+
+    <div class="body-container">
+        <section class="forms-section">
+            <div class="form-card" style="text-align: center; padding: 40px;">
+                <h1 id="jailTitle" style="color: #60a5fa; font-size: 28px; margin-bottom: 10px;">Loading Jail Unit...</h1>
+                <p style="color: #94a3b8; font-size: 14px;">Official Regional Chaplaincy Section Unit Profile & Randomized Statistics</p>
+            </div>
+
+            <div class="form-card">
+                <h3 style="color: #ffffff; border-bottom: 1px solid #23264d; padding-bottom: 10px; margin-bottom: 15px;">Unit Activity Summary</h3>
+                <p><strong>Total PDLs Reached:</strong> <span id="randPdls" style="color: #3b82f6;">--</span></p>
+                <p style="margin-top: 10px;"><strong>Active Values Focus Program:</strong> <span id="randValues" style="color: #3b82f6;">--</span></p>
+                <p style="margin-top: 10px;"><strong>Assigned Chaplain Officer:</strong> <span id="randOfficer" style="color: #3b82f6;">--</span></p>
+                <p style="margin-top: 10px;"><strong>Operational Status:</strong> <span style="color: #10b981;">Active & Compliant</span></p>
+            </div>
+
+            <div class="form-card-footer">
+                <a href="Reports.html" class="btn-continue">Return to Reports Form</a>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Read the clicked jail name from the URL query parameter
+        const urlParams = new URLSearchParams(window.location.search);
+        const jailName = urlParams.get('jail') || 'Selected Jail Unit';
+
+        document.getElementById('jailTitle').textContent = jailName;
+
+        // Generate dynamic mock data so each jail page looks unique when clicked
+        const randomPdls = Math.floor(Math.random() * 500) + 120;
+        const valuesList = ['Unity & Moral Recovery', 'Fairness & Spiritual Growth', 'Humility in Public Service', 'Commitment to Reformation'];
+        const officersList = ['P/CIns. J. Dela Cruz', 'Inpr. M. Santos', 'S/Insp. A. Reyes', 'CIns. R. Villanueva'];
+
+        document.getElementById('randPdls').textContent = randomPdls + ' Persons Deprived of Liberty (PDLs)';
+        document.getElementById('randValues').textContent = valuesList[Math.floor(Math.random() * valuesList.length)];
+        document.getElementById('randOfficer').textContent = officersList[Math.floor(Math.random() * officersList.length)];
+    </script>
+</body>
+</html>

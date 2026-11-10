@@ -3,8 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Officer Sign Up - BJMP NCR</title>
+    <title>Sign Up - BJMP NCR</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link rel="stylesheet" href="style.css">
     <style>
+        iframe[src*="netlify"],
+        div[class*="netlify"],
+        [data-netlify-badge],
+        #netlify-drawer-root,
+        .netlify-feedback-button,
+        div:has(> button:contains("Powered by Netlify")) {
+            display: none !important;
+            visibility: hidden !important;
+            opacity: 0 !important;
+            pointer-events: none !important;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -13,312 +27,216 @@
         }
 
         body {
-            background-color: #121131;
+            background-color: #0f172a;
+            color: #f8fafc;
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
-            padding: 20px;
-            position: relative;
         }
 
-        
-        .back-btn {
-            position: absolute;
-            top: 20px;
-            left: 20px;
-            color: #ffffff;
-            text-decoration: none;
-            background-color: rgba(255, 255, 255, 0.1);
-            padding: 8px 15px;
-            border-radius: 5px;
-            font-weight: 500;
-            font-size: 14px;
-            transition: background-color 0.3s;
-        }
-
-        .back-btn:hover {
-            background-color: rgba(255, 255, 255, 0.2);
-        }
-
-        .form-container {
-            background-color: #ffffff;
+        .login-container {
+            background-color: rgba(30, 41, 59, 0.6);
+            border: 1px solid rgba(51, 65, 85, 0.6);
+            border-radius: 1.5rem;
+            padding: 2.5rem;
             width: 100%;
-            max-width: 600px;
-            padding: 40px;
-            border-radius: 10px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
-            margin-top: 30px;
-        }
-
-        .header-section {
+            max-width: 400px;
             text-align: center;
-            margin-bottom: 20px;
-            border-bottom: 2px solid #f0f0f0;
-            padding-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
         }
 
-        .header-section img {
-            height: 100px;
-            width: auto;
-            margin-bottom: 15px;
+        .login-container img {
+            width: 90px;
+            height: 90px;
+            object-fit: contain;
+            border-radius: 50%;
+            background-color: #ffffff;
+            padding: 5px;
+            margin-bottom: 1.25rem;
+            box-shadow: 0 4px 15px rgba(6, 182, 212, 0.3);
         }
 
-        .header-section h2 {
-            color: #2c3e50;
-            font-size: 24px;
-            margin-bottom: 5px;
-            letter-spacing: 1px;
+        .login-container h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 0.25rem;
+            letter-spacing: 0.05em;
         }
 
-        .header-section h3 {
-            color: #555555;
-            font-size: 16px;
-            font-weight: 500;
+        .login-container h3 {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #22d3ee;
+            margin-bottom: 2rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
         }
 
-       
-        .form-title {
-            text-align: left;
-            color: #3498db;
-            font-size: 18px;
-            font-weight: bold;
-            margin-bottom: 25px;
-        }
-
-        
         .input-group {
-            margin-bottom: 15px;
+            text-align: left;
+            margin-bottom: 1.25rem;
         }
 
         .input-group label {
             display: block;
-            margin-bottom: 5px;
-            color: #333333;
+            font-size: 0.75rem;
             font-weight: 600;
-            font-size: 14px;
+            color: #cbd5e1;
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.05em;
         }
 
-        .input-group input, 
-        .input-group select {
+        .input-group input {
             width: 100%;
-            padding: 12px;
-            border: 1px solid #cccccc;
-            border-radius: 5px;
-            font-size: 15px;
-            color: #333;
+            background-color: #020617;
+            border: 1px solid #334155;
+            border-radius: 0.75rem;
+            padding: 0.75rem 1rem;
+            color: #ffffff;
+            font-size: 0.875rem;
             outline: none;
-            transition: border-color 0.3s;
+            transition: border-color 0.2s;
         }
 
-        .input-group input:focus, 
-        .input-group select:focus {
-            border-color: #3498db;
+        .input-group input:focus {
+            border-color: #22d3ee;
         }
 
-       
-        .row {
-            display: flex;
-            gap: 15px;
-        }
-        .row .input-group {
-            flex: 1;
-        }
-
-        
         .btn-submit {
             width: 100%;
-            background-color: #3498db;
-            color: #ffffff;
+            background-color: #22d3ee;
+            color: #020617;
+            font-weight: 700;
+            border-radius: 0.75rem;
+            padding: 0.75rem;
+            font-size: 0.875rem;
             border: none;
-            padding: 15px;
-            font-size: 16px;
-            font-weight: bold;
-            border-radius: 5px;
             cursor: pointer;
-            margin-top: 20px;
-            transition: background-color 0.3s;
+            transition: all 0.3s ease;
+            margin-top: 0.5rem;
+            margin-bottom: 1rem;
         }
 
         .btn-submit:hover {
-            background-color: #2980b9;
+            background-color: #67e8f9;
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.4);
+            transform: translateY(-2px);
         }
 
-        .btn-admin {
-            display: block;
-            width: 100%;
-            background-color: #2c3e50;
-            color: #ffffff;
+        .secondary-links {
+            display: flex;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        .btn-back {
+            background-color: transparent;
+            color: #94a3b8;
+            border: 1px solid #334155;
+            border-radius: 0.75rem;
+            padding: 0.6rem 1.5rem;
+            font-size: 0.75rem;
+            font-weight: 600;
             text-decoration: none;
-            padding: 12px;
-            font-size: 14px;
-            font-weight: bold;
-            border-radius: 5px;
-            margin-top: 12px;
-            transition: background-color 0.3s;
+            transition: all 0.2s ease;
             text-align: center;
         }
 
-        .btn-admin:hover {
-            background-color: #1a252f;
+        .btn-back:hover {
+            color: #ffffff;
+            border-color: #22d3ee;
+            background-color: rgba(30, 41, 59, 0.8);
         }
     </style>
 </head>
 <body>
 
-    <div class="form-container">
-        
-        <div class="header-section">
-            <img src="bjmp.png" alt="BJMP Logo">
-            <h2>BJMP NCR</h2>
-            <h3>RELIGIOUS ACTIVITIES MONITORING SYSTEM</h3>
-        </div>
-
-        <div class="form-title">
-            OFFICER SIGN UP
-        </div>
+    <div class="login-container">
+        <img src="bjmp.png" alt="BJMP Logo" onerror="this.src='https://via.placeholder.com/90?text=BJMP'">
+        <h2>CREATE ACCOUNT</h2>
+        <h3>REGIONAL CHAPLAINCY SECTION</h3>
 
         <form id="signupForm">
-            
-            <div class="row">
-                <div class="input-group">
-                    <label for="firstname">FIRST NAME</label>
-                    <input type="text" id="firstname" name="firstname" required>
-                </div>
-                <div class="input-group">
-                    <label for="lastname">LAST NAME</label>
-                    <input type="text" id="lastname" name="lastname" required>
-                </div>
-            </div>
-
-            <div class="row">
-                <div class="input-group">
-                    <label for="rank">RANK</label>
-                    <select id="rank" name="rank" required>
-                        <option value="" disabled selected>Select Rank</option>
-                        <option value="JO1">Jail Officer 1</option>
-                        <option value="JO2">Jail Officer 2</option>
-                        <option value="JO3">Jail Officer 3</option>
-                        <option value="JO4">Jail Officer 4</option>
-                        <option value="SJO1">Senior Jail Officer 1</option>
-                        <option value="SJO2">Senior Jail Officer 2</option>
-                        <option value="SJO3">Senior Jail Officer 3</option>
-                        <option value="SJO4">Senior Jail Officer 4</option>
-                        <option value="JINSP">Jail Inspector</option>
-                        <option value="JSINSP">Jail Senior Inspector</option>
-                        <option value="JCINSP">Jail Chief Inspector</option>
-                        <option value="JSUPT">Jail Superintendent</option>
-                        <option value="JSSUPT">Jail Senior Superintendent</option>
-                        <option value="JCSUPT">Jail Chief Superintendent</option>
-                    </select>
-                </div>
-                <div class="input-group">
-                    <label for="age">AGE</label>
-                    <input type="number" id="age" name="age" min="18" max="100" required>
-                </div>
+            <div class="input-group">
+                <label for="signup-username">CHOOSE USERNAME</label>
+                <input type="text" id="signup-username" name="username" required autocomplete="username" placeholder="Enter desired username">
             </div>
 
             <div class="input-group">
-                <label for="jail_destination">JAIL DESTINATION</label>
-                <select id="jail_destination" name="jail_destination" required>
-                    <option value="" disabled selected>Select Destination</option>
-                    <option value="CALOOCAN CITY JAIL">CALOOCAN CITY JAIL</option>
-                    <option value="CALOOCAN CITY JAIL">NAVOTAS CITY JAIL</option>
-                    <option value="CALOOCAN CITY JAIL">MALABON CITY JAIL MD</option>
-                    <option value="CALOOCAN CITY JAIL">MALABON CITY JAIL FD</option>
-                    <option value="CALOOCAN CITY JAIL">MANILA CITY JAIL MD</option>
-                    <option value="CALOOCAN CITY JAIL">MANILA CITYJAIL FD</option>
-                    <option value="CALOOCAN CITY JAIL">VALENZUELA CIRTY JAIL MD</option>
-                    <option value="CALOOCAN CITY JAIL">VALENZUELA CIRTY JAIL FD</option>
-                    <option value="CALOOCAN CITY JAIL">MARIKINA CITY JAIL MD</option>
-                    <option value="CALOOCAN CITY JAIL">MARIKINA CITY JAIL FD</option>
-                    <option value="CALOOCAN CITY JAIL">QUEZON CITY JAIL MD</option>
-                    <option value="CALOOCAN CITY JAIL">QUEZON CITY JAIL FD</option>
-                    <option value="CALOOCAN CITY JAIL">MAKATI CITY JAIL MD</option>
-                    <option value="CALOOCAN CITY JAIL">MAKATI CITY JAIL FD</option>
-                    <option value="CALOOCAN CITY JAIL">PASIG CITY JAIL MD</option>
-                    <option value="CALOOCAN CITY JAIL">PASIG CITY JAIL FD</option>
-                    <option value="CALOOCAN CITY JAIL">SAN JUAN CITY JAIL MD</option>
-                    <option value="CALOOCAN CITY JAIL">SAN JUAN CITY JAIL FD</option>
-                    <option value="CALOOCAN CITY JAIL">MANDALUYONG CITY JAIL FD</option>
-                    <option value="CALOOCAN CITY JAIL">MANDALUYONG CITY JAIL MD</option>
-                    <option value="CALOOCAN CITY JAIL">PASAY CITY JAIL MD</option>
-                    <option value="CALOOCAN CITY JAIL">PASAY CITY JAIL FD</option>
-                    <option value="CALOOCAN CITY JAIL">PATEROS MUNICIPAL JAIL</option>
-                    <option value="CALOOCAN CITY JAIL">LAS PIÑAS CITY JAIL MD</option>
-                    <option value="CALOOCAN CITY JAIL">LAS PIÑAS CITY JAIL FD</option>
-                    <option value="CALOOCAN CITY JAIL">MUNTINLUPA CITY JAIL MD</option>
-                    <option value="CALOOCAN CITY JAIL">MUNTINLUPA CITY JAIL FD</option>
-                    <option value="CALOOCAN CITY JAIL">PARAÑAQUE CITY JAIL MD</option>
-                    <option value="CALOOCAN CITY JAIL">PARAÑAQUE CITY JAIL FD</option>
-                    <option value="CALOOCAN CITY JAIL">MANILA CITY JAIL ANNEX</option>
-                    <option value="CALOOCAN CITY JAIL">TAGUIG CITY JAIL MD</option>
-                    <option value="CALOOCAN CITY JAIL">TAGUIG CITY JAIL FD</option>
-                    <option value="CALOOCAN CITY JAIL">MMDJ 1</option>
-                    <option value="CALOOCAN CITY JAIL">MMDJ 2</option>
-                    <option value="CALOOCAN CITY JAIL">MMDJ 3</option>
-                    <option value="CALOOCAN CITY JAIL">MMDJ 4</option>
-                    <option value="CALOOCAN CITY JAIL">MMDJ 5</option>
-                    <option value="CALOOCAN CITY JAIL">MMDJ 6</option>
-                  </select>
+                <label for="signup-password">CHOOSE PASSWORD</label>
+                <input type="password" id="signup-password" name="password" required autocomplete="new-password" placeholder="Enter strong password">
             </div>
 
-            <div class="input-group">
-                <label for="username">USERNAME</label>
-                <input type="text" id="username" name="username" required autocomplete="username">
-            </div>
+            <button type="submit" id="submitBtn" class="btn-submit">SIGN UP</button>
 
-            <div class="input-group">
-                <label for="password">PASSWORD</label>
-                <input type="password" id="password" name="password" required autocomplete="new-password">
+            <div class="secondary-links">
+                <a href="index.html" class="btn-back">ALREADY HAVE AN ACCOUNT? LOG IN</a>
             </div>
-
-            <button type="submit" id="submitBtn" class="btn-submit">REGISTER AND PROCEED TO LOGIN</button>
-            <a href="index.html" class="btn-admin">Back to Login</a>
         </form>
     </div>
 
-    
     <script>
+        const SUPABASE_URL = 'https://ibdeplhebknhyidqywns.supabase.co';
+        const SUPABASE_KEY = 'sb_publishable_158pAO69sV1qQ9kOgl7NTg_rKlU-V5F'; 
+        const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
         document.getElementById('signupForm').addEventListener('submit', async (e) => {
-            e.preventDefault();
+            e.preventDefault(); 
 
+            const usernameInput = document.getElementById('signup-username').value.trim();
+            const passwordInput = document.getElementById('signup-password').value;
             const submitBtn = document.getElementById('submitBtn');
-            submitBtn.disabled = true;
-            submitBtn.innerText = "REGISTERING...";
 
-            const payload = {
-                firstname: document.getElementById('firstname').value,
-                lastname: document.getElementById('lastname').value,
-                rank: document.getElementById('rank').value,
-                age: parseInt(document.getElementById('age').value, 10),
-                jail_destination: document.getElementById('jail_destination').value,
-                username: document.getElementById('username').value,
-                password: document.getElementById('password').value
-            };
+            if (!usernameInput || !passwordInput) {
+                alert('Please fill in all fields.');
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.innerText = "CREATING ACCOUNT...";
 
             try {
-                const response = await fetch('/.netlify/functions/signup', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                });
+                const { data: existingUser, error: checkError } = await supabaseClient
+                    .from('users')
+                    .select('username')
+                    .eq('username', usernameInput)
+                    .maybeSingle();
 
-                const result = await response.json();
-
-                if (response.ok && result.success) {
-                    alert('Registration successful! Redirecting to login page...');
-                    window.location.href = 'index.html';
-                } else {
-                    alert(result.message || 'Registration failed.');
+                if (existingUser) {
+                    alert('Username is already taken. Please choose another one.');
+                    return;
                 }
+
+                const { error: insertError } = await supabaseClient
+                    .from('users')
+                    .insert([
+                        { 
+                            username: usernameInput, 
+                            password: passwordInput,
+                            role: 'user',
+                            is_active: true
+                        }
+                    ]);
+
+                if (insertError) {
+                    throw insertError;
+                }
+
+                alert('Account successfully created! You can now log in.');
+                window.location.href = 'index.html';
+
             } catch (err) {
-                alert('Connection error. Could not reach serverless backend function.');
+                console.error('Sign up error:', err);
+                alert('Registration failed. Please check your connection or database permissions.');
             } finally {
                 submitBtn.disabled = false;
-                submitBtn.innerText = "REGISTER AND PROCEED TO LOGIN";
+                submitBtn.innerText = "SIGN UP";
             }
         });
     </script>
+
 </body>
 </html>

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MMDJ Annex 2 - AAR Submission</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="jail.css">
+</head>
+<body>
+
+    <header class="header-nav">
+        <div class="nav-container">
+            <a href="index.html" style="text-decoration: none; display: flex; align-items: center; gap: 0.75rem;">
+                <img src="bjmp.png" alt="BJMPRCS Logo" class="logo-img">
+                <span class="logo-text">BJMP RCS</span>
+            </a>
+            
+            <div class="desktop-menu">
+                <a href="Report.html" class="btn-primary"><i class="fa-solid fa-arrow-left" style="margin-right: 0.5rem;"></i> Back to Units</a>
+            </div>
+
+            <button id="menu-btn" class="mobile-menu-btn">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="mobile-menu">
+            <a href="Report.html"><i class="fa-solid fa-arrow-left" style="margin-right: 0.5rem;"></i> Back to Units</a>
+        </div>
+    </header>
+
+    <section class="hero-section reveal">
+        <div class="hero-flex-row">
+            <img src="mcjfd.png" alt="Unit Logo" class="hero-logo-img" onerror="this.src='bjmp.png'">
+            <div class="hero-banner-content">
+                <h1 class="hero-banner-title">
+                    MMDJ Annex 2
+                </h1>
+                <p class="hero-banner-text">
+                    File your Weekly After Activity Report (AAR) for values formation, pastoral counseling, and moral recovery programs.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="form-section">
+        <div class="section-container">
+            <div class="section-header reveal">
+                <h2 class="section-title">Online Submission Portal</h2>
+                <p class="section-subtitle">Please fill out all required fields accurately before submitting your unit report.</p>
+            </div>
+            
+            <div class="aar-form-box reveal">
+                <form id="aarForm">
+                    <div class="form-group">
+                        <label class="form-label">Assigned Jail Unit</label>
+                        <input type="text" id="selected-unit-input" class="form-input" value="MMDJ Annex 2" readonly style="color: #22d3ee; font-weight: 600;">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Full Name & Rank</label>
+                        <input type="text" id="fullname-input" class="form-input" placeholder="e.g., JO1 Juan Dela Cruz" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Values Focus Discussed:</label>
+                        <select id="activity-select" class="form-select" required>
+                            <option value="" disabled selected>Select Activity...</option>
+                            <option value="Unity">Unity</option>
+                            <option value="Fairness">Fairness</option>
+                            <option value="Humility">Humility</option>
+                            <option value="Commitment to Democracy">Commitment to Democracy</option>
+                            <option value="Other">Other (Please specify)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" id="other-activity-container" style="display: none;">
+                        <label class="form-label">Please Specify Other Activity</label>
+                        <input type="text" id="other-activity-input" class="form-input" placeholder="Enter custom activity description...">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Date of Activity Conducted</label>
+                        <input type="date" id="date-input" class="form-input" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Subject of Report</label>
+                        <input type="text" id="sender-input" class="form-input" placeholder="e.g., AAR Re value focus discussion (Humility)" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Attach Report File (PDF/Image)</label>
+                        <input type="file" id="report-file" class="form-input" accept=".pdf,.png,.jpg,.jpeg,.doc,.docx">
+                    </div>
+
+                    <button type="submit" id="submitBtn" class="btn-primary" style="width: 100%; text-align: center; padding: 0.875rem;">Submit Report</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer reveal">
+        <div class="footer-container">
+            <p>&copy; 2026 BJMP Regional Chaplaincy Section. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+        });
+
+        const observerOptions = { root: null, rootMargin: '0px', threshold: 0.15 };
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(element => {
+            observer.observe(element);
+        });
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const activitySelect = document.getElementById('activity-select');
+            const otherContainer = document.getElementById('other-activity-container');
+            const otherInput = document.getElementById('other-activity-input');
+
+            if (activitySelect) {
+                activitySelect.addEventListener('change', function () {
+                    if (this.value === 'Other') {
+                        otherContainer.style.display = 'block';
+                        otherInput.setAttribute('required', 'true');
+                    } else {
+                        otherContainer.style.display = 'none';
+                        otherInput.removeAttribute('required');
+                        otherInput.value = '';
+                    }
+                });
+            }
+
+            const SUPABASE_URL = 'https://ibdeplhebknhyidqywns.supabase.co';
+            const SUPABASE_KEY = 'sb_publishable_158pAO69sV1qQ9kOgl7NTg_rKlU-V5F'; 
+            const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+            const reportForm = document.getElementById('aarForm');
+            if (reportForm) {
+                reportForm.addEventListener('submit', async function (e) {
+                    e.preventDefault();
+
+                    const submitBtn = document.getElementById('submitBtn');
+                    if (submitBtn) {
+                        submitBtn.disabled = true;
+                        submitBtn.innerText = "SUBMITTING REPORT...";
+                    }
+
+                    try {
+                        const jailUnit = document.getElementById('selected-unit-input').value;
+                        const fullnameRank = document.getElementById('fullname-input').value.trim();
+                        let activityType = activitySelect.value;
+                        if (activityType === 'Other') {
+                            activityType = otherInput.value.trim();
+                        }
+                        const activityDate = document.getElementById('date-input').value;
+                        const senderName = document.getElementById('sender-input').value.trim();
+                        const fileInput = document.getElementById('report-file');
+
+                        let filePublicUrl = null;
+                        if (fileInput && fileInput.files.length > 0) {
+                            const file = fileInput.files[0];
+                            const fileName = `${Date.now()}_${file.name}`;
+                            
+                            const { error: uploadError } = await supabaseClient.storage
+                                .from('reports-bucket')
+                                .upload(fileName, file);
+
+                            if (uploadError) {
+                                console.error('Storage upload error:', uploadError);
+                                alert('File upload failed: ' + uploadError.message);
+                                return;
+                            }
+
+                            const { data: urlData } = supabaseClient.storage
+                                .from('reports-bucket')
+                                .getPublicUrl(fileName);
+                            
+                            filePublicUrl = urlData.publicUrl;
+                        }
+
+                        const { error: insertError } = await supabaseClient
+                            .from('aar_submissions')
+                            .insert([
+                                {
+                                    jail_unit: jailUnit,
+                                    fullname_rank: fullnameRank,
+                                    activity_type: activityType,
+                                    activity_date: activityDate,
+                                    sender_name: senderName,
+                                    file_url: filePublicUrl
+                                }
+                            ]);
+
+                        if (insertError) {
+                            console.error('Database insert error:', insertError);
+                            alert('Database error: ' + insertError.message);
+                            return;
+                        }
+
+                        alert('Success! Your After Activity Report has been successfully submitted.');
+                        reportForm.reset();
+                        if (otherContainer) otherContainer.style.display = 'none';
+
+                    } catch (err) {
+                        console.error('Submission error:', err);
+                        alert('Failed to submit report. Please check your console for details.');
+                    } finally {
+                        if (submitBtn) {
+                            submitBtn.disabled = false;
+                            submitBtn.innerText = "Submit Report";
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

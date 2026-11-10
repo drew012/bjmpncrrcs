@@ -4,251 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Google Forms - BJMP NCR</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link rel="stylesheet" href="reportstyle.css">
     <style>
-        /* --- GLOBAL STYLES --- */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
-
-        body {
-            background-color: #0b0c1b;
-            color: #ffffff;
-            min-height: 100vh;
-            overflow-x: hidden;
-        }
-
-        /* --- NAVIGATION BAR (COPIED FROM DASHBOARD) --- */
-        .navbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background-color: #121131;
-            padding: 15px 50px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            text-decoration: none;
-        }
-
-        .logo img {
-            height: 100px; 
-            width: auto;
-            max-width: 100%;
-        }
-
-        .nav-links {
-            list-style: none;
-            display: flex;
-            gap: 30px;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: #ffffff; 
-            font-weight: 500;
-            font-size: 16px;
-            transition: color 0.3s;
-        }
-
-        .nav-links a:hover,
-        .nav-links a.active {
-            color: #3498db; 
-        }
-
-        /* --- AUTH BUTTONS (COPIED FROM DASHBOARD) --- */
-        .auth-buttons {
-            display: flex;
-            gap: 15px;
-        }
-
-        .btn {
-            text-decoration: none;
-            padding: 8px 20px;
-            border-radius: 5px;
-            font-weight: 600;
-            transition: all 0.3s;
-        }
-
-        .btn-login {
-            color: #3498db;
-            border: 2px solid #3498db;
-            background-color: transparent;
-        }
-
-        .btn-login:hover {
-            background-color: #3498db;
-            color: white;
-        }
-
-        .btn-signup {
-            color: white;
-            background-color: #3498db;
-            border: 2px solid #3498db;
-        }
-
-        .btn-signup:hover {
-            background-color: #2980b9;
-            border-color: #2980b9;
-        }
-
-        /* --- HERO HEADER SECTION --- */
-        .hero-section {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 60px 20px 40px 20px;
-            gap: 40px;
-        }
-
-        .hero-logo-box {
-            flex: 1;
-            text-align: center;
-        }
-
-        .hero-logo-box img {
-            width: 280px;
-            height: auto;
-        }
-
-        .hero-content {
-            flex: 1.5;
-        }
-
-        .hero-content h1 {
-            font-size: 38px;
-            font-weight: 800;
-            letter-spacing: 1px;
-            line-height: 1.2;
-            margin-bottom: 20px;
-            text-transform: uppercase;
-        }
-
-        .hero-content p {
-            color: #9ca3af;
-            font-size: 15px;
-            line-height: 1.6;
-            margin-bottom: 25px;
-        }
-
-        /* --- FORMS SECTION --- */
-        .forms-section {
-            max-width: 1000px;
-            margin: 20px auto 60px auto;
-            padding: 0 20px;
-        }
-
-        .section-title {
-            font-size: 22px;
-            font-weight: 700;
-            color: #ffffff;
-            margin-bottom: 20px;
-            border-left: 4px solid #3b82f6;
-            padding-left: 12px;
-        }
-
-        .form-card {
-            background-color: #161836;
-            border: 1px solid #23264d;
-            border-radius: 8px;
-            padding: 25px;
-            margin-bottom: 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-            transition: transform 0.2s, border-color 0.2s;
-        }
-
-        .form-card:hover {
-            transform: translateY(-2px);
-            border-color: #3b82f6;
-        }
-
-        .form-card-title {
-            font-size: 18px;
-            font-weight: 700;
-            color: #60a5fa;
-        }
-
-        .form-card-description {
-            font-size: 14px;
-            color: #cbd5e1;
-            line-height: 1.5;
-        }
-
-        .form-card-footer {
-            display: flex;
-            justify-content: flex-end;
-            margin-top: 10px;
-        }
-
-        .btn-continue {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background-color: #2563eb;
-            color: #ffffff;
-            text-decoration: none;
-            padding: 10px 22px;
-            font-size: 14px;
-            font-weight: 600;
-            border-radius: 5px;
-            transition: background-color 0.3s, transform 0.2s;
-        }
-
-        .btn-continue:hover {
-            background-color: #1d4ed8;
-            transform: translateX(3px);
-        }
-
-        /* --- MOBILE RESPONSIVE STYLES --- */
-        @media (max-width: 768px) {
-            .navbar {
-                flex-direction: column;
-                padding: 15px 20px;
-                gap: 15px;
-            }
-
-            .logo img {
-                height: 70px;
-            }
-
-            .nav-links {
-                flex-wrap: wrap;
-                justify-content: center;
-                gap: 15px;
-            }
-
-            .nav-links a {
-                font-size: 14px;
-            }
-
-            .auth-buttons {
-                width: 100%;
-                justify-content: center;
-            }
-
-            .hero-section {
-                flex-direction: column;
-                text-align: center;
-            }
-        }
     </style>
 </head>
 <body>
-
-    <!-- Top Navigation Bar -->
     <nav class="navbar">
         <a href="home.html" class="logo">
             <img src="rcs.jpg" alt="Data Portal Logo">
@@ -262,11 +29,10 @@
         </ul>
 
         <div class="auth-buttons">
-            <a href="index.html" class="btn btn-login">Logout</a>
+            <a href="index.html" id="logoutBtn" class="btn btn-login">Logout</a>
         </div>
     </nav>
 
-    <!-- Main Hero Banner Section -->
     <section class="hero-section">
         <div class="hero-logo-box">
             <img src="bjmp.png" alt="BJMP Regional Chaplaincy Seal">
@@ -279,24 +45,21 @@
         </div>
     </section>
 
-    <!-- Google Forms Links Section -->
     <section class="forms-section">
         <h2 class="section-title">Available Google Forms & Reporting Links</h2>
 
-        <!-- Form Link 1 -->
         <div class="form-card">
             <div class="form-card-title">Weekly After Activity Report (AAR)</div>
             <p class="form-card-description">
                 <strong>Purpose:</strong> This form is for submission of Weekly After Activity Report (AAR) on the conduct of Values Focus during Flag Ceremony or any available Opportunity Time in your respective jail unit assignment.
             </p>
             <div class="form-card-footer">
-                <a href="forms.html" class="btn-continue">
+                <a href="form1.html" class="btn-continue">
                     SUBMIT &rarr;
                 </a>
             </div>
         </div>
 
-        <!-- Form Link 2 -->
         <div class="form-card">
             <div class="form-card-title">2. Pastoral Care & Incident Feedback Form</div>
             <p class="form-card-description">
@@ -308,8 +71,16 @@
                 </a>
             </div>
         </div>
-
     </section>
 
+    <script>
+        // Logout Handler Script
+        document.getElementById('logoutBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            sessionStorage.clear();
+            localStorage.clear();
+            window.location.href = 'index.html';
+        });
+    </script>
 </body>
 </html>

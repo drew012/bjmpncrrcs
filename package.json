@@ -1,9 +1,7 @@
 {
-  "name": "bjmpncrrcs",
+  "name": "bjmp-ncr-system",
   "version": "1.0.0",
-  "description": "BJMP NCR Monitoring System",
-  "main": "index.html",
   "dependencies": {
-    "mssql": "^10.0.1"
+    "@supabase/supabase-js": "^2.39.0"
   }
 }

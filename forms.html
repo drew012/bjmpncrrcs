@@ -3,272 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Google Forms - BJMP NCR</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        body {
-            background-color: #0b0c1b;
-            color: #ffffff;
-            min-height: 100vh;
-            overflow-x: hidden;
-        }
-
-        .navbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background-color: #121131;
-            padding: 15px 50px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            text-decoration: none;
-        }
-
-        .logo img {
-            height: 100px; 
-            width: auto;
-            max-width: 100%;
-        }
-
-        .nav-links {
-            list-style: none;
-            display: flex;
-            gap: 30px;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: #ffffff; 
-            font-weight: 500;
-            font-size: 16px;
-            transition: color 0.3s;
-        }
-
-        .nav-links a:hover,
-        .nav-links a.active {
-            color: #3498db; 
-        }
-
-        .auth-buttons {
-            display: flex;
-            gap: 15px;
-        }
-
-        .btn {
-            text-decoration: none;
-            padding: 8px 20px;
-            border-radius: 5px;
-            font-weight: 600;
-            transition: all 0.3s;
-        }
-
-        .btn-login {
-            color: #3498db;
-            border: 2px solid #3498db;
-            background-color: transparent;
-        }
-
-        .btn-login:hover {
-            background-color: #3498db;
-            color: white;
-        }
-
-        .hero-section {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 60px 20px 40px 20px;
-            gap: 40px;
-        }
-
-        .hero-logo-box {
-            flex: 1;
-            text-align: center;
-        }
-
-        .hero-logo-box img {
-            width: 280px;
-            height: auto;
-        }
-
-        .hero-content {
-            flex: 1.5;
-        }
-
-        .hero-content h1 {
-            font-size: 38px;
-            font-weight: 800;
-            letter-spacing: 1px;
-            line-height: 1.2;
-            margin-bottom: 20px;
-            text-transform: uppercase;
-        }
-
-        .hero-content p {
-            color: #9ca3af;
-            font-size: 15px;
-            line-height: 1.6;
-            margin-bottom: 25px;
-        }
-
-        .forms-section {
-            max-width: 1000px;
-            margin: 20px auto 60px auto;
-            padding: 0 20px;
-        }
-
-        .section-title {
-            font-size: 22px;
-            font-weight: 700;
-            color: #ffffff;
-            margin-bottom: 20px;
-            border-left: 4px solid #3b82f6;
-            padding-left: 12px;
-        }
-
-        .form-card {
-            background-color: #161836;
-            border: 1px solid #23264d;
-            border-radius: 8px;
-            padding: 25px;
-            margin-bottom: 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-            transition: transform 0.2s, border-color 0.2s;
-        }
-
-        .form-card:hover {
-            transform: translateY(-2px);
-            border-color: #3b82f6;
-        }
-
-        .form-card-footer {
-            display: flex;
-            justify-content: flex-end;
-            margin-top: 10px;
-        }
-
-        .btn-continue {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background-color: #2563eb;
-            color: #ffffff;
-            text-decoration: none;
-            padding: 10px 22px;
-            font-size: 14px;
-            font-weight: 600;
-            border-radius: 5px;
-            border: none;
-            cursor: pointer;
-            transition: background-color 0.3s, transform 0.2s;
-        }
-
-        .btn-continue:hover {
-            background-color: #1d4ed8;
-            transform: translateX(3px);
-        }
-
-        .file-upload-wrapper {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-top: 8px;
-        }
-
-        .file-input {
-            display: none;
-        }
-
-        .file-upload-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            background-color: #2563eb;
-            color: #ffffff;
-            padding: 10px 18px;
-            border-radius: 5px;
-            font-size: 14px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background-color 0.3s, transform 0.2s;
-        }
-
-        .file-upload-btn:hover {
-            background-color: #1d4ed8;
-            transform: translateY(-1px);
-        }
-
-        .line-input {
-            width: 100%;
-            max-width: 420px;
-            background: transparent;
-            border: none;
-            border-bottom: 2px solid #60a5fa;
-            color: #ffffff;
-            font-size: 16px;
-            padding: 8px 0;
-            outline: none;
-        }
-
-        .line-input::placeholder {
-            color: #9ca3af;
-        }
-
-        .file-name-display {
-            font-size: 13px;
-            color: #60a5fa;
-        }
-
-        @media (max-width: 768px) {
-            .navbar {
-                flex-direction: column;
-                padding: 15px 20px;
-                gap: 15px;
-            }
-
-            .logo img {
-                height: 70px;
-            }
-
-            .nav-links {
-                flex-wrap: wrap;
-                justify-content: center;
-                gap: 15px;
-            }
-
-            .nav-links a {
-                font-size: 14px;
-            }
-
-            .auth-buttons {
-                width: 100%;
-                justify-content: center;
-            }
-
-            .hero-section {
-                flex-direction: column;
-                text-align: center;
-            }
-        }
-    </style>
+    <title>Weekly After Activity Report (AAR) - BJMP NCR</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link rel="stylesheet" href="formsstyle.css">
 </head>
 <body>
 
@@ -289,98 +26,214 @@
         </div>
     </nav>
 
-    <section class="hero-section">
-        <div class="hero-logo-box">
+    <!-- WHITE TOP HERO SECTION -->
+    <section class="hero-banner">
+        <div class="hero-logo">
             <img src="bjmp.png" alt="BJMP Regional Chaplaincy Seal">
         </div>
         <div class="hero-content">
-            <h1>Weekly After Activity Report (AAR)</h1>
+            <h1 style="color: #0f172a;">REGIONAL CHAPLAINCY SECTION</h1>
             <p>
                 Kindly submit your Weekly After Activity Report (AAR) on the conduct of Values Focus during Flag Ceremony or any available Opportunity Time in your respective jail unit assignment.
             </p>
         </div>
     </section>
-
-    <section class="forms-section">
-        <h2 class="section-title">Please ensure submission within the prescribed period for strict compliance.</h2>
-        <h2 class="section-title">Thank you.</h2>
-
-        <form id="aarForm">
-            <div class="form-card">
-                <strong>Name of Jails:</strong> 
-                <label style="font-family: sans-serif; cursor: pointer;"><input type="checkbox" name="jail_units" value="CALOOCAN CITY JAIL"> CALOOCAN CITY JAIL</label>
-                <label style="font-family: sans-serif; cursor: pointer;"><input type="checkbox" name="jail_units" value="NAVOTAS CITY JAIL"> NAVOTAS CITY JAIL</label>
-                <label style="font-family: sans-serif; cursor: pointer;"><input type="checkbox" name="jail_units" value="MALABON CITY JAIL MD"> MALABON CITY JAIL MD</label>
-                <label style="font-family: sans-serif; cursor: pointer;"><input type="checkbox" name="jail_units" value="MALABON CITY JAIL FD"> MALABON CITY JAIL FD</label>
-                <label style="font-family: sans-serif; cursor: pointer;"><input type="checkbox" name="jail_units" value="MANILA CITY JAIL MD"> MANILA CITY JAIL MD</label>
-                <label style="font-family: sans-serif; cursor: pointer;"><input type="checkbox" name="jail_units" value="MANILA CITY JAIL FD"> MANILA CITY JAIL FD</label>
-                <label style="font-family: sans-serif; cursor: pointer;"><input type="checkbox" name="jail_units" value="VALENZUELA CITY JAIL MD"> VALENZUELA CITY JAIL MD</label>
-                <label style="font-family: sans-serif; cursor: pointer;"><input type="checkbox" name="jail_units" value="VALENZUELA CITY JAIL FD"> VALENZUELA CITY JAIL FD</label>
-                <label style="font-family: sans-serif; cursor: pointer;"><input type="checkbox" name="jail_units" value="MARIKINA CITY JAIL MD"> MARIKINA CITY JAIL MD</label>
-                <label style="font-family: sans-serif; cursor: pointer;"><input type="checkbox" name="jail_units" value="MARIKINA CITY JAIL FD"> MARIKINA CITY JAIL FD</label>
-                <label style="font-family: sans-serif; cursor: pointer;"><input type="checkbox" name="jail_units" value="QUEZON CITY JAIL MD"> QUEZON CITY JAIL MD</label>
-                <label style="font-family: sans-serif; cursor: pointer;"><input type="checkbox" name="jail_units" value="QUEZON CITY JAIL FD"> QUEZON CITY JAIL FD</label>
-                <label style="font-family: sans-serif; cursor: pointer;"><input type="checkbox" name="jail_units" value="MAKATI CITY JAIL MD"> MAKATI CITY JAIL MD</label>
-                <label style="font-family: sans-serif; cursor: pointer;"><input type="checkbox" name="jail_units" value="MAKATI CITY JAIL FD"> MAKATI CITY JAIL FD</label>
-                <label style="font-family: sans-serif; cursor: pointer;"><input type="checkbox" name="jail_units" value="PASIG CITY JAIL MD"> PASIG CITY JAIL MD</label>
-                <label style="font-family: sans-serif; cursor: pointer;"><input type="checkbox" name="jail_units" value="PASIG CITY JAIL FD"> PASIG CITY JAIL FD</label>
-                <label style="font-family: sans-serif; cursor: pointer;"><input type="checkbox" name="jail_units" value="SAN JUAN CITY JAIL MD"> SAN JUAN CITY JAIL MD</label>
-                <label style="font-family: sans-serif; cursor: pointer;"><input type="checkbox" name="jail_units" value="SAN JUAN CITY JAIL FD"> SAN JUAN CITY JAIL FD</label>
-                <label style="font-family: sans-serif; cursor: pointer;"><input type="checkbox" name="jail_units" value="MANDALUYONG CITY JAIL MD"> MANDALUYONG CITY JAIL MD</label>
-                <label style="font-family: sans-serif; cursor: pointer;"><input type="checkbox" name="jail_units" value="MANDALUYONG CITY JAIL FD"> MANDALUYONG CITY JAIL FD</label>
-                <label style="font-family: sans-serif; cursor: pointer;"><input type="checkbox" name="jail_units" value="PASAY CITY JAIL MD"> PASAY CITY JAIL MD</label>
-                <label style="font-family: sans-serif; cursor: pointer;"><input type="checkbox" name="jail_units" value="PASAY CITY JAIL FD"> PASAY CITY JAIL FD</label>
-                <label style="font-family: sans-serif; cursor: pointer;"><input type="checkbox" name="jail_units" value="PATEROS MUNICIPAL JAIL"> PATEROS MUNICIPAL JAIL</label>
-                <label style="font-family: sans-serif; cursor: pointer;"><input type="checkbox" name="jail_units" value="LAS PIÑAS CITY JAIL MD"> LAS PIÑAS CITY JAIL MD</label>
-                <label style="font-family: sans-serif; cursor: pointer;"><input type="checkbox" name="jail_units" value="LAS PIÑAS CITY JAIL FD"> LAS PIÑAS CITY JAIL FD</label>
-                <label style="font-family: sans-serif; cursor: pointer;"><input type="checkbox" name="jail_units" value="MUNTINLUPA CITY JAIL MD"> MUNTINLUPA CITY JAIL MD</label>
-                <label style="font-family: sans-serif; cursor: pointer;"><input type="checkbox" name="jail_units" value="MUNTINLUPA CITY JAIL FD"> MUNTINLUPA CITY JAIL FD</label>
-                <label style="font-family: sans-serif; cursor: pointer;"><input type="checkbox" name="jail_units" value="PARAÑAQUE CITY JAIL MD"> PARAÑAQUE CITY JAIL MD</label>
-                <label style="font-family: sans-serif; cursor: pointer;"><input type="checkbox" name="jail_units" value="PARAÑAQUE CITY JAIL FD"> PARAÑAQUE CITY JAIL FD</label>
-                <label style="font-family: sans-serif; cursor: pointer;"><input type="checkbox" name="jail_units" value="MANILA CITY JAIL ANNEX"> MANILA CITY JAIL ANNEX</label>
-                <label style="font-family: sans-serif; cursor: pointer;"><input type="checkbox" name="jail_units" value="TAGUIG CITY JAIL MD"> TAGUIG CITY JAIL MD</label>
-                <label style="font-family: sans-serif; cursor: pointer;"><input type="checkbox" name="jail_units" value="TAGUIG CITY JAIL FD"> TAGUIG CITY JAIL FD</label>
-                <label style="font-family: sans-serif; cursor: pointer;"><input type="checkbox" name="jail_units" value="MMDJ 1"> MMDJ 1</label>
-                <label style="font-family: sans-serif; cursor: pointer;"><input type="checkbox" name="jail_units" value="MMDJ 2"> MMDJ 2</label>
-                <label style="font-family: sans-serif; cursor: pointer;"><input type="checkbox" name="jail_units" value="MMDJ 3"> MMDJ 3</label>
-                <label style="font-family: sans-serif; cursor: pointer;"><input type="checkbox" name="jail_units" value="MMDJ 4"> MMDJ 4</label>
-                <label style="font-family: sans-serif; cursor: pointer;"><input type="checkbox" name="jail_units" value="MMDJ 5"> MMDJ 5</label>
-                <label style="font-family: sans-serif; cursor: pointer;"><input type="checkbox" name="jail_units" value="MMDJ 6"> MMDJ 6</label>
-
-                <strong style="margin-top: 15px;">Values Focus Discussed:</strong>
-                <label style="font-family: sans-serif; cursor: pointer;"><input type="checkbox" name="values_focus" value="Unity"> Unity</label>
-                <label style="font-family: sans-serif; cursor: pointer;"><input type="checkbox" name="values_focus" value="Fairness"> Fairness</label>
-                <label style="font-family: sans-serif; cursor: pointer;"><input type="checkbox" name="values_focus" value="Humility"> Humility</label>
-                <label style="font-family: sans-serif; cursor: pointer;"><input type="checkbox" name="values_focus" value="Commitment to Democracy"> Commitment to Democracy</label>
-                
-                <div style="display: flex; align-items: center; gap: 8px;">
-                    <label style="font-family: sans-serif; cursor: pointer;"><input type="checkbox" id="other-values-check" name="values_focus" value="Others"> Others:</label>
-                    <input type="text" id="other-values-text" class="line-input" style="max-width: 250px;" placeholder="Specify if others">
-                </div>
-                
-                <strong style="margin-top: 15px;">Date of Activity:</strong>
-                <input type="date" id="activity-date" name="activity-date" class="line-input" required>
-                
-                <strong style="margin-top: 15px;">AAR in PDF:</strong>
-                <div class="file-upload-wrapper">
-                    <input type="file" id="aar-file" name="aar-file" accept=".pdf" class="file-input">
-                    <label for="aar-file" class="file-upload-btn">Add File</label>
-                    <span id="file-name-display" class="file-name-display">No file chosen</span>
-                </div>
-                
-                <strong style="margin-top: 15px;">Name of Sender:</strong>    
-                <input type="text" id="sender-name" name="sender-name" class="line-input" placeholder="Enter sender name" required>
-            </div>
-
-            <div class="form-card-footer">
-                <button type="submit" id="submitBtn" class="btn-continue">Submit</button>
-            </div>
-        </form>
-    </section>
-
     
+    <hr class="section-divider">
+   
+    <div class="body-container">
+        <section class="forms-section">
+            <h2 class="section-title">Please ensure submission within the prescribed period for strict compliance.</h2>
+            <h2 class="section-title" style="margin-bottom: 20px;">Thank you.</h2>
+
+            
+            <div class="form-card jail-selection-container">
+                <strong style="font-size: 18px; color: #60a5fa; margin-bottom: 5px;">Select Jail Unit (Click Logo):</strong>
+                <p style="font-size: 13px; color: #94a3b8; margin-bottom: 15px;">You can select multiple jail units if applicable.</p>
+                
+                <div class="jail-grid" id="jailGrid">
+    
+                <a href="jail-detail.html?jail=CALOOCAN%20CITY%20JAIL" class="jail-card" data-jail="CALOOCAN CITY JAIL">
+                    <div class="jail-icon-wrapper"><img src="caloocan.jpg" alt="Caloocan City Jail"></div>
+                    <span>CALOOCAN CITY JAIL</span>
+                </a>
+
+                <a href="jail-detail.html?jail=LAS%20PIÑAS%20CITY%20JAIL%20FEMALE%20DORM" class="jail-card" data-jail="LAS PIÑAS CITY JAIL FEMALE DORM">
+                    <div class="jail-icon-wrapper"><img src="laspinas_fd.jpg" alt="Las Piñas City Jail Female Dorm"></div>
+                    <span>LAS PIÑAS CITY JAIL FEMALE DORM</span>
+                </a>
+
+                <a href="jail-detail.html?jail=LAS%20PIÑAS%20CITY%20JAIL%20MALE%20DORM" class="jail-card" data-jail="LAS PIÑAS CITY JAIL MALE DORM">
+                    <div class="jail-icon-wrapper"><img src="laspinas_md.jpg" alt="Las Piñas City Jail Male Dorm"></div>
+                    <span>LAS PIÑAS CITY JAIL MALE DORM</span>
+                </a>
+
+                <a href="jail-detail.html?jail=MAKATI%20CITY%20JAIL%20FEMALE%20DORM" class="jail-card" data-jail="MAKATI CITY JAIL FEMALE DORM">
+                    <div class="jail-icon-wrapper"><img src="makati_fd.jpg" alt="Makati City Jail Female Dorm"></div>
+                    <span>MAKATI CITY JAIL FEMALE DORM</span>
+                </a>
+
+                <a href="jail-detail.html?jail=MAKATI%20CITY%20JAIL%20MALE%20DORM" class="jail-card" data-jail="MAKATI CITY JAIL MALE DORM">
+                    <div class="jail-icon-wrapper"><img src="makati_md.jpg" alt="Makati City Jail Male Dorm"></div>
+                    <span>MAKATI CITY JAIL MALE DORM</span>
+                </a>
+
+                <a href="jail-detail.html?jail=MALABON%20CITY%20JAIL%20FEMALE%20DORM" class="jail-card" data-jail="MALABON CITY JAIL FEMALE DORM">
+                    <div class="jail-icon-wrapper"><img src="malabon_fd.jpg" alt="Malabon City Jail Female Dorm"></div>
+                    <span>MALABON CITY JAIL FEMALE DORM</span>
+                </a>
+
+                <a href="jail-detail.html?jail=MALABON%20CITY%20JAIL%20MALE%20DORM" class="jail-card" data-jail="MALABON CITY JAIL MALE DORM">
+                    <div class="jail-icon-wrapper"><img src="malabon_md.jpg" alt="Malabon City Jail Male Dorm"></div>
+                    <span>MALABON CITY JAIL MALE DORM</span>
+                </a>
+
+                <a href="jail-detail.html?jail=MANDALUYONG%20CITY%20JAIL%20FEMALE%20DORM" class="jail-card" data-jail="MANDALUYONG CITY JAIL FEMALE DORM">
+                    <div class="jail-icon-wrapper"><img src="mandaluyong_fd.jpg" alt="Mandaluyong City Jail Female Dorm"></div>
+                    <span>MANDALUYONG CITY JAIL FEMALE DORM</span>
+                </a>
+
+                <a href="jail-detail.html?jail=MANDALUYONG%20CITY%20JAIL%20MALE%20DORM" class="jail-card" data-jail="MANDALUYONG CITY JAIL MALE DORM">
+                    <div class="jail-icon-wrapper"><img src="mandaluyong_md.jpg" alt="Mandaluyong City Jail Male Dorm"></div>
+                    <span>MANDALUYONG CITY JAIL MALE DORM</span>
+                </a>
+
+                <a href="jail-detail.html?jail=MANILA%20CITY%20JAIL%20FEMALE%20DORM" class="jail-card" data-jail="MANILA CITY JAIL FEMALE DORM">
+                    <div class="jail-icon-wrapper"><img src="manila_fd.jpg" alt="Manila City Jail Female Dorm"></div>
+                    <span>MANILA CITY JAIL FEMALE DORM</span>
+                </a>
+
+                <a href="jail-detail.html?jail=MANILA%20CITY%20JAIL%20MALE%20DORM" class="jail-card" data-jail="MANILA CITY JAIL MALE DORM">
+                    <div class="jail-icon-wrapper"><img src="manila_md.jpg" alt="Manila City Jail Male Dorm"></div>
+                    <span>MANILA CITY JAIL MALE DORM</span>
+                </a>
+
+                <a href="jail-detail.html?jail=MARIKINA%20CITY%20JAIL%20FEMALE%20DORM" class="jail-card" data-jail="MARIKINA CITY JAIL FEMALE DORM">
+                    <div class="jail-icon-wrapper"><img src="marikina_fd.jpg" alt="Marikina City Jail Female Dorm"></div>
+                    <span>MARIKINA CITY JAIL FEMALE DORM</span>
+                </a>
+
+                <a href="jail-detail.html?jail=MARIKINA%20CITY%20JAIL%20MALE%20DORM" class="jail-card" data-jail="MARIKINA CITY JAIL MALE DORM">
+                    <div class="jail-icon-wrapper"><img src="marikina_md.jpg" alt="Marikina City Jail Male Dorm"></div>
+                    <span>MARIKINA CITY JAIL MALE DORM</span>
+                </a>
+
+                <a href="jail-detail.html?jail=MANILA%20CITY%20JAIL%20ANNEX" class="jail-card" data-jail="MANILA CITY JAIL ANNEX">
+                    <div class="jail-icon-wrapper"><img src="manila_annex.jpg" alt="Manila City Jail Annex"></div>
+                    <span>MANILA CITY JAIL ANNEX</span>
+                </a>
+
+                <a href="jail-detail.html?jail=MMDJ%20ANNEX%201" class="jail-card" data-jail="MMDJ ANNEX 1">
+                    <div class="jail-icon-wrapper"><img src="mmdj1.jpg" alt="MMDJ Annex 1"></div>
+                    <span>MMDJ ANNEX 1</span>
+                </a>
+
+                <a href="jail-detail.html?jail=MMDJ%20ANNEX%202" class="jail-card" data-jail="MMDJ ANNEX 2">
+                    <div class="jail-icon-wrapper"><img src="mmdj2.jpg" alt="MMDJ Annex 2"></div>
+                    <span>MMDJ ANNEX 2</span>
+                </a>
+
+                <a href="jail-detail.html?jail=MMDJ%20ANNEX%203" class="jail-card" data-jail="MMDJ ANNEX 3">
+                    <div class="jail-icon-wrapper"><img src="mmdj3.jpg" alt="MMDJ Annex 3"></div>
+                    <span>MMDJ ANNEX 3</span>
+                </a>
+
+                <a href="jail-detail.html?jail=MMDJ%20ANNEX%204" class="jail-card" data-jail="MMDJ ANNEX 4">
+                    <div class="jail-icon-wrapper"><img src="mmdj4.jpg" alt="MMDJ Annex 4"></div>
+                    <span>MMDJ ANNEX 4</span>
+                </a>
+
+                <a href="jail-detail.html?jail=MMDJ%20ANNEX%205" class="jail-card" data-jail="MMDJ ANNEX 5">
+                    <div class="jail-icon-wrapper"><img src="mmdj5.jpg" alt="MMDJ Annex 5"></div>
+                    <span>MMDJ ANNEX 5</span>
+                </a>
+
+                <a href="jail-detail.html?jail=MMDJ%20ANNEX%206" class="jail-card" data-jail="MMDJ ANNEX 6">
+                    <div class="jail-icon-wrapper"><img src="mmdj6.jpg" alt="MMDJ Annex 6"></div>
+                    <span>MMDJ ANNEX 6</span>
+                </a>
+
+                <a href="jail-detail.html?jail=MUNTINLUPA%20CITY%20JAIL%20FEMALE%20DORM" class="jail-card" data-jail="MUNTINLUPA CITY JAIL FEMALE DORM">
+                    <div class="jail-icon-wrapper"><img src="muntinlupa_fd.jpg" alt="Muntinlupa City Jail Female Dorm"></div>
+                    <span>MUNTINLUPA CITY JAIL FEMALE DORM</span>
+                </a>
+
+                <a href="jail-detail.html?jail=MUNTINLUPA%20CITY%20JAIL%20MALE%20DORM" class="jail-card" data-jail="MUNTINLUPA CITY JAIL MALE DORM">
+                    <div class="jail-icon-wrapper"><img src="muntinlupa_md.jpg" alt="Muntinlupa City Jail Male Dorm"></div>
+                    <span>MUNTINLUPA CITY JAIL MALE DORM</span>
+                </a>
+
+                <a href="jail-detail.html?jail=NAVOTAS%20CITY%20JAIL" class="jail-card" data-jail="NAVOTAS CITY JAIL">
+                    <div class="jail-icon-wrapper"><img src="navotas.jpg" alt="Navotas City Jail"></div>
+                    <span>NAVOTAS CITY JAIL</span>
+                </a>
+
+                <a href="jail-detail.html?jail=PARAÑAQUE%20CITY%20JAIL%20FEMALE%20DORM" class="jail-card" data-jail="PARAÑAQUE CITY JAIL FEMALE DORM">
+                    <div class="jail-icon-wrapper"><img src="paranaque_fd.jpg" alt="Parañaque City Jail Female Dorm"></div>
+                    <span>PARAÑAQUE CITY JAIL FEMALE DORM</span>
+                </a>
+
+                <a href="jail-detail.html?jail=PARAÑAQUE%20CITY%20JAIL%20MALE%20DORM" class="jail-card" data-jail="PARAÑAQUE CITY JAIL MALE DORM">
+                    <div class="jail-icon-wrapper"><img src="paranaque_md.jpg" alt="Parañaque City Jail Male Dorm"></div>
+                    <span>PARAÑAQUE CITY JAIL MALE DORM</span>
+                </a>
+
+                <a href="jail-detail.html?jail=PASAY%20CITY%20JAIL%20FEMALE%20DORM" class="jail-card" data-jail="PASAY CITY JAIL FEMALE DORM">
+                    <div class="jail-icon-wrapper"><img src="pasay_fd.jpg" alt="Pasay City Jail Female Dorm"></div>
+                    <span>PASAY CITY JAIL FEMALE DORM</span>
+                </a>
+
+                <a href="jail-detail.html?jail=PASAY%20CITY%20JAIL%20MALE%20DORM" class="jail-card" data-jail="PASAY CITY JAIL MALE DORM">
+                    <div class="jail-icon-wrapper"><img src="pasay_md.jpg" alt="Pasay City Jail Male Dorm"></div>
+                    <span>PASAY CITY JAIL MALE DORM</span>
+                </a>
+
+            </div>
+
+           
+            <form id="aarForm">
+                <div class="form-card">
+                    <strong style="margin-top: 5px;">Values Focus Discussed:</strong>
+                    <label><input type="checkbox" name="values_focus" value="Unity"> Unity</label>
+                    <label><input type="checkbox" name="values_focus" value="Fairness"> Fairness</label>
+                    <label><input type="checkbox" name="values_focus" value="Humility"> Humility</label>
+                    <label><input type="checkbox" name="values_focus" value="Commitment to Democracy"> Commitment to Democracy</label>
+                    
+                    <div style="display: flex; align-items: center; gap: 8px; margin-top: 5px;">
+                        <label><input type="checkbox" id="other-values-check" name="values_focus" value="Others"> Others:</label>
+                        <input type="text" id="other-values-text" class="line-input" style="max-width: 250px;" placeholder="Specify if others">
+                    </div>
+                    
+                    <strong style="margin-top: 15px;">Date of Activity:</strong>
+                    <input type="date" id="activity-date" name="activity-date" class="line-input" required>
+                    
+                    <strong style="margin-top: 15px;">AAR in PDF:</strong>
+                    <div class="file-upload-wrapper">
+                        <input type="file" id="aar-file" name="aar-file" accept=".pdf" class="file-input">
+                        <label for="aar-file" class="file-upload-btn">Add File</label>
+                        <span id="file-name-display" class="file-name-display">No file chosen</span>
+                    </div>
+                    
+                    <strong style="margin-top: 15px;">Name of Sender:</strong>    
+                    <input type="text" id="sender-name" name="sender-name" class="line-input" placeholder="Enter sender name" required>
+                </div>
+
+                <div class="form-card-footer">
+                    <button type="submit" id="submitBtn" class="btn-continue">Submit</button>
+                </div>
+            </form>
+        </section>
+    </div>
+
     <script>
-        // Display selected PDF filename
+        
+        const jailCards = document.querySelectorAll('.jail-card');
+        jailCards.forEach(card => {
+            card.addEventListener('click', function() {
+                this.classList.toggle('selected');
+            });
+        });
+
         const fileInput = document.getElementById('aar-file');
         const fileNameDisplay = document.getElementById('file-name-display');
 
@@ -393,123 +246,112 @@
         });
 
         document.getElementById('aarForm').addEventListener('submit', async function (e) {
-    e.preventDefault();
+            e.preventDefault();
 
-    const submitBtn = document.getElementById('submitBtn');
-    submitBtn.disabled = true;
-    submitBtn.innerText = "SUBMITTING...";
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.innerText = "SUBMITTING...";
 
-    try {
-        const fileInput = document.getElementById('aar-file');
+            try {
+                const selectedJails = Array.from(document.querySelectorAll('.jail-card.selected')).map(card => card.getAttribute('data-jail'));
 
-        // Check PDF size limit (max 3MB to fit Netlify function size & timeout)
-        if (fileInput.files.length > 0) {
-            const fileSizeMB = fileInput.files[0].size / (1024 * 1024);
-            if (fileSizeMB > 3) {
-                alert('File is too large! Please attach a PDF under 3MB.');
+                if (selectedJails.length === 0) {
+                    alert('Please select at least one jail logo card.');
+                    submitBtn.disabled = false;
+                    submitBtn.innerText = "Submit";
+                    return;
+                }
+
+                const fileInput = document.getElementById('aar-file');
+                if (fileInput.files.length > 0) {
+                    const fileSizeMB = fileInput.files[0].size / (1024 * 1024);
+                    if (fileSizeMB > 3) {
+                        alert('File is too large! Please attach a PDF under 3MB.');
+                        submitBtn.disabled = false;
+                        submitBtn.innerText = "Submit";
+                        return;
+                    }
+                }
+
+                let selectedValues = Array.from(document.querySelectorAll('input[name="values_focus"]:checked')).map(cb => cb.value);
+                
+                const otherCheck = document.getElementById('other-values-check');
+                const otherText = document.getElementById('other-values-text').value.trim();
+                if (otherCheck && otherCheck.checked && otherText) {
+                    selectedValues = selectedValues.filter(v => v !== 'Others');
+                    selectedValues.push('Others: ' + otherText);
+                }
+
+                const activityDate = document.getElementById('activity-date').value;
+                const senderName = document.getElementById('sender-name').value.trim();
+
+                let fileName = null;
+                let fileData = null;
+
+                if (fileInput.files.length > 0) {
+                    const file = fileInput.files[0];
+                    fileName = file.name;
+                    fileData = await new Promise((resolve, reject) => {
+                        const reader = new FileReader();
+                        reader.onload = () => resolve(reader.result);
+                        reader.onerror = (error) => reject(error);
+                        reader.readAsDataURL(file);
+                    });
+                }
+
+                const response = await fetch('/.netlify/functions/aar-submit', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        jailSelections: selectedJails.join(', '), 
+                        valuesFocus: selectedValues.join(', '),
+                        activityDate: activityDate,
+                        senderName: senderName,
+                        fileName: fileName,
+                        fileData: fileData
+                    })
+                });
+
+                const responseText = await response.text();
+                let result;
+                try {
+                    result = JSON.parse(responseText);
+                } catch (jsonErr) {
+                    throw new Error(`Server returned non-JSON response (Status ${response.status}): ${responseText.slice(0, 100)}`);
+                }
+
+                if (response.ok && result.success) {
+                    const submissionPayload = {
+                        jailSelections: selectedJails.join(', '),
+                        jailsArray: selectedJails,
+                        valuesFocus: selectedValues.join(', '),
+                        valuesArray: selectedValues,
+                        activityDate: activityDate,
+                        senderName: senderName,
+                        fileName: fileName,
+                        fileData: fileData, 
+                        submittedAt: new Date().toLocaleString()
+                    };
+
+                    let existingResponses = JSON.parse(localStorage.getItem('aar_responses') || '[]');
+                    existingResponses.push(submissionPayload);
+                    localStorage.setItem('aar_responses', JSON.stringify(existingResponses));
+
+                    alert('AAR submitted successfully!');
+                    window.location.href = 'response.html';
+                } else {
+                    alert('Submission Error: ' + (result.message || 'Database execution error.'));
+                }
+
+            } catch (err) {
+                alert('Connection error: ' + err.message);
+            } finally {
                 submitBtn.disabled = false;
                 submitBtn.innerText = "Submit";
-                return;
             }
-        }
-
-        const selectedJails = Array.from(document.querySelectorAll('input[name="jail_units"]:checked')).map(cb => cb.value);
-        let selectedValues = Array.from(document.querySelectorAll('input[name="values_focus"]:checked')).map(cb => cb.value);
-        
-        const otherCheck = document.getElementById('other-values-check');
-        const otherText = document.getElementById('other-values-text').value.trim();
-        if (otherCheck && otherCheck.checked && otherText) {
-            selectedValues = selectedValues.filter(v => v !== 'Others');
-            selectedValues.push('Others: ' + otherText);
-        }
-
-        const activityDate = document.getElementById('activity-date').value;
-        const senderName = document.getElementById('sender-name').value;
-
-        let fileName = null;
-        let fileData = null;
-
-        if (fileInput.files.length > 0) {
-            const file = fileInput.files[0];
-            fileName = file.name;
-            fileData = await new Promise((resolve, reject) => {
-                const reader = new FileReader();
-                reader.onload = () => resolve(reader.result);
-                reader.onerror = (error) => reject(error);
-                reader.readAsDataURL(file);
-            });
-        }
-
-        const submissionPayload = {
-            jailSelections: selectedJails.join(', '),
-            jailsArray: selectedJails,
-            valuesFocus: selectedValues.join(', '),
-            valuesArray: selectedValues,
-            activityDate: activityDate,
-            senderName: senderName,
-            fileName: fileName,
-            submittedAt: new Date().toLocaleString()
-        };
-
-        const response = await fetch('/.netlify/functions/aar-submit', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                jailSelections: submissionPayload.jailSelections,
-                valuesFocus: submissionPayload.valuesFocus,
-                activityDate: submissionPayload.activityDate,
-                senderName: submissionPayload.senderName,
-                fileName: fileName,
-                fileData: fileData
-            })
         });
-
-        // Safe response parsing to avoid "Unexpected end of JSON input"
-        const responseText = await response.text();
-        let result;
-        try {
-            result = JSON.parse(responseText);
-        } catch (jsonErr) {
-            throw new Error(`Server returned non-JSON response (Status ${response.status}): ${responseText.slice(0, 100)}`);
-        }
-
-        // In forms.html inside your form submission event listener:
-
-if (response.ok && result.success) {
-    // Save submission payload (including fileData) to local storage
-    const submissionPayload = {
-        jailSelections: selectedJails.join(', '),
-        jailsArray: selectedJails,
-        valuesFocus: selectedValues.join(', '),
-        valuesArray: selectedValues,
-        activityDate: activityDate,
-        senderName: senderName,
-        fileName: fileName,
-        fileData: fileData, // <-- Full base64 file data string
-        submittedAt: new Date().toLocaleString()
-    };
-
-    let existingResponses = JSON.parse(localStorage.getItem('aar_responses') || '[]');
-    existingResponses.push(submissionPayload);
-    localStorage.setItem('aar_responses', JSON.stringify(existingResponses));
-
-    alert('AAR submitted successfully!');
-    window.location.href = 'response.html';
-
-        } else {
-            alert('Submission Error: ' + (result.message || 'Database execution error.'));
-        }
-
-    } catch (err) {
-        alert('Connection error: ' + err.message);
-    } finally {
-        submitBtn.disabled = false;
-        submitBtn.innerText = "Submit";
-    }
-});
     </script>
 
-    
     <script>
       const removeNetlifyBadge = () => {
         const badgeElements = document.querySelectorAll(

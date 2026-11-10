@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weekly After Activity Report (AAR) - BJMP NCR</title>
+    <link rel="stylesheet" href="reportstyle.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="home.html" class="logo"><img src="rcs.jpg" alt="Logo"></a>
+        <ul class="nav-links">
+           <li><a href="home.html">Home</a></li>
+           <li><a href="Reports.html" class="active">Reports</a></li>
+           <li><a href="response.html">Report Response</a></li>
+        </ul>
+        <div class="auth-buttons"><a href="home.html" class="btn btn-login">Logout</a></div>
+    </nav>
+
+    <section class="hero-banner">
+        <div class="hero-logo"><img src="bjmp.png" alt="Seal"></div>
+        <div class="hero-content">
+            <h1 style="color: #0f172a;">REGIONAL CHAPLAINCY SECTION</h1>
+            <p>Click any jail unit below to view its specific unit page and reports, or submit your AAR below.</p>
+        </div>
+    </section>
+    
+    <hr class="section-divider">
+   
+    <div class="body-container">
+        <section class="forms-section">
+            
+            <!-- CLICKABLE JAIL CARDS LEADING TO DETAIL PAGES -->
+            <div class="form-card jail-selection-container">
+                <strong style="font-size: 18px; color: #60a5fa; margin-bottom: 5px;">Jail Units Directory (Click to open Unit Page):</strong>
+                
+                <div class="jail-grid">
+                    <a href="jail-detail.html?jail=CALOOCAN%20CITY%20JAIL" class="jail-card">
+                        <div class="jail-icon-wrapper"><img src="caloocan.jpg" alt="Caloocan"></div>
+                        <span>CALOOCAN CITY JAIL</span>
+                    </a>
+                    <a href="jail-detail.html?jail=LAS%20PIÑAS%20CITY%20JAIL%20FEMALE%20DORM" class="jail-card">
+                        <div class="jail-icon-wrapper"><img src="laspinas_fd.jpg" alt="Las Pinas FD"></div>
+                        <span>LAS PIÑAS CITY JAIL FEMALE DORM</span>
+                    </a>
+                    <a href="jail-detail.html?jail=LAS%20PIÑAS%20CITY%20JAIL%20MALE%20DORM" class="jail-card">
+                        <div class="jail-icon-wrapper"><img src="laspinas_md.jpg" alt="Las Pinas MD"></div>
+                        <span>LAS PIÑAS CITY JAIL MALE DORM</span>
+                    </a>
+                    <a href="jail-detail.html?jail=MAKATI%20CITY%20JAIL%20FEMALE%20DORM" class="jail-card">
+                        <div class="jail-icon-wrapper"><img src="makati_fd.jpg" alt="Makati FD"></div>
+                        <span>MAKATI CITY JAIL FEMALE DORM</span>
+                    </a>
+                    <a href="jail-detail.html?jail=MAKATI%20CITY%20JAIL%20MALE%20DORM" class="jail-card">
+                        <div class="jail-icon-wrapper"><img src="makati_md.jpg" alt="Makati MD"></div>
+                        <span>MAKATI CITY JAIL MALE DORM</span>
+                    </a>
+                    <a href="jail-detail.html?jail=MANILA%20CITY%20JAIL%20MALE%20DORM" class="jail-card">
+                        <div class="jail-icon-wrapper"><img src="manila_md.jpg" alt="Manila MD"></div>
+                        <span>MANILA CITY JAIL MALE DORM</span>
+                    </a>
+                    <!-- Add remaining jails here following the same pattern -->
+                </div>
+            </div>
+
+            <!-- SUBMISSION FORM -->
+            <form id="aarForm">
+                <div class="form-card">
+                    <strong>Values Focus Discussed:</strong>
+                    <label><input type="checkbox" name="values_focus" value="Unity"> Unity</label>
+                    <label><input type="checkbox" name="values_focus" value="Fairness"> Fairness</label>
+                    <label><input type="checkbox" name="values_focus" value="Humility"> Humility</label>
+                    
+                    <strong style="margin-top: 15px;">Date of Activity:</strong>
+                    <input type="date" id="activity-date" class="line-input" required>
+                    
+                    <strong style="margin-top: 15px;">Name of Sender:</strong>    
+                    <input type="text" id="sender-name" class="line-input" placeholder="Enter sender name" required>
+                </div>
+
+                <div class="form-card-footer">
+                    <button type="submit" id="submitBtn" class="btn-continue">Submit Report</button>
+                </div>
+            </form>
+        </section>
+    </div>
+
+    <script>
+        document.getElementById('aarForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Report saved locally!');
+            window.location.href = 'response.html';
+        });
+    </script>
+</body>
+</html>
