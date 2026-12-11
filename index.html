@@ -3,110 +3,351 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - BJMP NCR</title>
-    <!-- Supabase Client Library -->
+    <title>BJMP Regional Chaplaincy Section (BJMPRCS)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <link rel="stylesheet" href="index.css">
-    <style>
-        
-        iframe[src*="netlify"],
-        div[class*="netlify"],
-        [data-netlify-badge],
-        #netlify-drawer-root,
-        .netlify-feedback-button,
-        div:has(> button:contains("Powered by Netlify")) {
-            display: none !important;
-            visibility: hidden !important;
-            opacity: 0 !important;
-            pointer-events: none !important;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-       
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <div class="login-container">
-        <img src="rcs.png" alt="BJMP Logo" onerror="this.src='https://via.placeholder.com/90?text=BJMP'">
-        <h2>SYSTEM LOGIN</h2>
-        <h3>REGIONAL CHAPLAINCY SECTION </h3>
+    <header class="header-nav">
+        <div class="nav-container">
+            <a href="#home" style="text-decoration: none; display: flex; align-items: center; gap: 0.75rem;">
+                <img src="rcs.png" alt="BJMPRCS Logo" class="logo-img">
+                <span class="logo-text">BJMP RCS</span>
+            </a>
+            
+            <nav class="desktop-menu">
+                <a href="#home" class="nav-link">Home</a>
+                
+                <a href="Report.html" class="nav-link">After Activity Report</a>
+                <a href="compliancekit.html" class="nav-link">Compliance Kit</a>
+                <a href="memorandum-circular.html" class="nav-link">Memorandum Circular</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </nav>
 
-        <form id="loginForm">
-            <div class="input-group">
-                <label for="login-username">USERNAME</label>
-                <input type="text" id="login-username" name="username" required autocomplete="username" placeholder="Enter username">
+            <div class="desktop-menu">
+                <a href="index.html" class="btn-primary">Logout</a>
             </div>
 
-            <div class="input-group">
-                <label for="login-password">PASSWORD</label>
-                <input type="password" id="login-password" name="password" required autocomplete="current-password" placeholder="Enter password">
-            </div>
+            <button id="menu-btn" class="mobile-menu-btn" aria-label="Open Navigation">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
 
-            <button type="submit" id="submitBtn" class="btn-submit">LOG IN</button>
-
-            <div class="secondary-links">
-                <a href="adminlogin.html" class="btn-admin">ADMIN ACCESS</a>
-                <a href="signup.html" class="btn-admin">SIGN UP</a>
+        <div id="mobile-menu" class="mobile-menu">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#announcements">After Activity Report</a>
+            <a href="#compliance-kit">Compliance Kit</a>
+            <a href="#memorandum-circular">Memorandum Circular</a>
+            <a href="#contact">Contact</a>
+            <div style="margin-top: 1rem;">
+                <a href="index.html" class="btn-primary" style="display: block; text-align: center;">Logout</a>
             </div>
-        </form>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero-section reveal">
+        <div class="hero-flex-row">
+            <img src="rcs.png" alt="BJMPRCS Logo" class="hero-logo-img">
+            
+            <div class="hero-banner-content">
+                <span class="gov-kicker"><i class="fa-solid fa-shield-halved"></i> Bureau of Jail Management and Penology • NCR</span>
+                <h1 class="hero-banner-title">
+                    REGIONAL CHAPLAINCY SECTION
+                </h1>
+                <p class="hero-banner-text">
+                    Kindly submit your Weekly After Activity Report (AAR) on the conduct of Values Focus during Flag Ceremony or any available Opportunity Time in your respective jail unit assignment.
+                </p>
+                <div class="hero-cta-row">
+                    <a href="Report.html" class="btn-primary"><i class="fa-solid fa-file-pen" style="margin-right: 0.45rem;"></i> Submit Weekly AAR</a>
+                    <a href="compliancekit.html" class="btn-secondary" style="padding: 0.625rem 1.5rem; font-size: 0.875rem; font-weight: 600;">Open Compliance Kit</a>
+                    <a href="memorandum-circular.html" class="btn-secondary" style="padding: 0.625rem 1.5rem; font-size: 0.875rem; font-weight: 600;">Open Memorandum Circular</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LIVE STATUS & QUICK METRICS STRIP -->
+    <div class="command-strip">
+        <div class="command-grid">
+            <div class="command-item">
+                <div class="command-icon"><i class="fa-regular fa-clock"></i></div>
+                <div>
+                    <div style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: #94a3b8; font-weight: 700;">Philippine Standard Time</div>
+                    <div id="hero-live-clock" style="font-size: 0.95rem; font-weight: 700; color: #ffffff; font-variant-numeric: tabular-nums;">Loading time...</div>
+                </div>
+            </div>
+            <div class="command-item">
+                <div class="command-icon"><i class="fa-solid fa-building-shield"></i></div>
+                <div>
+                    <div style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: #94a3b8; font-weight: 700;">Regional Coverage</div>
+                    <div style="font-size: 0.95rem; font-weight: 700; color: #ffffff;">34 NCR Jail Facilities & Dorms</div>
+                </div>
+            </div>
+            <div class="command-item">
+                <div class="command-icon"><i class="fa-solid fa-book-bookmark"></i></div>
+                <div>
+                    <div style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: #94a3b8; font-weight: 700;">Published Circulars</div>
+                    <div id="hero-mc-count" style="font-size: 0.95rem; font-weight: 700; color: #22d3ee;">Syncing repository...</div>
+                </div>
+            </div>
+        </div>
     </div>
 
+    <!-- ABOUT & MANDATES SECTION -->
+    <section id="about" class="about-section">
+        <div class="section-container">
+            <div class="section-header reveal">
+                <h2 class="section-title">Who We Are</h2>
+                <p class="section-subtitle">Dedicated to spiritual transformation, ethical leadership, and holistic welfare for personnel and Persons Deprived of Liberty.</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-card reveal">
+                    <h3 class="feature-title"><i class="fa-solid fa-bullseye" style="color: #22d3ee; margin-right: 0.5rem;"></i> Our Mission</h3>
+                    <p class="feature-desc" style="margin-top: 1rem;">
+                        To provide comprehensive spiritual guidance, moral recovery programs, and pastoral care services to all Persons Deprived of Liberty (PDLs) and BJMP personnel, fostering a reformed community grounded in faith and discipline.
+                    </p>
+                </div>
+                <div class="about-card reveal">
+                    <h3 class="feature-title"><i class="fa-solid fa-eye" style="color: #22d3ee; margin-right: 0.5rem;"></i> Our Vision</h3>
+                    <p class="feature-desc" style="margin-top: 1rem;">
+                        A highly responsive and values-oriented chaplaincy service that champions moral regeneration, spiritual renewal, and humane safekeeping across all regional jail facilities.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Integrated 3 Core Pillars -->
+            <div class="pillars-row reveal">
+                <div class="pillar-mini">
+                    <h4 style="color: #ffffff; font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem;">
+                        <i class="fa-solid fa-book-bible" style="color: #22d3ee; margin-right: 0.45rem;"></i> Spiritual Guidance
+                    </h4>
+                    <p class="feature-desc">Structured worship services, regular scripture study, and faith-based counseling.</p>
+                </div>
+                <div class="pillar-mini">
+                    <h4 style="color: #ffffff; font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem;">
+                        <i class="fa-solid fa-hands-holding-child" style="color: #22d3ee; margin-right: 0.45rem;"></i> Moral Recovery
+                    </h4>
+                    <p class="feature-desc">Values focus formation, ethical leadership, and positive behavioral transformation.</p>
+                </div>
+                <div class="pillar-mini">
+                    <h4 style="color: #ffffff; font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem;">
+                        <i class="fa-solid fa-people-group" style="color: #22d3ee; margin-right: 0.45rem;"></i> Pastoral Care
+                    </h4>
+                    <p class="feature-desc">Supportive welfare ministry for jail officers, staff families, and facility communities.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AFTER ACTIVITY REPORT SECTION -->
+    <section id="announcements" class="announcements-section">
+        <div class="section-container">
+            <div class="section-header reveal">
+                <h2 class="section-title">Submission of After Activity Reports</h2>
+                <p class="section-subtitle">Official directives and submission portals for unit chaplains and designated Values Focus coordinators.</p>
+            </div>
+            <div class="announcements-grid">
+                <div class="announcement-card reveal" style="display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem;">
+                    <div>
+                        <span class="announcement-date"><i class="fa-regular fa-calendar" style="margin-right: 0.25rem;"></i> Active Directive</span>
+                        <h3 class="feature-title">Submission of Weekly AAR</h3>
+                        <p class="feature-desc">All unit chaplains and designated personnel must ensure timely submission of Weekly After Activity Reports regarding Values Focus sessions conducted during flag ceremonies.</p>
+                    </div>
+                    <div>
+                        <a href="Report.html" class="btn-primary">Proceed to Unit Selection <i class="fa-solid fa-arrow-right" style="margin-left: 0.4rem;"></i></a>
+                    </div>
+                </div>
+                <div class="announcement-card reveal" style="display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem;">
+                    <div>
+                        <span class="announcement-date"><i class="fa-regular fa-calendar" style="margin-right: 0.25rem;"></i> Regional Advisory</span>
+                        <h3 class="feature-title">Regional Values Orientation</h3>
+                        <p class="feature-desc">Preparation for the upcoming quarterly spiritual enrichment seminar for jail officers and personnel is currently underway across all district commands.</p>
+                    </div>
+                    <div>
+                        <a href="memorandum-circular.html" class="btn-secondary" style="padding: 0.625rem 1.4rem; font-size: 0.875rem; font-weight: 600;">View Related Circulars</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMPLIANCE KIT PREVIEW SECTION -->
+    <section id="compliance-kit" class="about-section">
+        <div class="section-container">
+            <div class="section-header reveal">
+                <h2 class="section-title">RCS Compliance Kit</h2>
+                <p class="section-subtitle">Access Weekly, Monthly, Quarterly, Bi-Annual, Annual, and Event Observance reporting forms and warden-signed uploads.</p>
+            </div>
+
+            <div class="about-card reveal" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1.5rem; border-color: rgba(34, 211, 238, 0.35);">
+                <div class="feature-icon" style="margin-bottom: 0;">
+                    <i class="fa-solid fa-folder-open"></i>
+                </div>
+                <div>
+                    <span class="announcement-date"><i class="fa-solid fa-shield-halved" style="margin-right: 0.35rem;"></i> COMPLIANCE PORTAL</span>
+                    <h3 class="feature-title" style="margin-top: 0.5rem;">Regional Chaplaincy Section Compliance Kit</h3>
+                    <p class="feature-desc" style="max-width: 42rem; margin: 0.75rem auto 0;">
+                        Open the dedicated Compliance Kit dashboard to view categorized report templates (Single Carpeta, Weekly Data, Monthly & Quarterly Summaries), upload scanned copies signed by the Warden, and check submitted reports.
+                    </p>
+                </div>
+                <a href="compliancekit.html" class="btn-primary" style="padding: 0.85rem 2.25rem; font-size: 0.95rem;">
+                    Open Compliance Kit <i class="fa-solid fa-arrow-right" style="margin-left: 0.5rem;"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- MEMORANDUM CIRCULAR PREVIEW SECTION (SEGREGATED TO memorandum-circular.html) -->
+    <section id="memorandum-circular" class="mc-section">
+        <div class="section-container">
+            <div class="section-header reveal">
+                <h2 class="section-title">Memorandum Circulars</h2>
+                <p class="section-subtitle">Browse official BJMP policy issuances, standard operating procedures, and directives filtered by year.</p>
+            </div>
+
+            <div class="about-card reveal" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1.5rem; border-color: rgba(34, 211, 238, 0.35);">
+                <div class="feature-icon" style="margin-bottom: 0;">
+                    <i class="fa-solid fa-file-shield"></i>
+                </div>
+                <div>
+                    <span class="announcement-date"><i class="fa-solid fa-book-open" style="margin-right: 0.35rem;"></i> POLICY REPOSITORY (2005 – 2026)</span>
+                    <h3 class="feature-title" style="margin-top: 0.5rem;">BJMP Memorandum Circular Archive</h3>
+                    <p class="feature-desc" style="max-width: 42rem; margin: 0.75rem auto 0;">
+                        Open the dedicated Memorandum Circular directory to filter circulars by policy year, search by document number or subject, and view or download official PDF copies.
+                    </p>
+                </div>
+                <a href="memorandum-circular.html" class="btn-primary" style="padding: 0.85rem 2.25rem; font-size: 0.95rem;">
+                    Browse Memorandum Circulars <i class="fa-solid fa-arrow-right" style="margin-left: 0.5rem;"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="contact-section">
+        <div class="section-container">
+            <div class="section-header reveal">
+                <h2 class="section-title">Get in Touch</h2>
+                <p class="section-subtitle">Reach out to the Regional Chaplaincy Section for inquiries, report verification, or pastoral coordination.</p>
+            </div>
+
+            <div class="contact-split reveal">
+                <aside class="contact-info-card">
+                    <div>
+                        <span class="gov-kicker" style="margin-bottom: 0.6rem;">Official Helpdesk</span>
+                        <h3 style="color: #ffffff; font-size: 1.15rem; font-weight: 700;">BJMP-NCR Chaplaincy Office</h3>
+                    </div>
+                    <div class="contact-detail-row">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>BJMP National Capital Region Office, Camp Bagong Diwa, Bicutan, Taguig City</span>
+                    </div>
+                    <div class="contact-detail-row">
+                        <i class="fa-regular fa-clock"></i>
+                        <span>Monday – Friday, 8:00 AM – 5:00 PM (PST)</span>
+                    </div>
+                    <div class="contact-detail-row">
+                        <i class="fa-solid fa-file-circle-check"></i>
+                        <span>Weekly AAR & Single Carpeta submissions are monitored every week across all NCR units.</span>
+                    </div>
+                </aside>
+
+                <div class="contact-form-box" style="margin: 0; max-width: 100%;">
+                    <form onsubmit="event.preventDefault(); alert('Thank you! Your message has been sent to the Regional Chaplaincy Section.'); this.reset();">
+                        <div class="form-group">
+                            <label class="form-label">Full Name / Rank & Unit Designation</label>
+                            <input type="text" class="form-input" placeholder="e.g., JO1 Juan Dela Cruz (Taguig City Jail)" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-input" placeholder="name@bjmp.gov.ph" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Message / Inquiry</label>
+                            <textarea class="form-textarea" placeholder="Type your message or report inquiry here..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary" style="width: 100%; text-align: center; padding: 0.875rem;">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer reveal">
+        <div class="footer-container">
+            <p>&copy; 2026 BJMP Regional Chaplaincy Section. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#home">Back to Top</a>
+                <a href="compliancekit.html">Compliance Kit</a>
+                <a href="memorandum-circular.html">Memorandum Circulars</a>
+                <a href="Report.html">AAR Portal</a>
+            </div>
+        </div>
+    </footer>
+
     <script>
-        // Supabase Initialization
+        // 1. Mobile Menu Toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        if (menuBtn && mobileMenu) {
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('active');
+            });
+
+            document.querySelectorAll('#mobile-menu a').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.remove('active'));
+            });
+        }
+
+        // 2. Live Philippine Standard Time Clock
+        function updateHeroClock() {
+            const el = document.getElementById('hero-live-clock');
+            if (!el) return;
+            const now = new Date();
+            el.textContent = now.toLocaleString('en-US', {
+                month: 'short', day: 'numeric', year: 'numeric',
+                hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true
+            });
+        }
+        updateHeroClock();
+        setInterval(updateHeroClock, 1000);
+
+        // 3. Reveal on Scroll
+        const observer = new IntersectionObserver((entries, obs) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    obs.unobserve(entry.target);
+                }
+            });
+        }, { root: null, rootMargin: '0px', threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
+
+        // 4. Sync Live Circular Count for Command Strip
         const SUPABASE_URL = 'https://ibdeplhebknhyidqywns.supabase.co';
-        const SUPABASE_KEY = 'sb_publishable_158pAO69sV1qQ9kOgl7NTg_rKlU-V5F'; 
+        const SUPABASE_KEY = 'sb_publishable_158pAO69sV1qQ9kOgl7NTg_rKlU-V5F';
         const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-        document.getElementById('loginForm').addEventListener('submit', async (e) => {
-            e.preventDefault(); 
-
-            const usernameInput = document.getElementById('login-username').value.trim();
-            const passwordInput = document.getElementById('login-password').value;
-            const submitBtn = document.getElementById('submitBtn');
-
-            submitBtn.disabled = true;
-            submitBtn.innerText = "AUTHENTICATING...";
-
+        (async () => {
             try {
-                // Query the 'users' table in Supabase
-                const { data: user, error } = await supabaseClient
-                    .from('users')
-                    .select('*')
-                    .eq('username', usernameInput)
-                    .single();
-
-                if (error || !user || user.password !== passwordInput) {
-                    alert('Invalid username or password.');
-                    return;
+                const { count, error } = await supabaseClient
+                    .from('memorandum_circulars')
+                    .select('*', { count: 'exact', head: true });
+                if (!error && count !== null) {
+                    const mcCountEl = document.getElementById('hero-mc-count');
+                    if (mcCountEl) {
+                        mcCountEl.textContent = `${count} Active Issuance${count === 1 ? '' : 's'}`;
+                    }
                 }
-
-                // Save session state
-                sessionStorage.setItem('isLoggedIn', 'true');
-                sessionStorage.setItem('username', user.username);
-                sessionStorage.setItem('role', user.role || 'user');
-
-                // Check if user has admin privileges or redirect accordingly
-                if (user.role === 'admin' || usernameInput.toLowerCase() === 'admin') {
-                    window.location.href = 'home1.html'; // Redirect to admin dashboard if applicable
-                } else {
-                    window.location.href = 'home1.html'; // Redirect to standard user home page
-                }
-
             } catch (err) {
-                console.error('Login error:', err);
-                alert('Connection error. Could not reach database.');
-            } finally {
-                submitBtn.disabled = false;
-                submitBtn.innerText = "LOG IN";
+                console.error('Count sync note:', err);
             }
-        });
+        })();
     </script>
 
 </body>

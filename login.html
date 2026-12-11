@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - BJMP NCR</title>
+    <!-- Supabase Client Library -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link rel="stylesheet" href="index.css">
+    <style>
+        
+        iframe[src*="netlify"],
+        div[class*="netlify"],
+        [data-netlify-badge],
+        #netlify-drawer-root,
+        .netlify-feedback-button,
+        div:has(> button:contains("Powered by Netlify")) {
+            display: none !important;
+            visibility: hidden !important;
+            opacity: 0 !important;
+            pointer-events: none !important;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+       
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <img src="rcs.png" alt="BJMP Logo" onerror="this.src='https://via.placeholder.com/90?text=BJMP'">
+        <h2>SYSTEM LOGIN</h2>
+        <h3>REGIONAL CHAPLAINCY SECTION </h3>
+
+        <form id="loginForm">
+            <div class="input-group">
+                <label for="login-username">USERNAME</label>
+                <input type="text" id="login-username" name="username" required autocomplete="username" placeholder="Enter username">
+            </div>
+
+            <div class="input-group">
+                <label for="login-password">PASSWORD</label>
+                <input type="password" id="login-password" name="password" required autocomplete="current-password" placeholder="Enter password">
+            </div>
+
+            <button type="submit" id="submitBtn" class="btn-submit">LOG IN</button>
+
+            <div class="secondary-links">
+                <a href="adminlogin.html" class="btn-admin">ADMIN ACCESS</a>
+                <a href="signup.html" class="btn-admin">SIGN UP</a>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // Supabase Initialization
+        const SUPABASE_URL = 'https://ibdeplhebknhyidqywns.supabase.co';
+        const SUPABASE_KEY = 'sb_publishable_158pAO69sV1qQ9kOgl7NTg_rKlU-V5F'; 
+        const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault(); 
+
+            const usernameInput = document.getElementById('login-username').value.trim();
+            const passwordInput = document.getElementById('login-password').value;
+            const submitBtn = document.getElementById('submitBtn');
+
+            submitBtn.disabled = true;
+            submitBtn.innerText = "AUTHENTICATING...";
+
+            try {
+                // Query the 'users' table in Supabase
+                const { data: user, error } = await supabaseClient
+                    .from('users')
+                    .select('*')
+                    .eq('username', usernameInput)
+                    .single();
+
+                if (error || !user || user.password !== passwordInput) {
+                    alert('Invalid username or password.');
+                    return;
+                }
+
+                // Save session state
+                sessionStorage.setItem('isLoggedIn', 'true');
+                sessionStorage.setItem('username', user.username);
+                sessionStorage.setItem('role', user.role || 'user');
+
+                // Check if user has admin privileges or redirect accordingly
+                if (user.role === 'admin' || usernameInput.toLowerCase() === 'admin') {
+                    window.location.href = 'index.html'; // Redirect to admin dashboard if applicable
+                } else {
+                    window.location.href = 'index.html'; // Redirect to standard user home page
+                }
+
+            } catch (err) {
+                console.error('Login error:', err);
+                alert('Connection error. Could not reach database.');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerText = "LOG IN";
+            }
+        });
+    </script>
+
+</body>
+</html>
