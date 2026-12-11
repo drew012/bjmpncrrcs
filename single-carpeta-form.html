@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Single Carpeta Form - BJMP RCS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link rel="stylesheet" href="reportstyle.css">
+    <style>
+        .sc-form-container {
+            max-width: 46rem;
+            margin: 3rem auto 5rem;
+            padding: 0 1.25rem;
+        }
+
+        .sc-header-card {
+            background-color: rgba(30, 41, 59, 0.55);
+            border: 1px solid rgba(51, 65, 85, 0.7);
+            border-top: 8px solid #22d3ee;
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .sc-header-card h1 {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+        }
+
+        .sc-header-card p {
+            color: #94a3b8;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .sc-required-note {
+            color: #f87171;
+            font-size: 0.8rem;
+            margin-top: 0.75rem;
+            font-weight: 600;
+        }
+
+        .sc-field-card {
+            background-color: rgba(30, 41, 59, 0.45);
+            border: 1px solid rgba(51, 65, 85, 0.6);
+            border-radius: 1rem;
+            padding: 1.75rem;
+            margin-bottom: 1.15rem;
+            transition: border-color 0.2s ease;
+            
+        }
+
+        .sc-field-card:focus-within {
+            border-color: #22d3ee;
+        }
+
+        .sc-question-label {
+            display: block;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #f8fafc;
+            margin-bottom: 0.4rem;
+            line-height: 1.45;
+        }
+
+        .sc-req-star {
+            color: #f87171;
+            margin-left: 0.2rem;
+        }
+
+        .sc-sub-hint {
+            display: block;
+            font-size: 0.8rem;
+            font-style: italic;
+            color: #94a3b8;
+            margin-bottom: 0.85rem;
+           
+        }
+
+        .sc-input,
+        .sc-select {
+            width: 95%;
+            background-color: #020617;
+            border: 1px solid #334155;
+            border-radius: 0.65rem;
+            padding: 0.75rem 1rem;
+            color: #ffffff;
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .sc-input:focus,
+        .sc-select:focus {
+            border-color: #22d3ee;
+        }
+
+        .sc-date-input {
+            max-width: 240px;
+            color-scheme: dark;
+        }
+
+        .sc-actions-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1.75rem;
+        }
+
+        .btn-clear-form {
+            background: none;
+            border: none;
+            color: #f87171;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 0.5rem 0.75rem;
+        }
+
+        .btn-clear-form:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header-nav">
+        <div class="nav-container">
+            <a href="home1.html" style="text-decoration: none; display: flex; align-items: center; gap: 0.75rem;">
+                <img src="rcs.png" alt="BJMPRCS Logo" class="logo-img">
+                <span class="logo-text">BJMPRCS</span>
+            </a>
+            <nav class="desktop-menu">
+                
+                <a href="compliancekit.html" class="nav-link">Compliance Kit</a>
+                <a href="home1.html" class="nav-link">Home</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="sc-form-container">
+        <div class="sc-header-card">
+            <h1>Single Carpeta Report Form</h1>
+            <p>Weekly encoding compliance tracker for PDL data in the Welfare and Development (WD) Module.</p>
+            <div class="sc-required-note">* Indicates required question</div>
+        </div>
+
+        <form id="singleCarpetaForm">
+            <!-- 1. JAIL UNITS -->
+            <div class="sc-field-card">
+                <label for="sc-jail-unit" class="sc-question-label">
+                    JAIL UNITS: <span class="sc-req-star">*</span>
+                </label>
+                <select id="sc-jail-unit" class="sc-select" required>
+                    <option value="" disabled selected>Choose</option>
+                    <option value="Manila City Jail Female Dorm">Manila City Jail Female Dorm</option>
+                    <option value="Manila City Jail Male Dorm">Manila City Jail Male Dorm</option>
+                    <option value="Manila City Jail Annex">Manila City Jail Annex</option>
+                    <option value="Marikina City Jail Female Dorm">Marikina City Jail Female Dorm</option>
+                    <option value="Marikina City Jail Male Dorm">Marikina City Jail Male Dorm</option>
+                    <option value="MMDJ Annex 1">MMDJ Annex 1</option>
+                    <option value="MMDJ Annex 2">MMDJ Annex 2</option>
+                    <option value="MMDJ Annex 3">MMDJ Annex 3</option>
+                    <option value="MMDJ Annex 4">MMDJ Annex 4</option>
+                    <option value="MMDJ Annex 6">MMDJ Annex 6</option>
+                    <option value="Muntinlupa City Jail Female Dorm">Muntinlupa City Jail Female Dorm</option>
+                    <option value="Muntinlupa City Jail Male Dorm">Muntinlupa City Jail Male Dorm</option>
+                    <option value="Navotas City Jail">Navotas City Jail</option>
+                    <option value="Parañaque City Jail Female Dorm">Parañaque City Jail Female Dorm</option>
+                    <option value="Parañaque City Jail Male Dorm">Parañaque City Jail Male Dorm</option>
+                    <option value="Caloocan City Jail">Caloocan City Jail</option>
+                    <option value="Las Piñas City Jail Female Dorm">Las Piñas City Jail Female Dorm</option>
+                    <option value="Las Piñas City Jail Male Dorm">Las Piñas City Jail Male Dorm</option>
+                    <option value="Makati City Jail Female Dorm">Makati City Jail Female Dorm</option>
+                    <option value="Makati City Jail Male Dorm">Makati City Jail Male Dorm</option>
+                    <option value="Malabon City Jail Female Dorm">Malabon City Jail Female Dorm</option>
+                    <option value="Malabon City Jail Male Dorm">Malabon City Jail Male Dorm</option>
+                    <option value="Mandaluyong City Jail Female Dorm">Mandaluyong City Jail Female Dorm</option>
+                    <option value="Mandaluyong City Jail Male Dorm">Mandaluyong City Jail Male Dorm</option>
+                    <option value="Pasay City Jail Female Dorm">Pasay City Jail Female Dorm</option>
+                    <option value="Pasay City Jail Male Dorm">Pasay City Jail Male Dorm</option>
+                    <option value="Pasig City Jail Female Dorm">Pasig City Jail Female Dorm</option>
+                    <option value="Pasig City Jail Male Dorm">Pasig City Jail Male Dorm</option>
+                    <option value="Quezon City Jail Female Dorm">Quezon City Jail Female Dorm</option>
+                    <option value="Quezon City Jail Male Dorm">Quezon City Jail Male Dorm</option>
+                    <option value="San Juan City Jail">San Juan City Jail</option>
+                    <option value="Taguig City Jail Female Dorm">Taguig City Jail Female Dorm</option>
+                    <option value="Taguig City Jail Male Dorm">Taguig City Jail Male Dorm</option>
+                    <option value="Valenzuela City Jail">Valenzuela City Jail</option>
+                </select>
+            </div>
+
+            <!-- 2. Date Submitted -->
+            <div class="sc-field-card">
+                <label for="sc-date-submitted" class="sc-question-label">
+                    Date Submitted <span class="sc-req-star">*</span>
+                </label>
+                <span class="sc-sub-hint">Date</span>
+                <input type="date" id="sc-date-submitted" class="sc-input sc-date-input" required>
+            </div>
+
+            <!-- 3. Weekly Covered (Wednesday to Tuesday) -->
+            <div class="sc-field-card">
+                <label for="sc-weekly-covered" class="sc-question-label">
+                    Weekly Covered (Wednesday to Tuesday) <span class="sc-req-star">*</span>
+                </label>
+                <span class="sc-sub-hint">Indicate the date covered</span>
+                <input type="text" id="sc-weekly-covered" class="sc-input" placeholder="e.g., December 3 - December 9, 2026" required>
+            </div>
+
+            <!-- 4. Jail Population -->
+            <div class="sc-field-card">
+                <label for="sc-jail-pop" class="sc-question-label">
+                    Jail Population <span class="sc-req-star">*</span>
+                </label>
+                <input type="number" min="0" id="sc-jail-pop" class="sc-input" placeholder="Your answer" required>
+            </div>
+
+            <!-- 5. Total No. of PDL data already encoded in the WD module -->
+            <div class="sc-field-card">
+                <label for="sc-already-encoded" class="sc-question-label">
+                    Total No. of PDL data already encoded in the WD module (Not included the data encoded covered for this week) <span class="sc-req-star">*</span>
+                </label>
+                <input type="number" min="0" id="sc-already-encoded" class="sc-input" placeholder="Your answer" required>
+            </div>
+
+            <!-- 6. No. of PDL Data encoded for the week -->
+            <div class="sc-field-card">
+                <label for="sc-encoded-week" class="sc-question-label">
+                    No. of PDL Data encoded for the week <span class="sc-req-star">*</span>
+                </label>
+                <input type="number" min="0" id="sc-encoded-week" class="sc-input" placeholder="Your answer" required>
+            </div>
+
+            <!-- 7. No. of remaining PDL Data that needs to be encoded in WD Module of Single Carpeta -->
+            <div class="sc-field-card">
+                <label for="sc-remaining-pdl" class="sc-question-label">
+                    No. of remaining PDL Data that needs to be encoded in WD Module of Single Carpeta: <span class="sc-req-star">*</span>
+                </label>
+                <input type="number" min="0" id="sc-remaining-pdl" class="sc-input" placeholder="Your answer" required>
+            </div>
+
+            <div class="sc-actions-bar">
+                <button type="submit" id="sc-submit-btn" class="btn-primary" style="padding: 0.75rem 2rem; border-radius: 0.65rem;">
+                    Submit
+                </button>
+                <button type="button" class="btn-clear-form" onclick="clearSingleCarpetaForm()">
+                    Clear form
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        const SUPABASE_URL = 'https://ibdeplhebknhyidqywns.supabase.co';
+        const SUPABASE_KEY = 'sb_publishable_158pAO69sV1qQ9kOgl7NTg_rKlU-V5F';
+        const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+        // Pre-select Jail Unit if passed from single-carpeta-units.html
+        const urlParams = new URLSearchParams(window.location.search);
+        const unitParam = urlParams.get('unit');
+        const unitSelect = document.getElementById('sc-jail-unit');
+        if (unitParam) {
+            for (const opt of unitSelect.options) {
+                if (opt.value.toLowerCase() === unitParam.toLowerCase()) {
+                    opt.selected = true;
+                    break;
+                }
+            }
+        }
+
+        // Default Date Submitted to today
+        document.getElementById('sc-date-submitted').valueAsDate = new Date();
+
+        // Auto-calculate remaining PDL data while keeping field editable
+        const popInput = document.getElementById('sc-jail-pop');
+        const prevInput = document.getElementById('sc-already-encoded');
+        const weekInput = document.getElementById('sc-encoded-week');
+        const remInput = document.getElementById('sc-remaining-pdl');
+
+        function autoComputeRemaining() {
+            const pop = parseInt(popInput.value, 10);
+            const prev = parseInt(prevInput.value, 10);
+            const week = parseInt(weekInput.value, 10);
+            if (!isNaN(pop) && !isNaN(prev) && !isNaN(week)) {
+                remInput.value = Math.max(0, pop - (prev + week));
+            }
+        }
+
+        popInput.addEventListener('input', autoComputeRemaining);
+        prevInput.addEventListener('input', autoComputeRemaining);
+        weekInput.addEventListener('input', autoComputeRemaining);
+
+        function clearSingleCarpetaForm() {
+            if (confirm('Clear all fields in this form?')) {
+                document.getElementById('singleCarpetaForm').reset();
+                document.getElementById('sc-date-submitted').valueAsDate = new Date();
+            }
+        }
+
+        document.getElementById('singleCarpetaForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const submitBtn = document.getElementById('sc-submit-btn');
+            submitBtn.disabled = true;
+            submitBtn.innerText = 'Submitting...';
+
+            const payload = {
+                jail_unit: document.getElementById('sc-jail-unit').value,
+                date_submitted: document.getElementById('sc-date-submitted').value,
+                weekly_covered: document.getElementById('sc-weekly-covered').value.trim(),
+                jail_population: parseInt(document.getElementById('sc-jail-pop').value, 10),
+                already_encoded: parseInt(document.getElementById('sc-already-encoded').value, 10),
+                encoded_this_week: parseInt(document.getElementById('sc-encoded-week').value, 10),
+                remaining_pdl: parseInt(document.getElementById('sc-remaining-pdl').value, 10)
+            };
+
+            try {
+                const { error } = await supabaseClient
+                    .from('single_carpeta_submissions')
+                    .insert([payload]);
+
+                if (error) throw error;
+
+                alert('Single Carpeta report submitted successfully!');
+                window.location.href = 'compliancekit.html';
+            } catch (err) {
+                console.error('Submission error:', err);
+                alert('Failed to submit Single Carpeta report: ' + err.message);
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerText = 'Submit';
+            }
+        });
+    </script>
+
+</body>
+</html>

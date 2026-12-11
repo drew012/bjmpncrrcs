@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Single Carpeta - Select Jail Unit | BJMPRCS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="reportstyle.css">
+</head>
+<body>
+
+    <header class="header-nav">
+        <div class="nav-container">
+            <a href="home1.html" style="text-decoration: none; display: flex; align-items: center; gap: 0.75rem;">
+                <img src="rcs.png" alt="BJMPRCS Logo" class="logo-img">
+                <span class="logo-text">BJMPRCS</span>
+            </a>
+            
+            <nav class="desktop-menu">
+                <a href="home1.html" class="nav-link">Home</a>
+                <a href="compliancekit.html" class="nav-link">Compliance Kit</a>
+            </nav>
+
+            <div class="desktop-menu">
+                <a href="#units" class="btn-primary">Select Unit</a>
+            </div>
+
+            <button id="menu-btn" class="mobile-menu-btn">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="mobile-menu">
+            <a href="home1.html">Home</a>
+            <a href="compliancekit.html">Compliance Kit</a>
+            <div style="margin-top: 1rem;">
+                <a href="#units" class="btn-primary" style="display: block; text-align: center;">Select Unit</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero-section reveal">
+        <div class="hero-flex-row">
+            <img src="rcs.png" alt="BJMPRCS Logo" class="hero-logo-img">
+            
+            <div class="hero-banner-content">
+                <h1 class="hero-banner-title">
+                    SINGLE CARPETA MONITORING
+                </h1>
+                <p class="hero-banner-text">
+                    Select your respective jail unit below to proceed with encoding your Weekly Single Carpeta PDL data report.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="units" class="units-section">
+        <div class="section-container">
+            <div class="section-header reveal">
+                <h2 class="section-title">Select Your Jail Unit</h2>
+                <p class="section-subtitle">Click on your assigned facility badge to open the Single Carpeta submission form for your unit.</p>
+            </div>
+
+            <div class="units-grid reveal" id="sc-units-grid">
+                <!-- Rendered cleanly from unit list -->
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer reveal">
+        <div class="footer-container">
+            <p>&copy; 2026 BJMP Regional Chaplaincy Section. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="home1.html">Home</a>
+                <a href="compliancekit.html">Compliance Kit</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const jailUnits = [
+            { name: 'Manila City Jail Female Dorm', img: 'MJfem.jpg' },
+            { name: 'Manila City Jail Male Dorm', img: 'MJmale.jpg' },
+            { name: 'Manila City Jail Annex', img: 'Mannex1.jpg' },
+            { name: 'Marikina City Jail Female Dorm', img: 'MarFemale.jpg' },
+            { name: 'Marikina City Jail Male Dorm', img: 'MarMale.jpg' },
+            { name: 'MMDJ Annex 1', img: 'mmdjannex1.jpg' },
+            { name: 'MMDJ Annex 2', img: 'mmdjannex2.jpg' },
+            { name: 'MMDJ Annex 3', img: 'images.jpg' },
+            { name: 'MMDJ Annex 4', img: 'mmdj4.jpg' },
+            { name: 'MMDJ Annex 6', img: 'mmdjannex6.jpg' },
+            { name: 'Muntinlupa City Jail Female Dorm', img: 'MunFem.jpg' },
+            { name: 'Muntinlupa City Jail Male Dorm', img: 'MunMale.jpg' },
+            { name: 'Navotas City Jail', img: 'navotas.jpg' },
+            { name: 'Parañaque City Jail Female Dorm', img: 'ParFemale.jpg' },
+            { name: 'Parañaque City Jail Male Dorm', img: 'paranaquemd.png' },
+            { name: 'Caloocan City Jail', img: 'bjmp.png' },
+            { name: 'Las Piñas City Jail Female Dorm', img: 'bjmp.png' },
+            { name: 'Las Piñas City Jail Male Dorm', img: 'bjmp.png' },
+            { name: 'Makati City Jail Female Dorm', img: 'bjmp.png' },
+            { name: 'Makati City Jail Male Dorm', img: 'bjmp.png' },
+            { name: 'Malabon City Jail Female Dorm', img: 'bjmp.png' },
+            { name: 'Malabon City Jail Male Dorm', img: 'bjmp.png' },
+            { name: 'Mandaluyong City Jail Female Dorm', img: 'bjmp.png' },
+            { name: 'Mandaluyong City Jail Male Dorm', img: 'bjmp.png' },
+            { name: 'Pasay City Jail Female Dorm', img: 'bjmp.png' },
+            { name: 'Pasay City Jail Male Dorm', img: 'bjmp.png' },
+            { name: 'Pasig City Jail Female Dorm', img: 'bjmp.png' },
+            { name: 'Pasig City Jail Male Dorm', img: 'bjmp.png' },
+            { name: 'Quezon City Jail Female Dorm', img: 'bjmp.png' },
+            { name: 'Quezon City Jail Male Dorm', img: 'bjmp.png' },
+            { name: 'San Juan City Jail', img: 'bjmp.png' },
+            { name: 'Taguig City Jail Female Dorm', img: 'bjmp.png' },
+            { name: 'Taguig City Jail Male Dorm', img: 'bjmp.png' },
+            { name: 'Valenzuela City Jail', img: 'bjmp.png' }
+        ];
+
+        const grid = document.getElementById('sc-units-grid');
+        grid.innerHTML = jailUnits.map(unit => `
+            <a href="single-carpeta-form.html?unit=${encodeURIComponent(unit.name)}" class="unit-card">
+                <img src="${unit.img}" alt="${unit.name}" class="unit-logo" onerror="this.src='bjmp.png'">
+                <span class="unit-name">${unit.name}</span>
+            </a>
+        `).join('');
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('active'));
+
+        // Scroll Reveal
+        const observer = new IntersectionObserver((entries, obs) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    obs.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+
+</body>
+</html>

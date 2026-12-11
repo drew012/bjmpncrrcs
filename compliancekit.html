@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compliance Kit - BJMP Regional Chaplaincy Section</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .ck-modern-page {
+            padding: 2.5rem 0 5rem;
+            min-height: calc(100vh - 10rem);
+            background: radial-gradient(circle at top right, rgba(34, 211, 238, 0.08), transparent 45%), #0b1329;
+        }
+
+        /* Top Command Banner */
+        .ck-hero-banner {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(8, 51, 68, 0.75));
+            border: 1px solid rgba(34, 211, 238, 0.25);
+            border-radius: 1.5rem;
+            padding: 2rem 2.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            box-shadow: 0 20px 40px rgba(2, 6, 23, 0.5);
+        }
+
+        @media (min-width: 900px) {
+            .ck-hero-banner {
+                flex-direction: row;
+                align-items: center;
+            }
+        }
+
+        .ck-hero-left {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        .ck-hero-badge {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: #ffffff;
+            padding: 4px;
+            object-fit: contain;
+            box-shadow: 0 0 25px rgba(34, 211, 238, 0.35);
+            flex-shrink: 0;
+        }
+
+        .ck-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #22d3ee;
+            background: rgba(34, 211, 238, 0.12);
+            border: 1px solid rgba(34, 211, 238, 0.3);
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            margin-bottom: 0.5rem;
+        }
+
+        .ck-hero-title {
+            font-size: 1.85rem;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: 0.03em;
+            line-height: 1.2;
+        }
+
+        .ck-hero-sub {
+            color: #94a3b8;
+            font-size: 0.925rem;
+            margin-top: 0.25rem;
+        }
+
+        .ck-hero-right {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+
+        @media (min-width: 900px) {
+            .ck-hero-right {
+                align-items: flex-end;
+            }
+        }
+
+        .ck-live-strip {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .ck-pill-clock {
+            background: rgba(2, 6, 23, 0.8);
+            border: 1px solid #1e293b;
+            color: #e2e8f0;
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 0.45rem 0.85rem;
+            border-radius: 0.6rem;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Horizontal Category Tabs + Search Bar */
+        .ck-toolbar {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+        }
+
+        @media (min-width: 1024px) {
+            .ck-toolbar {
+                flex-direction: row;
+                align-items: center;
+            }
+        }
+
+        .ck-tabs-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .ck-pill-tab {
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid #1e293b;
+            color: #94a3b8;
+            padding: 0.6rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            transition: all 0.2s ease;
+        }
+
+        .ck-pill-tab:hover {
+            border-color: #22d3ee;
+            color: #ffffff;
+        }
+
+        .ck-pill-tab.active {
+            background: #22d3ee;
+            color: #020617;
+            border-color: #22d3ee;
+            box-shadow: 0 4px 18px rgba(34, 211, 238, 0.35);
+        }
+
+        .ck-tab-count {
+            background: rgba(2, 6, 23, 0.2);
+            padding: 0.1rem 0.45rem;
+            border-radius: 9999px;
+            font-size: 0.7rem;
+        }
+
+        .ck-search-wrap {
+            position: relative;
+            width: 100%;
+            max-width: 280px;
+        }
+
+        .ck-search-wrap i {
+            position: absolute;
+            left: 0.9rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #22d3ee;
+            font-size: 0.85rem;
+        }
+
+        .ck-search-wrap input {
+            width: 100%;
+            background: #020617;
+            border: 1px solid #334155;
+            border-radius: 9999px;
+            padding: 0.6rem 1rem 0.6rem 2.35rem;
+            color: #ffffff;
+            font-size: 0.85rem;
+            outline: none;
+        }
+
+        .ck-search-wrap input:focus {
+            border-color: #22d3ee;
+        }
+
+        /* Bento Grid: Reports on Left, Warden Upload & Quick Links on Right */
+        .ck-bento-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.75rem;
+            align-items: start;
+        }
+
+        @media (min-width: 960px) {
+            .ck-bento-layout {
+                grid-template-columns: 1fr 340px;
+            }
+        }
+
+        .ck-bento-cards {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+        }
+
+        @media (min-width: 640px) {
+            .ck-bento-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .ck-module-card {
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid #1e293b;
+            border-left: 4px solid #22d3ee;
+            border-radius: 1.15rem;
+            padding: 1.5rem;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 1.25rem;
+            transition: all 0.25s ease;
+        }
+
+        .ck-module-card:hover {
+            transform: translateY(-4px);
+            border-color: #22d3ee;
+            background: rgba(30, 41, 59, 0.7);
+            box-shadow: 0 12px 28px rgba(6, 182, 212, 0.16);
+        }
+
+        .ck-module-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .ck-module-icon {
+            width: 3rem;
+            height: 3rem;
+            border-radius: 0.85rem;
+            background: rgba(34, 211, 238, 0.12);
+            color: #22d3ee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+
+        .ck-schedule-tag {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #34d399;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.25);
+            padding: 0.2rem 0.6rem;
+            border-radius: 9999px;
+        }
+
+        .ck-module-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 0.35rem;
+        }
+
+        .ck-module-desc {
+            font-size: 0.84rem;
+            color: #94a3b8;
+            line-height: 1.5;
+        }
+
+        .ck-module-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 0.85rem;
+            border-top: 1px solid rgba(51, 65, 85, 0.45);
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #22d3ee;
+        }
+
+        /* Right Sticky Action Panel */
+        .ck-side-panel {
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid #1e293b;
+            border-radius: 1.25rem;
+            padding: 1.75rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .ck-dropzone-box {
+            border: 1.5px dashed rgba(34, 211, 238, 0.45);
+            background: rgba(2, 6, 23, 0.65);
+            border-radius: 1rem;
+            padding: 1.5rem 1.25rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .ck-dropzone-box:hover {
+            border-color: #22d3ee;
+            background: rgba(8, 51, 68, 0.35);
+        }
+
+        .ck-dropzone-box i {
+            font-size: 2rem;
+            color: #22d3ee;
+            margin-bottom: 0.75rem;
+        }
+
+        .ck-side-btn-secondary {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            width: 100%;
+            padding: 0.85rem 1rem;
+            border-radius: 0.85rem;
+            background: rgba(30, 41, 59, 0.7);
+            border: 1px solid #334155;
+            color: #f8fafc;
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .ck-side-btn-secondary:hover {
+            border-color: #22d3ee;
+            color: #22d3ee;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header-nav">
+        <div class="nav-container">
+            <a href="home1.html" style="text-decoration: none; display: flex; align-items: center; gap: 0.75rem;">
+                <img src="rcs.png" alt="BJMPRCS Logo" class="logo-img">
+                <span class="logo-text">BJMP RCS</span>
+            </a>
+            
+            <nav class="desktop-menu">
+                <a href="home1.html#home" class="nav-link">Home</a>
+                <a href="home1.html#about" class="nav-link">About</a>
+                <a href="home1.html#announcements" class="nav-link">After Activity Report</a>
+                <a href="compliancekit.html" class="nav-link" style="color: #22d3ee;">Compliance Kit</a>
+                <a href="home1.html#memorandum-circular" class="nav-link">Memorandum Circular</a>
+                <a href="home1.html#services" class="nav-link">Core Mandates</a>
+                <a href="home1.html#contact" class="nav-link">Contact</a>
+            </nav>
+
+            <div class="desktop-menu">
+                <a href="index.html" class="btn-primary">Logout</a>
+            </div>
+
+            <button id="menu-btn" class="mobile-menu-btn">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="mobile-menu">
+            <a href="home1.html#home">Home</a>
+            <a href="home1.html#about">About</a>
+            <a href="home1.html#announcements">After Activity Report</a>
+            <a href="compliancekit.html" style="color: #22d3ee;">Compliance Kit</a>
+            <a href="home1.html#memorandum-circular">Memorandum Circular</a>
+            <a href="home1.html#services">Core Mandates</a>
+            <a href="home1.html#contact">Contact</a>
+            <div style="margin-top: 1rem;">
+                <a href="index.html" class="btn-primary" style="display: block; text-align: center;">Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="ck-modern-page">
+        <div class="section-container">
+
+            <!-- Top Command Banner -->
+            <div class="ck-hero-banner">
+                <div class="ck-hero-left">
+                    <img src="rcs.png" alt="BJMPRCS Badge" class="ck-hero-badge">
+                    <div>
+                        <span class="ck-kicker"><i class="fa-solid fa-shield-halved"></i> Regional Chaplaincy Section</span>
+                        <h1 class="ck-hero-title">RCS COMPLIANCE KIT</h1>
+                        <p class="ck-hero-sub">Select a reporting period below to encode unit compliance data or upload warden-signed scanned copies.</p>
+                    </div>
+                </div>
+
+                <div class="ck-hero-right">
+                    <div class="ck-live-strip">
+                        <span class="ck-pill-clock"><i class="fa-regular fa-calendar" style="color:#22d3ee; margin-right:0.4rem;"></i><span id="ck-live-date">December 11, 2026</span></span>
+                        <span class="ck-pill-clock"><i class="fa-regular fa-clock" style="color:#22d3ee; margin-right:0.4rem;"></i><span id="ck-live-clock">12:58:14 PM</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Horizontal Pill Tabs & Search -->
+            <div class="ck-toolbar">
+                <div class="ck-tabs-bar" id="ck-tabs-bar">
+                    <button type="button" class="ck-pill-tab active" data-category="WEEKLY">
+                        <i class="fa-solid fa-table-list"></i> WEEKLY <span class="ck-tab-count">2</span>
+                    </button>
+                    <button type="button" class="ck-pill-tab" data-category="MONTHLY">
+                        <i class="fa-regular fa-calendar-days"></i> MONTHLY <span class="ck-tab-count">2</span>
+                    </button>
+                    <button type="button" class="ck-pill-tab" data-category="QUARTERLY">
+                        <i class="fa-solid fa-chart-column"></i> QUARTERLY <span class="ck-tab-count">2</span>
+                    </button>
+                    <button type="button" class="ck-pill-tab" data-category="BI-ANNUAL">
+                        <i class="fa-solid fa-folder-open"></i> BI-ANNUAL <span class="ck-tab-count">1</span>
+                    </button>
+                    <button type="button" class="ck-pill-tab" data-category="ANNUAL">
+                        <i class="fa-solid fa-landmark"></i> ANNUAL <span class="ck-tab-count">1</span>
+                    </button>
+                    <button type="button" class="ck-pill-tab" data-category="EVENT ACTIVITIES">
+                        <i class="fa-solid fa-star"></i> OBSERVANCES <span class="ck-tab-count">2</span>
+                    </button>
+                </div>
+
+                <div class="ck-search-wrap">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="ck-search-input" placeholder="Filter report modules...">
+                </div>
+            </div>
+
+            <!-- Bento Grid Content -->
+            <div class="ck-bento-layout">
+                <!-- Left Cards Grid -->
+                <div>
+                    <h2 id="ck-current-category" style="font-size: 1.15rem; font-weight: 700; color: #ffffff; margin-bottom: 1rem; letter-spacing: 0.03em;">
+                        WEEKLY REPORTS
+                    </h2>
+                    <div class="ck-bento-cards" id="ck-cards-grid"></div>
+                </div>
+
+                <!-- Right Action Panel -->
+                <aside class="ck-side-panel">
+                    <div>
+                        <h3 style="font-size: 1rem; font-weight: 700; color: #ffffff; margin-bottom: 0.3rem;">Official Transmittal</h3>
+                        <p style="font-size: 0.8rem; color: #94a3b8; line-height: 1.45;">Submit scanned PDF/image copies duly signed by the City/Municipal/District Jail Warden.</p>
+                    </div>
+
+                    <div class="ck-dropzone-box" onclick="openCkUploadModal()">
+                        <i class="fa-solid fa-file-signature"></i>
+                        <div style="font-size: 0.88rem; font-weight: 700; color: #ffffff; margin-bottom: 0.25rem;">
+                            Upload Signed Report
+                        </div>
+                        <div style="font-size: 0.75rem; color: #94a3b8;">
+                            Click to attach Warden-Signed PDF or JPG
+                        </div>
+                    </div>
+
+                    <a href="Report.html" class="ck-side-btn-secondary">
+                        <i class="fa-solid fa-folder-open" style="color: #22d3ee;"></i>
+                        <span>VIEW SUBMITTED AAR REPORTS</span>
+                    </a>
+
+                    <a href="single-carpeta-units.html" class="ck-side-btn-secondary">
+                        <i class="fa-solid fa-id-card" style="color: #34d399;"></i>
+                        <span>ENCODE SINGLE CARPETA</span>
+                    </a>
+                </aside>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <p>&copy; 2026 BJMP Regional Chaplaincy Section. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="home1.html#home">Home</a>
+                <a href="home1.html#contact">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scanned Copy Upload Modal -->
+    <div id="ck-upload-modal" class="mc-modal">
+        <div class="mc-modal-content">
+            <div class="mc-modal-header">
+                <div>
+                    <span class="announcement-date" style="margin-bottom: 0.4rem;">WARDEN-SIGNED REPORT</span>
+                    <h3 class="feature-title" style="margin-bottom: 0;">Upload Scanned Copy of Report</h3>
+                </div>
+                <button type="button" class="mc-modal-close" onclick="closeCkUploadModal()">&times;</button>
+            </div>
+            <form id="ck-upload-form">
+                <div class="form-group">
+                    <label class="form-label">Jail Unit / Facility</label>
+                    <input type="text" id="ck-unit-name" class="form-input" placeholder="e.g., Manila City Jail Male Dorm" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Report Category & Title</label>
+                    <input type="text" id="ck-report-title" class="form-input" placeholder="e.g., Weekly Values Focus Report - Dec 2026" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Scanned PDF / Image File</label>
+                    <input type="file" id="ck-scanned-file" class="form-input" accept=".pdf,.jpg,.jpeg,.png" required>
+                </div>
+                <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem;">
+                    <button type="button" class="btn-secondary" style="padding: 0.625rem 1.25rem;" onclick="closeCkUploadModal()">Cancel</button>
+                    <button type="submit" class="btn-primary" id="ck-submit-scan-btn">Upload Scanned Report</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (menuBtn && mobileMenu) {
+            menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('active'));
+        }
+
+        function updateComplianceClock() {
+            const now = new Date();
+            document.getElementById('ck-live-date').textContent = now.toLocaleDateString('en-US', {
+                month: 'long', day: 'numeric', year: 'numeric'
+            });
+            document.getElementById('ck-live-clock').textContent = now.toLocaleTimeString('en-US', {
+                hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true
+            });
+        }
+        updateComplianceClock();
+        setInterval(updateComplianceClock, 1000);
+
+        const complianceKitData = {
+            'WEEKLY': [
+                { title: 'Single Carpeta', subtitle: 'Weekly PDL encoding compliance tracker in the WD Module.', schedule: 'Wed – Tue Cycle', icon: 'fa-id-card-clip', url: 'single-carpeta-units.html' },
+                { title: 'Weekly Data', subtitle: 'Values Focus & Flag Ceremony attendance accomplishment log.', schedule: 'Every Friday', icon: 'fa-table-cells', url: 'Report.html' }
+            ],
+            'MONTHLY': [
+                { title: 'Monthly Religious Services', subtitle: 'Consolidated worship services & bible study sessions summary.', schedule: 'Monthly', icon: 'fa-book-bible', url: 'Report.html' },
+                { title: 'Monthly Pastoral Counseling', subtitle: 'Personnel & PDL spiritual counseling accomplishment tracker.', schedule: 'Monthly', icon: 'fa-hands-praying', url: 'Report.html' }
+            ],
+            'QUARTERLY': [
+                { title: 'Quarterly Moral Recovery', subtitle: 'Unit values formation & behavioral progress evaluation.', schedule: 'Quarterly', icon: 'fa-chart-line', url: 'Report.html' },
+                { title: 'Accredited Volunteers Roster', subtitle: 'Updated list of accredited religious volunteers & pastors.', schedule: 'Quarterly', icon: 'fa-users-gear', url: 'Report.html' }
+            ],
+            'BI-ANNUAL': [
+                { title: 'Semi-Annual Accomplishment', subtitle: '6-month regional chaplaincy program audit & summary.', schedule: 'Every 6 Months', icon: 'fa-folder-tree', url: 'Report.html' }
+            ],
+            'ANNUAL': [
+                { title: 'Annual Performance Report', subtitle: 'Year-end spiritual & moral recovery comprehensive report.', schedule: 'Year-End', icon: 'fa-landmark-flag', url: 'Report.html' }
+            ],
+            'EVENT ACTIVITIES': [
+                { title: 'Special Observances AAR', subtitle: 'Holy Week, Ramadan, Christmas & national religious observances.', schedule: 'Event-Based', icon: 'fa-star', url: 'Report.html' },
+                { title: 'Values Enrichment Seminar', subtitle: 'Regional personnel spiritual retreat & seminar documentation.', schedule: 'Event-Based', icon: 'fa-award', url: 'Report.html' }
+            ]
+        };
+
+        let activeCkCategory = 'WEEKLY';
+        let ckSearchTerm = '';
+
+        function renderComplianceCards() {
+            const grid = document.getElementById('ck-cards-grid');
+            const titleEl = document.getElementById('ck-current-category');
+            titleEl.textContent = `${activeCkCategory} REPORTS`;
+
+            const items = complianceKitData[activeCkCategory] || [];
+            const filtered = items.filter(item =>
+                item.title.toLowerCase().includes(ckSearchTerm.toLowerCase()) ||
+                item.subtitle.toLowerCase().includes(ckSearchTerm.toLowerCase())
+            );
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; padding: 2.5rem; color: #94a3b8;">No report forms match your search.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(item => `
+                <a href="${item.url}" class="ck-module-card">
+                    <div>
+                        <div class="ck-module-top">
+                            <div class="ck-module-icon"><i class="fa-solid ${item.icon}"></i></div>
+                            <span class="ck-schedule-tag">${item.schedule}</span>
+                        </div>
+                        <h4 class="ck-module-title" style="margin-top: 1rem;">${item.title}</h4>
+                        <p class="ck-module-desc">${item.subtitle}</p>
+                    </div>
+                    <div class="ck-module-footer">
+                        <span>Open Submission Portal</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </a>
+            `).join('');
+        }
+
+        document.querySelectorAll('.ck-pill-tab').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.ck-pill-tab').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                activeCkCategory = btn.getAttribute('data-category');
+                renderComplianceCards();
+            });
+        });
+
+        document.getElementById('ck-search-input').addEventListener('input', (e) => {
+            ckSearchTerm = e.target.value.trim();
+            renderComplianceCards();
+        });
+
+        renderComplianceCards();
+
+        function openCkUploadModal() {
+            document.getElementById('ck-upload-modal').classList.add('active');
+        }
+
+        function closeCkUploadModal() {
+            document.getElementById('ck-upload-modal').classList.remove('active');
+        }
+
+        document.getElementById('ck-upload-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const unit = document.getElementById('ck-unit-name').value.trim();
+            const title = document.getElementById('ck-report-title').value.trim();
+            alert(`Scanned report "${title}" for ${unit} has been queued for submission!`);
+            document.getElementById('ck-upload-form').reset();
+            closeCkUploadModal();
+        });
+    </script>
+
+</body>
+</html>

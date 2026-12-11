@@ -69,6 +69,7 @@
             <button class="nav-btn active" onclick="switchTab('home', this)">Home</button>
             <button class="nav-btn" onclick="switchTab('users', this)">Users</button>
             <button class="nav-btn" onclick="switchTab('responses', this)">Report Responses</button>
+            <button class="nav-btn" onclick="switchTab('singlecarpeta', this)">Single Carpeta</button>
             <button class="nav-btn" onclick="switchTab('memorandum', this)">Memorandum Circulars</button>
             <button class="nav-btn logout-btn" onclick="logout()">Log Out</button>
         </div>
@@ -89,13 +90,17 @@
                     <p id="total-reports-count">0</p>
                 </div>
                 <div class="stat-card">
+                    <h3>Single Carpeta Records</h3>
+                    <p id="total-sc-count">0</p>
+                </div>
+                <div class="stat-card">
                     <h3>Memorandum Circulars</h3>
                     <p id="total-mc-count">0</p>
                 </div>
             </div>
             <div style="background-color: rgba(30, 41, 59, 0.4); border: 1px solid rgba(51, 65, 85, 0.6); border-radius: 1rem; padding: 2rem;">
                 <h3 style="color: #ffffff; margin-bottom: 1rem;">Welcome to the Regional Personnel Records & Management Division Admin Control Panel</h3>
-                <p style="color: #94a3b8; line-height: 1.6;">Use the navigation buttons above to manage registered user accounts, review submitted After Activity Reports (AAR), and upload Memorandum Circular files displayed on the main portal.</p>
+                <p style="color: #94a3b8; line-height: 1.6;">Use the navigation buttons above to manage registered user accounts, review submitted After Activity Reports (AAR), monitor Single Carpeta encoding submissions, and upload Memorandum Circular files.</p>
             </div>
         </div>
 
@@ -153,6 +158,30 @@
                     </thead>
                     <tbody id="responses-table-body">
                         <tr><td colspan="7" style="text-align: center; color: #94a3b8;">Loading report responses...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- SINGLE CARPETA RECORDS PANEL -->
+        <div id="singlecarpeta-panel" class="section-panel">
+            <h2>Single Carpeta Database Records</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date Submitted</th>
+                            <th>Jail Unit</th>
+                            <th>Weekly Covered</th>
+                            <th>Jail Population</th>
+                            <th>Already Encoded</th>
+                            <th>Encoded This Week</th>
+                            <th>Remaining PDL</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sc-admin-table-body">
+                        <tr><td colspan="8" style="text-align: center; color: #94a3b8;">Loading Single Carpeta records...</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -221,7 +250,6 @@
         const SUPABASE_KEY = 'sb_publishable_158pAO69sV1qQ9kOgl7NTg_rKlU-V5F'; 
         const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-        // Populate Year Dropdown (2026 down to 2005)
         const mcYearSelect = document.getElementById('mc-year');
         for (let y = 2026; y >= 2005; y--) {
             const opt = document.createElement('option');
@@ -244,6 +272,9 @@
             } else if (tabName === 'responses') {
                 document.getElementById('responses-panel').classList.add('active');
                 fetchResponses();
+            } else if (tabName === 'singlecarpeta') {
+                document.getElementById('singlecarpeta-panel').classList.add('active');
+                fetchSingleCarpeta();
             } else if (tabName === 'memorandum') {
                 document.getElementById('memorandum-panel').classList.add('active');
                 fetchMemorandumCirculars();
@@ -264,12 +295,8 @@
             const is_active = document.getElementById('new-status').value === 'true';
 
             try {
-                const { error } = await supabaseClient
-                    .from('users')
-                    .insert([{ username, password, role, is_active }]);
-
+                const { error } = await supabaseClient.from('users').insert([{ username, password, role, is_active }]);
                 if (error) throw error;
-
                 alert('New user added successfully!');
                 document.getElementById('add-user-form').reset();
                 fetchUsers();
@@ -281,11 +308,7 @@
         async function fetchUsers() {
             const tbody = document.getElementById('users-table-body');
             try {
-                const { data: users, error } = await supabaseClient
-                    .from('users')
-                    .select('*')
-                    .order('created_at', { ascending: false });
-
+                const { data: users, error } = await supabaseClient.from('users').select('*').order('created_at', { ascending: false });
                 if (error) throw error;
 
                 document.getElementById('total-users-count').innerText = users ? users.length : 0;
@@ -344,7 +367,6 @@
                     .from('users')
                     .update({ username: newUsername, password: newPassword, role: newRole, is_active: newStatus })
                     .eq('id', userId);
-
                 if (error) throw error;
                 alert('User updated successfully!');
                 fetchUsers();
@@ -406,6 +428,59 @@
             }
         }
 
+        // --- SINGLE CARPETA RECORDS ---
+        async function fetchSingleCarpeta() {
+            const tbody = document.getElementById('sc-admin-table-body');
+            try {
+                const { data: records, error } = await supabaseClient
+                    .from('single_carpeta_submissions')
+                    .select('*')
+                    .order('created_at', { ascending: false });
+
+                if (error) throw error;
+
+                document.getElementById('total-sc-count').innerText = records ? records.length : 0;
+
+                if (!records || records.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="8" style="text-align: center; color: #94a3b8;">No Single Carpeta records submitted yet.</td></tr>`;
+                    return;
+                }
+
+                tbody.innerHTML = records.map(rec => `
+                    <tr>
+                        <td>${rec.date_submitted || 'N/A'}</td>
+                        <td style="font-weight: 600; color: #22d3ee;">${rec.jail_unit}</td>
+                        <td>${rec.weekly_covered}</td>
+                        <td>${rec.jail_population}</td>
+                        <td>${rec.already_encoded}</td>
+                        <td>${rec.encoded_this_week}</td>
+                        <td style="font-weight: 700; color: #f87171;">${rec.remaining_pdl}</td>
+                        <td>
+                            <button class="action-btn delete-btn" onclick="deleteSingleCarpeta('${rec.id}')">Delete</button>
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (err) {
+                console.error('Error fetching Single Carpeta:', err);
+                tbody.innerHTML = `<tr><td colspan="8" style="text-align: center; color: #f87171;">Failed to load Single Carpeta records: ${err.message}</td></tr>`;
+            }
+        }
+
+        async function deleteSingleCarpeta(recId) {
+            if (!confirm('Delete this Single Carpeta record?')) return;
+            try {
+                const { error } = await supabaseClient
+                    .from('single_carpeta_submissions')
+                    .delete()
+                    .eq('id', recId);
+                if (error) throw error;
+                alert('Single Carpeta record deleted.');
+                fetchSingleCarpeta();
+            } catch (err) {
+                alert('Failed to delete record: ' + err.message);
+            }
+        }
+
         // --- MEMORANDUM CIRCULARS UPLOAD & MANAGEMENT ---
         document.getElementById('upload-mc-form').addEventListener('submit', async (e) => {
             e.preventDefault();
@@ -414,8 +489,7 @@
             const dateIssued = document.getElementById('mc-date').value.trim();
             const docNo = document.getElementById('mc-doc-no').value.trim();
             const subject = document.getElementById('mc-subject').value.trim();
-            const fileInput = document.getElementById('mc-file');
-            const file = fileInput.files[0];
+            const file = document.getElementById('mc-file').files[0];
 
             if (!file) {
                 alert('Please select a file to upload.');
@@ -426,7 +500,6 @@
             uploadBtn.innerText = 'Uploading...';
 
             try {
-                // 1. Upload file to Supabase Storage bucket 'memorandum_files'
                 const cleanFileName = `${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
                 const filePath = `${year}/${cleanFileName}`;
 
@@ -436,14 +509,10 @@
 
                 if (uploadError) throw uploadError;
 
-                // 2. Get public URL of uploaded file
                 const { data: publicUrlData } = supabaseClient.storage
                     .from('memorandum_files')
                     .getPublicUrl(filePath);
 
-                const fileUrl = publicUrlData.publicUrl;
-
-                // 3. Insert record into 'memorandum_circulars' table
                 const { error: insertError } = await supabaseClient
                     .from('memorandum_circulars')
                     .insert([{
@@ -451,7 +520,7 @@
                         date_issued: dateIssued,
                         doc_no: docNo,
                         subject: subject,
-                        file_url: fileUrl
+                        file_url: publicUrlData.publicUrl
                     }]);
 
                 if (insertError) throw insertError;
@@ -460,7 +529,6 @@
                 document.getElementById('upload-mc-form').reset();
                 fetchMemorandumCirculars();
             } catch (err) {
-                console.error('Upload error:', err);
                 alert('Failed to upload Memorandum Circular: ' + err.message);
             } finally {
                 uploadBtn.disabled = false;
@@ -501,7 +569,6 @@
                     `;
                 });
             } catch (err) {
-                console.error('Error fetching circulars:', err);
                 tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: #f87171;">Failed to load Memorandum Circulars.</td></tr>`;
             }
         }
@@ -509,11 +576,7 @@
         async function deleteMemorandum(mcId) {
             if (!confirm('Delete this Memorandum Circular?')) return;
             try {
-                const { error } = await supabaseClient
-                    .from('memorandum_circulars')
-                    .delete()
-                    .eq('id', mcId);
-
+                const { error } = await supabaseClient.from('memorandum_circulars').delete().eq('id', mcId);
                 if (error) throw error;
                 alert('Memorandum Circular deleted.');
                 fetchMemorandumCirculars();
@@ -530,6 +593,9 @@
 
                 const { count: reportCount } = await supabaseClient.from('aar_submissions').select('*', { count: 'exact', head: true });
                 if (reportCount !== null) document.getElementById('total-reports-count').innerText = reportCount;
+
+                const { count: scCount } = await supabaseClient.from('single_carpeta_submissions').select('*', { count: 'exact', head: true });
+                if (scCount !== null) document.getElementById('total-sc-count').innerText = scCount;
 
                 const { count: mcCount } = await supabaseClient.from('memorandum_circulars').select('*', { count: 'exact', head: true });
                 if (mcCount !== null) document.getElementById('total-mc-count').innerText = mcCount;
