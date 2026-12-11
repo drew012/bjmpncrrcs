@@ -1,22 +1,28 @@
-/* Executive Memorandum Circular Archive Layout */
+/* Executive Daylight Memorandum Circular Archive */
 .mc-archive-page {
-    padding: 3rem 0 6rem;
+    padding: 2.75rem 0 6rem;
     min-height: calc(100vh - 10rem);
-    background: radial-gradient(circle at 85% 10%, rgba(34, 211, 238, 0.09), transparent 45%), #0b1329;
+    background-image:
+        radial-gradient(circle at 88% 12%, rgba(251, 191, 36, 0.2), transparent 40%),
+        radial-gradient(circle at 12% 85%, rgba(14, 165, 233, 0.14), transparent 45%),
+        linear-gradient(rgba(14, 165, 233, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(14, 165, 233, 0.04) 1px, transparent 1px),
+        linear-gradient(180deg, #ffffff 0%, #eff6ff 55%, #f8fafc 100%);
+    background-size: auto, auto, 34px 34px, 34px 34px, auto;
 }
 
 /* Command Hero Banner */
 .mc-hero-card {
-    background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(8, 51, 68, 0.72));
-    border: 1px solid rgba(34, 211, 238, 0.25);
+    background: linear-gradient(135deg, #ffffff 0%, #eff6ff 60%, #fef3c7 100%);
+    border: 1px solid #dbeafe;
     border-radius: 1.5rem;
     padding: 2rem 2.25rem;
-    margin-bottom: 2rem;
+    margin-bottom: 1.75rem;
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
     justify-content: space-between;
-    box-shadow: 0 20px 45px rgba(2, 6, 23, 0.5);
+    box-shadow: 0 14px 35px rgba(15, 41, 74, 0.06);
 }
 
 @media (min-width: 900px) {
@@ -29,17 +35,20 @@
 .mc-hero-left {
     display: flex;
     align-items: center;
-    gap: 1.25rem;
+    gap: 1.35rem;
 }
 
 .mc-hero-emblem {
-    width: 68px;
-    height: 68px;
+    width: 82px;
+    height: 82px;
     border-radius: 50%;
     background: #ffffff;
-    padding: 4px;
+    padding: 5px;
     object-fit: contain;
-    box-shadow: 0 0 25px rgba(34, 211, 238, 0.35);
+    border: 3px solid #ffffff;
+    box-shadow:
+        0 0 0 3px rgba(2, 132, 199, 0.22),
+        0 10px 24px rgba(15, 41, 74, 0.14);
     flex-shrink: 0;
 }
 
@@ -48,28 +57,30 @@
     align-items: center;
     gap: 0.45rem;
     font-size: 0.72rem;
-    font-weight: 700;
+    font-weight: 800;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #22d3ee;
-    background: rgba(34, 211, 238, 0.12);
-    border: 1px solid rgba(34, 211, 238, 0.3);
-    padding: 0.25rem 0.75rem;
+    color: #b45309;
+    background: #fef3c7;
+    border: 1px solid #fde68a;
+    padding: 0.28rem 0.85rem;
     border-radius: 9999px;
     margin-bottom: 0.45rem;
 }
 
 .mc-hero-title {
-    font-size: clamp(1.6rem, 3vw, 2.25rem);
-    font-weight: 800;
-    color: #ffffff;
-    letter-spacing: 0.03em;
+    font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+    font-weight: 900;
+    letter-spacing: 0.02em;
     margin: 0;
+    background: linear-gradient(135deg, #0f294a 0%, #1d4ed8 60%, #0284c7 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
 .mc-hero-sub {
-    color: #94a3b8;
-    font-size: 0.92rem;
+    color: #475569;
+    font-size: 0.94rem;
     margin: 0.3rem 0 0;
 }
 
@@ -81,26 +92,68 @@
 }
 
 .mc-metric-chip {
-    background: rgba(2, 6, 23, 0.85);
-    border: 1px solid #1e293b;
-    border-radius: 0.85rem;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.9rem;
     padding: 0.65rem 1rem;
-    min-width: 120px;
+    min-width: 115px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
 }
 
 .mc-metric-label {
     font-size: 0.68rem;
-    font-weight: 700;
+    font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: #94a3b8;
+    color: #64748b;
 }
 
 .mc-metric-val {
-    font-size: 1.15rem;
-    font-weight: 800;
-    color: #22d3ee;
+    font-size: 1.2rem;
+    font-weight: 900;
+    color: #0284c7;
     margin-top: 0.15rem;
+}
+
+/* Pinned / Starred Circulars Shelf */
+.mc-pinned-shelf {
+    display: none;
+    background: linear-gradient(135deg, #fffbeb 0%, #ffffff 100%);
+    border: 1px solid #fde68a;
+    border-left: 5px solid #d97706;
+    border-radius: 1.25rem;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.75rem;
+    box-shadow: 0 8px 22px rgba(217, 119, 6, 0.07);
+}
+
+.mc-pinned-shelf.visible {
+    display: block;
+}
+
+.mc-pinned-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.85rem;
+}
+
+.mc-pinned-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+}
+
+.mc-pinned-pill {
+    background: #ffffff;
+    border: 1px solid #fcd34d;
+    border-radius: 0.75rem;
+    padding: 0.5rem 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.8rem;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
 }
 
 /* Split Workspace: Year Sidebar + Main Repository */
@@ -113,15 +166,17 @@
 
 @media (min-width: 960px) {
     .mc-workspace-grid {
-        grid-template-columns: 250px 1fr;
+        grid-template-columns: 260px 1fr;
     }
 }
 
 .mc-year-rail {
-    background: rgba(15, 23, 42, 0.88);
-    border: 1px solid #1e293b;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-top: 4px solid #1d4ed8;
     border-radius: 1.35rem;
     padding: 1.35rem;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.04);
 }
 
 .mc-rail-header {
@@ -130,7 +185,7 @@
     align-items: center;
     padding-bottom: 0.85rem;
     margin-bottom: 0.95rem;
-    border-bottom: 1px solid #1e293b;
+    border-bottom: 1px solid #e2e8f0;
 }
 
 .mc-rail-title {
@@ -138,7 +193,7 @@
     font-weight: 800;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: #ffffff;
+    color: #0f294a;
     margin: 0;
 }
 
@@ -146,7 +201,7 @@
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 0.45rem;
-    max-height: 430px;
+    max-height: 460px;
     overflow-y: auto;
     padding-right: 0.2rem;
 }
@@ -157,20 +212,13 @@
     }
 }
 
-.mc-year-scroll::-webkit-scrollbar {
-    width: 5px;
-}
-
-.mc-year-scroll::-webkit-scrollbar-thumb {
-    background: #334155;
-    border-radius: 9999px;
-}
-
 .mc-rail-btn {
+    position: relative;
+    overflow: hidden;
     width: 100%;
-    background: #020617;
-    border: 1px solid #1e293b;
-    color: #cbd5e1;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    color: #334155;
     border-radius: 0.65rem;
     padding: 0.55rem 0.8rem;
     font-size: 0.82rem;
@@ -182,51 +230,99 @@
     transition: all 0.2s ease;
 }
 
+.mc-year-bar-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    background: rgba(2, 132, 199, 0.1);
+    z-index: 0;
+    pointer-events: none;
+}
+
+.mc-rail-btn span {
+    position: relative;
+    z-index: 1;
+}
+
 .mc-rail-btn:hover {
-    border-color: #22d3ee;
-    color: #ffffff;
+    border-color: #0284c7;
+    color: #0284c7;
+    background: #f0f9ff;
 }
 
 .mc-rail-btn.active {
-    background: #22d3ee;
-    color: #020617;
-    border-color: #22d3ee;
-    box-shadow: 0 4px 14px rgba(34, 211, 238, 0.3);
+    background: linear-gradient(135deg, #0f294a, #0284c7);
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
 }
 
 .mc-rail-btn.all-btn {
-    background: rgba(16, 185, 129, 0.14);
-    border-color: rgba(16, 185, 129, 0.4);
-    color: #34d399;
+    background: #dcfce7;
+    border-color: #86efac;
+    color: #047857;
     grid-column: 1 / -1;
     margin-bottom: 0.35rem;
 }
 
 .mc-rail-btn.all-btn.active {
-    background: #10b981;
-    color: #020617;
-    border-color: #10b981;
+    background: #059669;
+    color: #ffffff;
+    border-color: #059669;
 }
 
 .mc-year-badge {
     font-size: 0.7rem;
-    padding: 0.1rem 0.45rem;
+    padding: 0.12rem 0.48rem;
     border-radius: 9999px;
-    background: rgba(148, 163, 184, 0.15);
+    background: rgba(15, 23, 42, 0.08);
 }
 
 .mc-rail-btn.active .mc-year-badge {
-    background: rgba(2, 6, 23, 0.2);
+    background: rgba(255, 255, 255, 0.24);
 }
 
 /* Main Repository Card */
 .mc-repo-card {
-    background: rgba(15, 23, 42, 0.88);
-    border: 1px solid #1e293b;
-    border-top: 4px solid #22d3ee;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-top: 5px solid #d97706;
     border-radius: 1.35rem;
     padding: 1.75rem;
-    box-shadow: 0 20px 45px rgba(2, 6, 23, 0.45);
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.05);
+}
+
+/* Smart Topic Filter Pills */
+.mc-topic-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 1.25rem;
+}
+
+.mc-topic-chip {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    color: #475569;
+    border-radius: 9999px;
+    padding: 0.4rem 0.85rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.mc-topic-chip:hover {
+    border-color: #0284c7;
+    color: #0284c7;
+    background: #f0f9ff;
+}
+
+.mc-topic-chip.active {
+    background: #0f294a;
+    color: #ffffff;
+    border-color: #0f294a;
 }
 
 .mc-toolbar-top {
@@ -237,14 +333,14 @@
     align-items: center;
     padding-bottom: 1.25rem;
     margin-bottom: 1.25rem;
-    border-bottom: 1px solid #1e293b;
+    border-bottom: 1px solid #e2e8f0;
 }
 
 .mc-search-field {
     position: relative;
     flex: 1;
     min-width: 240px;
-    max-width: 380px;
+    max-width: 400px;
 }
 
 .mc-search-field i {
@@ -252,25 +348,26 @@
     left: 0.95rem;
     top: 50%;
     transform: translateY(-50%);
-    color: #22d3ee;
+    color: #0284c7;
     font-size: 0.85rem;
 }
 
 .mc-search-field input {
     width: 100%;
     box-sizing: border-box;
-    background: #020617;
-    border: 1px solid #334155;
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
     border-radius: 9999px;
     padding: 0.62rem 1rem 0.62rem 2.4rem;
-    color: #ffffff;
+    color: #0f172a;
     font-size: 0.85rem;
     outline: none;
-    transition: border-color 0.2s;
+    transition: border-color 0.2s, background 0.2s;
 }
 
 .mc-search-field input:focus {
-    border-color: #22d3ee;
+    background: #ffffff;
+    border-color: #0284c7;
 }
 
 .mc-toolbar-actions {
@@ -280,10 +377,19 @@
     flex-wrap: wrap;
 }
 
+.mc-select {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    color: #0f294a;
+    font-weight: 700;
+    border-radius: 0.5rem;
+    padding: 0.35rem 0.6rem;
+}
+
 .mc-view-toggle {
     display: inline-flex;
-    background: #020617;
-    border: 1px solid #334155;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
     border-radius: 0.65rem;
     padding: 0.2rem;
 }
@@ -291,7 +397,7 @@
 .mc-toggle-btn {
     background: transparent;
     border: none;
-    color: #94a3b8;
+    color: #475569;
     padding: 0.4rem 0.75rem;
     border-radius: 0.45rem;
     font-size: 0.78rem;
@@ -303,8 +409,16 @@
 }
 
 .mc-toggle-btn.active {
-    background: #22d3ee;
-    color: #020617;
+    background: #0284c7;
+    color: #ffffff;
+}
+
+/* Search Highlight Mark */
+mark.mc-hl {
+    background: #fef08a;
+    color: #0f294a;
+    padding: 0 2px;
+    border-radius: 3px;
 }
 
 /* Policy Card Grid Mode */
@@ -321,9 +435,9 @@
 }
 
 .mc-policy-item-card {
-    background: #020617;
-    border: 1px solid #1e293b;
-    border-left: 4px solid #22d3ee;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #d97706;
     border-radius: 1rem;
     padding: 1.25rem;
     display: flex;
@@ -334,30 +448,55 @@
 }
 
 .mc-policy-item-card:hover {
-    border-color: #22d3ee;
+    background: #ffffff;
+    border-color: #0284c7;
     transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
 }
 
 .mc-doc-chip {
     font-size: 0.75rem;
-    font-weight: 700;
-    color: #22d3ee;
-    background: rgba(34, 211, 238, 0.12);
-    border: 1px solid rgba(34, 211, 238, 0.28);
+    font-weight: 800;
+    color: #0369a1;
+    background: #e0f2fe;
+    border: 1px solid #bae6fd;
     padding: 0.2rem 0.6rem;
     border-radius: 0.45rem;
 }
 
 .mc-action-group {
     display: inline-flex;
-    gap: 0.45rem;
+    gap: 0.4rem;
     align-items: center;
 }
 
+.mc-icon-btn {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    color: #475569;
+    border-radius: 0.45rem;
+    padding: 0.36rem 0.55rem;
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.mc-icon-btn:hover {
+    border-color: #0284c7;
+    color: #0284c7;
+    background: #f0f9ff;
+}
+
+.mc-icon-btn.starred {
+    background: #fef3c7;
+    border-color: #fcd34d;
+    color: #d97706;
+}
+
 .mc-btn-preview {
-    background: rgba(34, 211, 238, 0.14);
-    color: #22d3ee;
-    border: 1px solid rgba(34, 211, 238, 0.35);
+    background: #fef3c7;
+    color: #b45309;
+    border: 1px solid #fde68a;
     font-weight: 700;
     font-size: 0.75rem;
     border-radius: 0.45rem;
@@ -367,8 +506,15 @@
 }
 
 .mc-btn-preview:hover {
-    background: #22d3ee;
-    color: #020617;
+    background: #d97706;
+    color: #ffffff;
+}
+
+.mc-footer-bar {
+    margin-top: 1.15rem;
+    font-size: 0.82rem;
+    color: #64748b;
+    font-weight: 600;
 }
 
 /* Document Preview Modal */
@@ -377,8 +523,8 @@
     position: fixed;
     inset: 0;
     z-index: 120;
-    background: rgba(2, 6, 23, 0.88);
-    backdrop-filter: blur(8px);
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(6px);
     padding: 1.5rem;
     align-items: center;
     justify-content: center;
@@ -389,8 +535,8 @@
 }
 
 .doc-preview-box {
-    background: #0f172a;
-    border: 1px solid #334155;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
     border-radius: 1.25rem;
     width: 100%;
     max-width: 56rem;
@@ -398,13 +544,13 @@
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+    box-shadow: 0 25px 60px rgba(15, 23, 42, 0.25);
 }
 
 .doc-preview-top {
     padding: 1rem 1.5rem;
-    background: #020617;
-    border-bottom: 1px solid #1e293b;
+    background: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -415,5 +561,13 @@
     flex: 1;
     width: 100%;
     border: none;
-    background: #1e293b;
+    background: #f1f5f9;
+}
+
+.mc-modal-close {
+    background: none;
+    border: none;
+    font-size: 1.6rem;
+    color: #475569;
+    cursor: pointer;
 }

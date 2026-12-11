@@ -6,28 +6,31 @@
     <title>BJMP Regional Chaplaincy Section (BJMPRCS)</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="index-vortex.css">
 </head>
 <body>
 
-    <header class="header-nav">
-        <div class="nav-container">
-            <a href="#home" style="text-decoration: none; display: flex; align-items: center; gap: 0.75rem;">
-                <img src="rcs.png" alt="BJMPRCS Logo" class="logo-img">
-                <span class="logo-text">BJMP RCS</span>
+    <!-- Frosted Daylight Header -->
+    <header class="vortex-header">
+        <div class="vortex-nav-inner">
+            <a href="#home" class="vortex-brand">
+                <img src="rcs.png" alt="BJMPRCS Logo" onerror="this.src='bjmp.png'">
+                <span class="vortex-brand-text">BJMP RCS</span>
             </a>
-            
-            <nav class="desktop-menu">
-                <a href="#home" class="nav-link">Home</a>
-                
-                <a href="Report.html" class="nav-link">After Activity Report</a>
-                <a href="compliancekit.html" class="nav-link">Compliance Kit</a>
-                <a href="memorandum-circular.html" class="nav-link">Memorandum Circular</a>
-                <a href="#contact" class="nav-link">Contact</a>
+
+            <nav class="vortex-desktop-links">
+                <a href="#home" class="vortex-link">Home</a>
+                <a href="Report.html" onclick="return requireAuth(event, 'Report.html')" class="vortex-link">After Activity Report</a>
+                <a href="compliancekit.html" onclick="return requireAuth(event, 'compliancekit.html')" class="vortex-link">Compliance Kit</a>
+                <a href="memorandum-circular.html" class="vortex-link">Memorandum Circular</a>
+                <a href="#my-records" id="nav-my-records" class="vortex-link" style="display: none; color: #059669; font-weight: 700;">My Records</a>
+                <a href="#contact" class="vortex-link">Contact</a>
             </nav>
 
-            <div class="desktop-menu">
-                <a href="index.html" class="btn-primary">Logout</a>
+            <div class="vortex-desktop-links" id="desktop-auth-area">
+                <a href="login.html" class="btn-primary-gradient">
+                    <i class="fa-solid fa-right-to-bracket"></i> Login / Register
+                </a>
             </div>
 
             <button id="menu-btn" class="mobile-menu-btn" aria-label="Open Navigation">
@@ -37,273 +40,624 @@
 
         <div id="mobile-menu" class="mobile-menu">
             <a href="#home">Home</a>
-            <a href="#about">About</a>
-            <a href="#announcements">After Activity Report</a>
-            <a href="#compliance-kit">Compliance Kit</a>
-            <a href="#memorandum-circular">Memorandum Circular</a>
+            <a href="Report.html" onclick="return requireAuth(event, 'Report.html')">After Activity Report</a>
+            <a href="compliancekit.html" onclick="return requireAuth(event, 'compliancekit.html')">Compliance Kit</a>
+            <a href="memorandum-circular.html">Memorandum Circular</a>
+            <a href="#my-records" id="mobile-my-records" style="display: none; color: #059669;">My Records</a>
             <a href="#contact">Contact</a>
-            <div style="margin-top: 1rem;">
-                <a href="index.html" class="btn-primary" style="display: block; text-align: center;">Logout</a>
+            <div style="margin-top: 1rem;" id="mobile-auth-area">
+                <a href="login.html" class="btn-primary-gradient" style="width: 100%; justify-content: center;">Login / Register</a>
             </div>
         </div>
     </header>
 
-    <!-- HERO SECTION -->
-    <section id="home" class="hero-section reveal">
-        <div class="hero-flex-row">
-            <img src="rcs.png" alt="BJMPRCS Logo" class="hero-logo-img">
-            
-            <div class="hero-banner-content">
-                <span class="gov-kicker"><i class="fa-solid fa-shield-halved"></i> Bureau of Jail Management and Penology • NCR</span>
-                <h1 class="hero-banner-title">
-                    REGIONAL CHAPLAINCY SECTION
-                </h1>
-                <p class="hero-banner-text">
-                    Kindly submit your Weekly After Activity Report (AAR) on the conduct of Values Focus during Flag Ceremony or any available Opportunity Time in your respective jail unit assignment.
-                </p>
-                <div class="hero-cta-row">
-                    <a href="Report.html" class="btn-primary"><i class="fa-solid fa-file-pen" style="margin-right: 0.45rem;"></i> Submit Weekly AAR</a>
-                    <a href="compliancekit.html" class="btn-secondary" style="padding: 0.625rem 1.5rem; font-size: 0.875rem; font-weight: 600;">Open Compliance Kit</a>
-                    <a href="memorandum-circular.html" class="btn-secondary" style="padding: 0.625rem 1.5rem; font-size: 0.875rem; font-weight: 600;">Open Memorandum Circular</a>
+    <!-- =====================================================
+         320VH SCROLL-DRIVEN VORTEX + PERMANENT LOGO & TITLE
+         ===================================================== -->
+    <section id="home" class="vortex-scroll-track">
+        <div class="vortex-sticky-viewport">
+            <canvas id="rcs-particle-canvas"></canvas>
+
+            <div class="vortex-main-grid">
+                <!-- Left Column: Permanent Title + Scroll-Transitioning Highlights -->
+                <div class="hero-left-column">
+                    <span class="gov-kicker">
+                        <i class="fa-solid fa-shield-halved" style="color: #d97706;"></i> Bureau of Jail Management and Penology • NCR
+                    </span>
+                    <h1 class="hero-permanent-title">
+                        REGIONAL CHAPLAINCY SECTION
+                    </h1>
+
+                    <div class="story-stage-wrapper">
+                        <!-- Stage 1 -->
+                        <div class="story-stage active" id="stage-0">
+                            <p class="stage-body">
+                                Kindly submit your Weekly After Activity Report (AAR) on the conduct of Values Focus during Flag Ceremony or any available Opportunity Time in your respective jail unit assignment.
+                            </p>
+                            <div class="stage-actions">
+                                <a href="Report.html" onclick="return requireAuth(event, 'Report.html')" class="btn-primary-gradient">
+                                    <i class="fa-solid fa-file-pen"></i> Submit Weekly AAR
+                                </a>
+                                <a href="compliancekit.html" onclick="return requireAuth(event, 'compliancekit.html')" class="btn-secondary-light">
+                                    Open Compliance Kit
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Stage 2 -->
+                        <div class="story-stage" id="stage-1">
+                            <h2 class="stage-subhead">34 National Capital Region Jail Facilities</h2>
+                            <p class="stage-body">
+                                Unified reporting across all City Jails, Male &amp; Female Dormitories, and MMDJ Annexes—bringing spiritual guidance and moral recovery into one command portal.
+                            </p>
+                            <div class="stage-actions">
+                                <a href="Report.html" onclick="return requireAuth(event, 'Report.html')" class="btn-primary-gradient">
+                                    Select Jail Unit <i class="fa-solid fa-arrow-right"></i>
+                                </a>
+                                <a href="memorandum-circular.html" class="btn-secondary-light">
+                                    Memorandum Circulars
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Stage 3 -->
+                        <div class="story-stage" id="stage-2">
+                            <h2 class="stage-subhead">Compliance Kit &amp; Policy Repository (2005 – 2026)</h2>
+                            <p class="stage-body">
+                                Encode Weekly Single Carpeta compliance data, attach warden-signed reports, and view official BJMP Memorandum Circulars filtered by year.
+                            </p>
+                            <div class="stage-actions">
+                                <a href="compliancekit.html" onclick="return requireAuth(event, 'compliancekit.html')" class="btn-primary-gradient">
+                                    Launch Compliance Kit
+                                </a>
+                                <a href="#portals" class="btn-secondary-light">
+                                    Explore Below ↓
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Solid, Crisp RCS Logo Orbited by Vortex Strands -->
+                <div class="emblem-vortex-hub" id="emblem-hub">
+                    <img src="rcs.png" alt="BJMP Regional Chaplaincy Section Logo" class="solid-rcs-emblem" id="solid-emblem" onerror="this.src='bjmp.png'">
+                </div>
+            </div>
+
+            <!-- Right Scroll Progress Dots -->
+            <div class="vortex-progress-rail">
+                <div class="progress-dot active" id="dot-0"></div>
+                <div class="progress-dot" id="dot-1"></div>
+                <div class="progress-dot" id="dot-2"></div>
+            </div>
+
+            <!-- Bottom Status Bar -->
+            <div class="vortex-bottom-bar">
+                <span id="hero-live-clock" style="font-variant-numeric: tabular-nums; color: #0f294a;">Loading PST...</span>
+                <span class="scroll-cue"><i class="fa-solid fa-angles-down"></i> Scroll to animate vortex</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- PERSONAL USER RECORDS SECTION (Unlocks When Logged In) -->
+    <section id="my-records" class="editorial-section" style="display: none;">
+        <div class="section-container">
+            <div class="section-header" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem;">
+                <div>
+                    <span class="card-tag" style="background: #dcfce7; color: #047857;"><i class="fa-solid fa-user-lock"></i> Personal Account Database</span>
+                    <h2 class="section-title">My Submitted Reports (<span id="personal-username-label"></span>)</h2>
+                    <p class="section-subtitle">Private database view showing only the AAR and Single Carpeta records uploaded under your registered account.</p>
+                </div>
+                <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+                    <input type="text" id="personal-search-input" class="form-input" placeholder="Filter my records..." style="width: 220px; border-radius: 9999px; padding: 0.55rem 1rem; background: #ffffff;">
+                    <button type="button" onclick="exportPersonalAarCsv()" class="btn-secondary-light">
+                        <i class="fa-solid fa-file-csv" style="color: #059669;"></i> Export CSV
+                    </button>
+                </div>
+            </div>
+
+            <div class="table-card">
+                <h3 class="card-title" style="color: #0284c7; margin-bottom: 1rem;">My After Activity Reports (AAR)</h3>
+                <div class="table-wrap" style="margin-bottom: 2rem;">
+                    <table class="editorial-table">
+                        <thead>
+                            <tr>
+                                <th>Date Conducted</th>
+                                <th>Jail Unit</th>
+                                <th>Rank &amp; Full Name</th>
+                                <th>Values Focus</th>
+                                <th>Subject</th>
+                                <th>Attachment</th>
+                            </tr>
+                        </thead>
+                        <tbody id="personal-aar-body">
+                            <tr><td colspan="6" style="text-align: center; padding: 1.5rem;">Loading your AAR records...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3 class="card-title" style="color: #059669; margin-bottom: 1rem;">My Single Carpeta Submissions</h3>
+                <div class="table-wrap">
+                    <table class="editorial-table">
+                        <thead>
+                            <tr>
+                                <th>Date Submitted</th>
+                                <th>Jail Unit</th>
+                                <th>Weekly Covered</th>
+                                <th>Population</th>
+                                <th>Encoded This Week</th>
+                                <th>Remaining PDL</th>
+                            </tr>
+                        </thead>
+                        <tbody id="personal-sc-body">
+                            <tr><td colspan="6" style="text-align: center; padding: 1.5rem;">Loading your Single Carpeta records...</td></tr>
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- LIVE STATUS & QUICK METRICS STRIP -->
-    <div class="command-strip">
-        <div class="command-grid">
-            <div class="command-item">
-                <div class="command-icon"><i class="fa-regular fa-clock"></i></div>
-                <div>
-                    <div style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: #94a3b8; font-weight: 700;">Philippine Standard Time</div>
-                    <div id="hero-live-clock" style="font-size: 0.95rem; font-weight: 700; color: #ffffff; font-variant-numeric: tabular-nums;">Loading time...</div>
-                </div>
-            </div>
-            <div class="command-item">
-                <div class="command-icon"><i class="fa-solid fa-building-shield"></i></div>
-                <div>
-                    <div style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: #94a3b8; font-weight: 700;">Regional Coverage</div>
-                    <div style="font-size: 0.95rem; font-weight: 700; color: #ffffff;">34 NCR Jail Facilities & Dorms</div>
-                </div>
-            </div>
-            <div class="command-item">
-                <div class="command-icon"><i class="fa-solid fa-book-bookmark"></i></div>
-                <div>
-                    <div style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: #94a3b8; font-weight: 700;">Published Circulars</div>
-                    <div id="hero-mc-count" style="font-size: 0.95rem; font-weight: 700; color: #22d3ee;">Syncing repository...</div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ABOUT & MANDATES SECTION -->
-    <section id="about" class="about-section">
+    <!-- CORE PORTALS & MANDATES -->
+    <section id="portals" class="editorial-section blue-tint">
         <div class="section-container">
-            <div class="section-header reveal">
-                <h2 class="section-title">Who We Are</h2>
-                <p class="section-subtitle">Dedicated to spiritual transformation, ethical leadership, and holistic welfare for personnel and Persons Deprived of Liberty.</p>
-            </div>
-            <div class="about-grid">
-                <div class="about-card reveal">
-                    <h3 class="feature-title"><i class="fa-solid fa-bullseye" style="color: #22d3ee; margin-right: 0.5rem;"></i> Our Mission</h3>
-                    <p class="feature-desc" style="margin-top: 1rem;">
-                        To provide comprehensive spiritual guidance, moral recovery programs, and pastoral care services to all Persons Deprived of Liberty (PDLs) and BJMP personnel, fostering a reformed community grounded in faith and discipline.
-                    </p>
-                </div>
-                <div class="about-card reveal">
-                    <h3 class="feature-title"><i class="fa-solid fa-eye" style="color: #22d3ee; margin-right: 0.5rem;"></i> Our Vision</h3>
-                    <p class="feature-desc" style="margin-top: 1rem;">
-                        A highly responsive and values-oriented chaplaincy service that champions moral regeneration, spiritual renewal, and humane safekeeping across all regional jail facilities.
-                    </p>
-                </div>
+            <div class="section-header">
+                <span class="card-tag">Regional Operations</span>
+                <h2 class="section-title">Chaplaincy Command Modules</h2>
+                <p class="section-subtitle">Dedicated to spiritual transformation, ethical leadership, and holistic welfare across all 34 NCR facilities.</p>
             </div>
 
-            <!-- Integrated 3 Core Pillars -->
-            <div class="pillars-row reveal">
-                <div class="pillar-mini">
-                    <h4 style="color: #ffffff; font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem;">
-                        <i class="fa-solid fa-book-bible" style="color: #22d3ee; margin-right: 0.45rem;"></i> Spiritual Guidance
-                    </h4>
-                    <p class="feature-desc">Structured worship services, regular scripture study, and faith-based counseling.</p>
+            <div class="cards-3-grid">
+                <div class="editorial-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem;">
+                    <div>
+                        <span class="card-tag">Weekly Directive</span>
+                        <h3 class="card-title">After Activity Report (AAR)</h3>
+                        <p class="card-desc">Select from 34 NCR jail units and submit weekly Values Focus reports with mandatory rank formatting and signed attachments.</p>
+                    </div>
+                    <div>
+                        <a href="Report.html" onclick="return requireAuth(event, 'Report.html')" class="btn-primary-gradient">
+                            Open AAR Portal <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
                 </div>
-                <div class="pillar-mini">
-                    <h4 style="color: #ffffff; font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem;">
-                        <i class="fa-solid fa-hands-holding-child" style="color: #22d3ee; margin-right: 0.45rem;"></i> Moral Recovery
-                    </h4>
-                    <p class="feature-desc">Values focus formation, ethical leadership, and positive behavioral transformation.</p>
-                </div>
-                <div class="pillar-mini">
-                    <h4 style="color: #ffffff; font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem;">
-                        <i class="fa-solid fa-people-group" style="color: #22d3ee; margin-right: 0.45rem;"></i> Pastoral Care
-                    </h4>
-                    <p class="feature-desc">Supportive welfare ministry for jail officers, staff families, and facility communities.</p>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- AFTER ACTIVITY REPORT SECTION -->
-    <section id="announcements" class="announcements-section">
-        <div class="section-container">
-            <div class="section-header reveal">
-                <h2 class="section-title">Submission of After Activity Reports</h2>
-                <p class="section-subtitle">Official directives and submission portals for unit chaplains and designated Values Focus coordinators.</p>
-            </div>
-            <div class="announcements-grid">
-                <div class="announcement-card reveal" style="display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem;">
+                <div class="editorial-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem;">
                     <div>
-                        <span class="announcement-date"><i class="fa-regular fa-calendar" style="margin-right: 0.25rem;"></i> Active Directive</span>
-                        <h3 class="feature-title">Submission of Weekly AAR</h3>
-                        <p class="feature-desc">All unit chaplains and designated personnel must ensure timely submission of Weekly After Activity Reports regarding Values Focus sessions conducted during flag ceremonies.</p>
+                        <span class="card-tag" style="background: #dcfce7; color: #047857;">Compliance Hub</span>
+                        <h3 class="card-title">RCS Compliance Kit</h3>
+                        <p class="card-desc">Encode weekly Single Carpeta PDL compliance data or upload warden-signed PDF/image copies across periodic schedules.</p>
                     </div>
                     <div>
-                        <a href="Report.html" class="btn-primary">Proceed to Unit Selection <i class="fa-solid fa-arrow-right" style="margin-left: 0.4rem;"></i></a>
+                        <a href="compliancekit.html" onclick="return requireAuth(event, 'compliancekit.html')" class="btn-primary-gradient">
+                            Open Compliance Kit <i class="fa-solid fa-arrow-right"></i>
+                        </a>
                     </div>
                 </div>
-                <div class="announcement-card reveal" style="display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem;">
+
+                <div class="editorial-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem;">
                     <div>
-                        <span class="announcement-date"><i class="fa-regular fa-calendar" style="margin-right: 0.25rem;"></i> Regional Advisory</span>
-                        <h3 class="feature-title">Regional Values Orientation</h3>
-                        <p class="feature-desc">Preparation for the upcoming quarterly spiritual enrichment seminar for jail officers and personnel is currently underway across all district commands.</p>
+                        <span class="card-tag" style="background: #fef3c7; color: #b45309;">2005 – 2026 Archive</span>
+                        <h3 class="card-title">Memorandum Circulars</h3>
+                        <p class="card-desc">Filter official BJMP policy issuances by year, search document numbers or subjects, and preview PDF files inline.</p>
                     </div>
                     <div>
-                        <a href="memorandum-circular.html" class="btn-secondary" style="padding: 0.625rem 1.4rem; font-size: 0.875rem; font-weight: 600;">View Related Circulars</a>
+                        <a href="memorandum-circular.html" class="btn-primary-gradient">
+                            Browse Circulars <i class="fa-solid fa-arrow-right"></i>
+                        </a>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- COMPLIANCE KIT PREVIEW SECTION -->
-    <section id="compliance-kit" class="about-section">
+    <!-- LATEST MEMORANDUM CIRCULARS FEED -->
+    <section id="memorandum-circular" class="editorial-section">
         <div class="section-container">
-            <div class="section-header reveal">
-                <h2 class="section-title">RCS Compliance Kit</h2>
-                <p class="section-subtitle">Access Weekly, Monthly, Quarterly, Bi-Annual, Annual, and Event Observance reporting forms and warden-signed uploads.</p>
-            </div>
-
-            <div class="about-card reveal" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1.5rem; border-color: rgba(34, 211, 238, 0.35);">
-                <div class="feature-icon" style="margin-bottom: 0;">
-                    <i class="fa-solid fa-folder-open"></i>
-                </div>
+            <div class="section-header" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem;">
                 <div>
-                    <span class="announcement-date"><i class="fa-solid fa-shield-halved" style="margin-right: 0.35rem;"></i> COMPLIANCE PORTAL</span>
-                    <h3 class="feature-title" style="margin-top: 0.5rem;">Regional Chaplaincy Section Compliance Kit</h3>
-                    <p class="feature-desc" style="max-width: 42rem; margin: 0.75rem auto 0;">
-                        Open the dedicated Compliance Kit dashboard to view categorized report templates (Single Carpeta, Weekly Data, Monthly & Quarterly Summaries), upload scanned copies signed by the Warden, and check submitted reports.
-                    </p>
+                    <span class="card-tag" style="background: #fef3c7; color: #b45309;">Live Policy Feed</span>
+                    <h2 class="section-title">Latest Memorandum Circulars</h2>
+                    <p class="section-subtitle">Recent official BJMP directives synced directly from the regional repository.</p>
                 </div>
-                <a href="compliancekit.html" class="btn-primary" style="padding: 0.85rem 2.25rem; font-size: 0.95rem;">
-                    Open Compliance Kit <i class="fa-solid fa-arrow-right" style="margin-left: 0.5rem;"></i>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- MEMORANDUM CIRCULAR PREVIEW SECTION (SEGREGATED TO memorandum-circular.html) -->
-    <section id="memorandum-circular" class="mc-section">
-        <div class="section-container">
-            <div class="section-header reveal">
-                <h2 class="section-title">Memorandum Circulars</h2>
-                <p class="section-subtitle">Browse official BJMP policy issuances, standard operating procedures, and directives filtered by year.</p>
+                <a href="memorandum-circular.html" class="btn-secondary-light">Browse Full Archive →</a>
             </div>
 
-            <div class="about-card reveal" style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1.5rem; border-color: rgba(34, 211, 238, 0.35);">
-                <div class="feature-icon" style="margin-bottom: 0;">
-                    <i class="fa-solid fa-file-shield"></i>
+            <div id="latest-mc-feed" class="cards-3-grid">
+                <div class="editorial-card" style="grid-column: 1 / -1; text-align: center; color: #64748b;">
+                    Loading latest Memorandum Circulars...
                 </div>
-                <div>
-                    <span class="announcement-date"><i class="fa-solid fa-book-open" style="margin-right: 0.35rem;"></i> POLICY REPOSITORY (2005 – 2026)</span>
-                    <h3 class="feature-title" style="margin-top: 0.5rem;">BJMP Memorandum Circular Archive</h3>
-                    <p class="feature-desc" style="max-width: 42rem; margin: 0.75rem auto 0;">
-                        Open the dedicated Memorandum Circular directory to filter circulars by policy year, search by document number or subject, and view or download official PDF copies.
-                    </p>
-                </div>
-                <a href="memorandum-circular.html" class="btn-primary" style="padding: 0.85rem 2.25rem; font-size: 0.95rem;">
-                    Browse Memorandum Circulars <i class="fa-solid fa-arrow-right" style="margin-left: 0.5rem;"></i>
-                </a>
             </div>
         </div>
     </section>
 
     <!-- CONTACT SECTION -->
-    <section id="contact" class="contact-section">
+    <section id="contact" class="editorial-section blue-tint">
         <div class="section-container">
-            <div class="section-header reveal">
+            <div class="section-header">
+                <span class="card-tag">Regional Helpdesk</span>
                 <h2 class="section-title">Get in Touch</h2>
                 <p class="section-subtitle">Reach out to the Regional Chaplaincy Section for inquiries, report verification, or pastoral coordination.</p>
             </div>
 
-            <div class="contact-split reveal">
-                <aside class="contact-info-card">
+            <div class="contact-grid">
+                <aside class="contact-navy-box">
                     <div>
-                        <span class="gov-kicker" style="margin-bottom: 0.6rem;">Official Helpdesk</span>
-                        <h3 style="color: #ffffff; font-size: 1.15rem; font-weight: 700;">BJMP-NCR Chaplaincy Office</h3>
+                        <span class="card-tag" style="background: rgba(251,191,36,0.18); color: #fbbf24;">BJMP • NCR</span>
+                        <h3 style="font-size: 1.25rem; font-weight: 800; margin: 0.25rem 0 0;">Chaplaincy Office</h3>
                     </div>
-                    <div class="contact-detail-row">
+                    <div class="contact-row">
                         <i class="fa-solid fa-location-dot"></i>
                         <span>BJMP National Capital Region Office, Camp Bagong Diwa, Bicutan, Taguig City</span>
                     </div>
-                    <div class="contact-detail-row">
+                    <div class="contact-row">
+                        <i class="fa-regular fa-envelope"></i>
+                        <span>aniwernm12347@gmail.com</span>
+                    </div>
+                    <div class="contact-row">
                         <i class="fa-regular fa-clock"></i>
                         <span>Monday – Friday, 8:00 AM – 5:00 PM (PST)</span>
                     </div>
-                    <div class="contact-detail-row">
-                        <i class="fa-solid fa-file-circle-check"></i>
-                        <span>Weekly AAR & Single Carpeta submissions are monitored every week across all NCR units.</span>
-                    </div>
                 </aside>
 
-                <div class="contact-form-box" style="margin: 0; max-width: 100%;">
-                    <form onsubmit="event.preventDefault(); alert('Thank you! Your message has been sent to the Regional Chaplaincy Section.'); this.reset();">
+                <div class="editorial-card">
+                    <form id="rcs-contact-form">
                         <div class="form-group">
-                            <label class="form-label">Full Name / Rank & Unit Designation</label>
-                            <input type="text" class="form-input" placeholder="e.g., JO1 Juan Dela Cruz (Taguig City Jail)" required>
+                            <label class="form-label" for="contact-name">Full Name / Rank &amp; Unit Designation</label>
+                            <input type="text" id="contact-name" class="form-input" placeholder="e.g., JO1 DELA CRUZ, JUAN A. (Taguig City Jail)" required>
                         </div>
                         <div class="form-group">
-                            <label class="form-label">Email Address</label>
-                            <input type="email" class="form-input" placeholder="name@bjmp.gov.ph" required>
+                            <label class="form-label" for="contact-email">Email Address</label>
+                            <input type="email" id="contact-email" class="form-input" placeholder="name@bjmp.gov.ph" required>
                         </div>
                         <div class="form-group">
-                            <label class="form-label">Message / Inquiry</label>
-                            <textarea class="form-textarea" placeholder="Type your message or report inquiry here..." required></textarea>
+                            <label class="form-label" for="contact-message">Message / Inquiry</label>
+                            <textarea id="contact-message" class="form-textarea" placeholder="Type your message or report inquiry here..." required></textarea>
                         </div>
-                        <button type="submit" class="btn-primary" style="width: 100%; text-align: center; padding: 0.875rem;">Send Message</button>
+
+                        <div id="contact-status-msg" style="display: none; margin-bottom: 1rem; padding: 0.85rem 1rem; border-radius: 0.75rem; font-size: 0.875rem; font-weight: 600;"></div>
+
+                        <button type="submit" id="contact-submit-btn" class="btn-primary-gradient" style="width: 100%; justify-content: center; padding: 0.9rem;">
+                            <i class="fa-solid fa-paper-plane"></i> Send Message
+                        </button>
                     </form>
                 </div>
             </div>
         </div>
     </section>
 
-    <footer class="site-footer reveal">
-        <div class="footer-container">
+    <footer class="editorial-footer">
+        <div class="footer-inner">
             <p>&copy; 2026 BJMP Regional Chaplaincy Section. All rights reserved.</p>
             <div class="footer-links">
                 <a href="#home">Back to Top</a>
-                <a href="compliancekit.html">Compliance Kit</a>
+                <a href="compliancekit.html" onclick="return requireAuth(event, 'compliancekit.html')">Compliance Kit</a>
                 <a href="memorandum-circular.html">Memorandum Circulars</a>
-                <a href="Report.html">AAR Portal</a>
+                <a href="Report.html" onclick="return requireAuth(event, 'Report.html')">AAR Portal</a>
             </div>
         </div>
     </footer>
 
     <script>
-        // 1. Mobile Menu Toggle
-        const menuBtn = document.getElementById('menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
+        /* =========================================================
+           1. ORBITING BLUE & GOLD VORTEX PARTICLES AROUND SOLID LOGO
+           ========================================================= */
+        const canvas = document.getElementById('rcs-particle-canvas');
+        const ctx = canvas.getContext('2d');
+        const scrollTrack = document.getElementById('home');
+        const emblemEl = document.getElementById('solid-emblem');
 
-        if (menuBtn && mobileMenu) {
-            menuBtn.addEventListener('click', () => {
-                mobileMenu.classList.toggle('active');
-            });
+        let orbitParticles = [];
+        let scrollProgress = 0;
+        let mouse = { x: -9999, y: -9999 };
+        let animTime = 0;
 
-            document.querySelectorAll('#mobile-menu a').forEach(link => {
-                link.addEventListener('click', () => mobileMenu.classList.remove('active'));
-            });
+        const palette = ['#0284c7', '#1d4ed8', '#38bdf8', '#d97706', '#f59e0b'];
+
+        function initOrbitParticles() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            orbitParticles = [];
+            const count = 260;
+
+            for (let i = 0; i < count; i++) {
+                orbitParticles.push({
+                    angle: (i / count) * Math.PI * 2 + Math.random() * 0.4,
+                    radiusOffset: 18 + Math.random() * 145,
+                    speed: (0.004 + Math.random() * 0.008) * (i % 2 === 0 ? 1 : -0.6),
+                    size: 1.8 + Math.random() * 2.4,
+                    color: palette[i % palette.length],
+                    waveSeed: Math.random() * Math.PI * 2,
+                    prevX: 0,
+                    prevY: 0,
+                    initialized: false
+                });
+            }
         }
 
-        // 2. Live Philippine Standard Time Clock
+        function animateVortex() {
+            animTime += 0.025;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Locate the solid emblem center dynamically
+            const rect = emblemEl.getBoundingClientRect();
+            const cx = rect.left + rect.width / 2;
+            const cy = rect.top + rect.height / 2;
+            const baseRadius = rect.width * 0.52;
+
+            // Scroll expands the orbiting strands into a wide swirling vortex
+            const vortexExpand = Math.sin(scrollProgress * Math.PI); // peaks at mid-scroll
+
+            for (let i = 0; i < orbitParticles.length; i++) {
+                const p = orbitParticles[i];
+                p.angle += p.speed * (1 + vortexExpand * 2.4);
+
+                const wave = Math.sin(animTime * 1.4 + p.waveSeed) * (10 + vortexExpand * 24);
+                const r = baseRadius + p.radiusOffset * (0.35 + vortexExpand * 1.15) + wave;
+
+                let tx = cx + Math.cos(p.angle) * r;
+                let ty = cy + Math.sin(p.angle) * r * (0.92 - vortexExpand * 0.12);
+
+                // Subtle cursor interaction
+                const dx = tx - mouse.x;
+                const dy = ty - mouse.y;
+                const dist = Math.hypot(dx, dy);
+                if (dist < 95 && dist > 0) {
+                    const push = ((95 - dist) / 95) * 22;
+                    tx += (dx / dist) * push;
+                    ty += (dy / dist) * push;
+                }
+
+                if (!p.initialized) {
+                    p.prevX = tx;
+                    p.prevY = ty;
+                    p.initialized = true;
+                }
+
+                // Glowing strand trail
+                ctx.beginPath();
+                ctx.moveTo(p.prevX, p.prevY);
+                ctx.lineTo(tx, ty);
+                ctx.strokeStyle = p.color;
+                ctx.globalAlpha = 0.25 + vortexExpand * 0.45;
+                ctx.lineWidth = p.size;
+                ctx.stroke();
+
+                // Particle node
+                ctx.globalAlpha = 0.75;
+                ctx.fillStyle = p.color;
+                ctx.beginPath();
+                ctx.arc(tx, ty, p.size, 0, Math.PI * 2);
+                ctx.fill();
+
+                p.prevX = tx;
+                p.prevY = ty;
+            }
+
+            ctx.globalAlpha = 1;
+            requestAnimationFrame(animateVortex);
+        }
+
+        window.addEventListener('scroll', () => {
+            const rect = scrollTrack.getBoundingClientRect();
+            const maxScroll = rect.height - window.innerHeight;
+            const raw = Math.min(Math.max(-rect.top / maxScroll, 0), 1);
+            scrollProgress = raw;
+
+            // Gentle scale pulse on solid emblem while scrolling
+            const scale = 1 + Math.sin(raw * Math.PI) * 0.06;
+            emblemEl.style.transform = `scale(${scale.toFixed(3)})`;
+
+            const stageIdx = raw < 0.34 ? 0 : raw < 0.68 ? 1 : 2;
+            for (let s = 0; s < 3; s++) {
+                document.getElementById(`stage-${s}`).classList.toggle('active', s === stageIdx);
+                document.getElementById(`dot-${s}`).classList.toggle('active', s === stageIdx);
+            }
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+        });
+
+        window.addEventListener('resize', initOrbitParticles);
+        initOrbitParticles();
+        animateVortex();
+
+        /* =========================================================
+           2. SUPABASE AUTH, PERSONAL RECORDS & PORTAL DATA
+           ========================================================= */
+        const SUPABASE_URL = 'https://ibdeplhebknhyidqywns.supabase.co';
+        const SUPABASE_KEY = 'sb_publishable_158pAO69sV1qQ9kOgl7NTg_rKlU-V5F';
+        const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+        let cachedPersonalAar = [];
+        let cachedPersonalSc = [];
+
+        function isUserLoggedIn() {
+            return sessionStorage.getItem('isLoggedIn') === 'true' && Boolean(sessionStorage.getItem('userId'));
+        }
+
+        function requireAuth(event, targetPage) {
+            if (!isUserLoggedIn()) {
+                event.preventDefault();
+                window.location.href = `login.html?redirect=${encodeURIComponent(targetPage)}`;
+                return false;
+            }
+            return true;
+        }
+
+        function logoutUser() {
+            sessionStorage.clear();
+            window.location.href = 'index.html';
+        }
+
+        function initUserSessionUI() {
+            if (!isUserLoggedIn()) return;
+
+            const username = sessionStorage.getItem('username') || 'User';
+            const userId = sessionStorage.getItem('userId');
+
+            document.getElementById('desktop-auth-area').innerHTML = `
+                <span style="color: #0369a1; background: #e0f2fe; border: 1px solid #bae6fd; padding: 0.38rem 0.9rem; border-radius: 9999px; font-size: 0.82rem; font-weight: 700;">
+                    <i class="fa-solid fa-user-check"></i> ${username}
+                </span>
+                <button type="button" onclick="logoutUser()" class="btn-primary-gradient">Logout</button>
+            `;
+
+            document.getElementById('mobile-auth-area').innerHTML = `
+                <div style="text-align: center; color: #0369a1; font-weight: 700; margin-bottom: 0.5rem;">Signed in as ${username}</div>
+                <button type="button" onclick="logoutUser()" class="btn-primary-gradient" style="width: 100%; justify-content: center;">Logout</button>
+            `;
+
+            document.getElementById('nav-my-records').style.display = 'inline-block';
+            document.getElementById('mobile-my-records').style.display = 'block';
+            document.getElementById('my-records').style.display = 'block';
+            document.getElementById('personal-username-label').textContent = username;
+
+            loadPersonalDatabase(userId, username);
+        }
+
+        function renderPersonalTables(filterTerm = '') {
+            const q = filterTerm.toLowerCase();
+            const aarBody = document.getElementById('personal-aar-body');
+            const scBody = document.getElementById('personal-sc-body');
+
+            const filteredAar = cachedPersonalAar.filter(r =>
+                (r.jail_unit || '').toLowerCase().includes(q) ||
+                (r.activity_type || '').toLowerCase().includes(q) ||
+                (r.sender_name || '').toLowerCase().includes(q) ||
+                (r.activity_date || '').includes(q)
+            );
+
+            if (!filteredAar.length) {
+                aarBody.innerHTML = `<tr><td colspan="6" style="text-align: center; padding: 1.5rem; color: #64748b;">No After Activity Reports found under your account.</td></tr>`;
+            } else {
+                aarBody.innerHTML = filteredAar.map(r => `
+                    <tr>
+                        <td>${r.activity_date || 'N/A'}</td>
+                        <td style="font-weight: 700; color: #0284c7;">${r.jail_unit || 'N/A'}</td>
+                        <td>${r.fullname_rank || 'N/A'}</td>
+                        <td>${r.activity_type || 'N/A'}</td>
+                        <td>${r.sender_name || 'N/A'}</td>
+                        <td>${r.file_url ? `<a href="${r.file_url}" target="_blank" class="btn-primary-gradient" style="padding: 0.32rem 0.85rem; font-size: 0.75rem;">View</a>` : 'None'}</td>
+                    </tr>
+                `).join('');
+            }
+
+            const filteredSc = cachedPersonalSc.filter(s =>
+                (s.jail_unit || '').toLowerCase().includes(q) ||
+                (s.weekly_covered || '').toLowerCase().includes(q) ||
+                (s.date_submitted || '').includes(q)
+            );
+
+            if (!filteredSc.length) {
+                scBody.innerHTML = `<tr><td colspan="6" style="text-align: center; padding: 1.5rem; color: #64748b;">No Single Carpeta records found under your account.</td></tr>`;
+            } else {
+                scBody.innerHTML = filteredSc.map(s => `
+                    <tr>
+                        <td>${s.date_submitted || 'N/A'}</td>
+                        <td style="font-weight: 700; color: #0284c7;">${s.jail_unit}</td>
+                        <td>${s.weekly_covered}</td>
+                        <td>${s.jail_population}</td>
+                        <td>${s.encoded_this_week}</td>
+                        <td style="color: #dc2626; font-weight: 800;">${s.remaining_pdl}</td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        async function loadPersonalDatabase(userId, username) {
+            const filterParts = [];
+            if (userId) filterParts.push(`user_id.eq.${userId}`);
+            if (username) filterParts.push(`submitted_by.eq."${username}"`);
+            const orFilter = filterParts.join(',');
+
+            try {
+                const [aarRes, scRes] = await Promise.all([
+                    supabaseClient.from('aar_submissions').select('*').or(orFilter).order('created_at', { ascending: false }),
+                    supabaseClient.from('single_carpeta_submissions').select('*').or(orFilter).order('created_at', { ascending: false })
+                ]);
+                cachedPersonalAar = aarRes.data || [];
+                cachedPersonalSc = scRes.data || [];
+                renderPersonalTables();
+            } catch (err) {
+                console.error('Personal DB error:', err);
+            }
+        }
+
+        document.getElementById('personal-search-input')?.addEventListener('input', (e) => {
+            renderPersonalTables(e.target.value.trim());
+        });
+
+        function exportPersonalAarCsv() {
+            if (!cachedPersonalAar.length) {
+                alert('No AAR records available to export.');
+                return;
+            }
+            const headers = ['Date Conducted', 'Jail Unit', 'Rank & Full Name', 'Values Focus', 'Subject', 'Attachment URL'];
+            const rows = cachedPersonalAar.map(r => [
+                r.activity_date || '',
+                `"${(r.jail_unit || '').replace(/"/g, '""')}"`,
+                `"${(r.fullname_rank || '').replace(/"/g, '""')}"`,
+                `"${(r.activity_type || '').replace(/"/g, '""')}"`,
+                `"${(r.sender_name || '').replace(/"/g, '""')}"`,
+                r.file_url || ''
+            ].join(','));
+            const csv = [headers.join(','), ...rows].join('\n');
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `BJMP_RCS_My_AAR_${new Date().toISOString().slice(0, 10)}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        initUserSessionUI();
+
+        // Load Latest 3 Memorandum Circulars
+        (async () => {
+            const feedEl = document.getElementById('latest-mc-feed');
+            try {
+                const { data, error } = await supabaseClient
+                    .from('memorandum_circulars')
+                    .select('*')
+                    .order('created_at', { ascending: false })
+                    .limit(3);
+
+                if (error || !data || !data.length) {
+                    feedEl.innerHTML = `<div class="editorial-card" style="grid-column: 1 / -1; text-align: center; color: #64748b;">No Memorandum Circulars published yet.</div>`;
+                    return;
+                }
+
+                feedEl.innerHTML = data.map(mc => `
+                    <article class="editorial-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 1rem;">
+                        <div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
+                                <span class="card-tag" style="margin: 0; background: #fef3c7; color: #b45309;">${mc.doc_no}</span>
+                                <span style="font-size: 0.78rem; color: #64748b; font-weight: 700;">${mc.date_issued} ${mc.year}</span>
+                            </div>
+                            <h3 class="card-title" style="font-size: 1.02rem; line-height: 1.45;">${mc.subject}</h3>
+                        </div>
+                        <div style="padding-top: 0.85rem; border-top: 1px solid #f1f5f9; display: flex; justify-content: flex-end;">
+                            <a href="${mc.file_url}" target="_blank" rel="noopener noreferrer" class="btn-primary-gradient" style="padding: 0.45rem 1.1rem; font-size: 0.78rem;">
+                                View Policy <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </div>
+                    </article>
+                `).join('');
+            } catch (err) {
+                console.error('Feed load error:', err);
+            }
+        })();
+
+        // Mobile Menu & Live Clock
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (menuBtn && mobileMenu) {
+            menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('active'));
+        }
+
         function updateHeroClock() {
             const el = document.getElementById('hero-live-clock');
             if (!el) return;
@@ -311,43 +665,64 @@
             el.textContent = now.toLocaleString('en-US', {
                 month: 'short', day: 'numeric', year: 'numeric',
                 hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true
-            });
+            }) + ' PST';
         }
         updateHeroClock();
         setInterval(updateHeroClock, 1000);
 
-        // 3. Reveal on Scroll
-        const observer = new IntersectionObserver((entries, obs) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                    obs.unobserve(entry.target);
+        // Contact Form -> aniwernm12347@gmail.com
+        const contactForm = document.getElementById('rcs-contact-form');
+        if (contactForm) {
+            contactForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const submitBtn = document.getElementById('contact-submit-btn');
+                const statusBox = document.getElementById('contact-status-msg');
+                const senderName = document.getElementById('contact-name').value.trim();
+                const senderEmail = document.getElementById('contact-email').value.trim();
+                const messageText = document.getElementById('contact-message').value.trim();
+
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending Email...';
+                statusBox.style.display = 'none';
+
+                try {
+                    const response = await fetch('https://formsubmit.co/ajax/aniwernm12347@gmail.com', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                        body: JSON.stringify({
+                            _subject: `BJMP RCS Inquiry from ${senderName}`,
+                            _replyto: senderEmail,
+                            _template: 'table',
+                            _captcha: 'false',
+                            Sender_Name_and_Unit: senderName,
+                            Reply_Email: senderEmail,
+                            Message: messageText
+                        })
+                    });
+
+                    const result = await response.json();
+                    if (response.ok && (result.success === 'true' || result.success === true)) {
+                        statusBox.style.display = 'block';
+                        statusBox.style.background = '#dcfce7';
+                        statusBox.style.border = '1px solid #86efac';
+                        statusBox.style.color = '#047857';
+                        statusBox.innerHTML = '<i class="fa-solid fa-circle-check"></i> Message sent successfully!';
+                        contactForm.reset();
+                    } else {
+                        throw new Error(result.message || 'Unable to send email.');
+                    }
+                } catch (err) {
+                    statusBox.style.display = 'block';
+                    statusBox.style.background = '#fee2e2';
+                    statusBox.style.border = '1px solid #fca5a5';
+                    statusBox.style.color = '#b91c1c';
+                    statusBox.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> Failed to send: ${err.message}`;
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Send Message';
                 }
             });
-        }, { root: null, rootMargin: '0px', threshold: 0.1 });
-
-        document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
-
-        // 4. Sync Live Circular Count for Command Strip
-        const SUPABASE_URL = 'https://ibdeplhebknhyidqywns.supabase.co';
-        const SUPABASE_KEY = 'sb_publishable_158pAO69sV1qQ9kOgl7NTg_rKlU-V5F';
-        const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-        (async () => {
-            try {
-                const { count, error } = await supabaseClient
-                    .from('memorandum_circulars')
-                    .select('*', { count: 'exact', head: true });
-                if (!error && count !== null) {
-                    const mcCountEl = document.getElementById('hero-mc-count');
-                    if (mcCountEl) {
-                        mcCountEl.textContent = `${count} Active Issuance${count === 1 ? '' : 's'}`;
-                    }
-                }
-            } catch (err) {
-                console.error('Count sync note:', err);
-            }
-        })();
+        }
     </script>
 
 </body>

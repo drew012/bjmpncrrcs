@@ -1,7 +1,7 @@
-/* Executive AAR Submission Layout */
+/* Bright Executive AAR Submission Layout */
 .aar-workspace-section {
     padding: 3.5rem 0 6rem;
-    background: radial-gradient(circle at top right, rgba(34, 211, 238, 0.07), transparent 45%), #0b1329;
+    background: linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%);
     min-height: calc(100vh - 18rem);
 }
 
@@ -19,12 +19,12 @@
 }
 
 .aar-card {
-    background: rgba(15, 23, 42, 0.88);
-    border: 1px solid #1e293b;
-    border-top: 4px solid #22d3ee;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-top: 5px solid #1d4ed8;
     border-radius: 1.5rem;
     padding: 2.25rem;
-    box-shadow: 0 20px 45px rgba(2, 6, 23, 0.45);
+    box-shadow: 0 16px 40px rgba(15, 23, 42, 0.06);
 }
 
 .aar-card-header {
@@ -35,19 +35,19 @@
     gap: 1rem;
     padding-bottom: 1.5rem;
     margin-bottom: 1.75rem;
-    border-bottom: 1px solid #1e293b;
+    border-bottom: 1px solid #e2e8f0;
 }
 
 .aar-card-title {
     font-size: 1.35rem;
     font-weight: 800;
-    color: #ffffff;
+    color: #0f294a;
     margin: 0;
 }
 
 .aar-card-sub {
     font-size: 0.85rem;
-    color: #94a3b8;
+    color: #64748b;
     margin: 0.25rem 0 0;
 }
 
@@ -73,13 +73,13 @@
     justify-content: space-between;
     font-size: 0.82rem;
     font-weight: 700;
-    letter-spacing: 0.03em;
-    color: #cbd5e1;
+    letter-spacing: 0.02em;
+    color: #1e293b;
     margin-bottom: 0.5rem;
 }
 
 .aar-req {
-    color: #f87171;
+    color: #dc2626;
     margin-left: 0.25rem;
 }
 
@@ -92,20 +92,20 @@
 .unit-locked-box input {
     width: 100%;
     box-sizing: border-box;
-    background: rgba(8, 51, 68, 0.35);
-    border: 1px solid rgba(34, 211, 238, 0.45);
+    background: linear-gradient(135deg, #e0f2fe, #eff6ff);
+    border: 1.5px solid #7dd3fc;
     border-radius: 0.85rem;
     padding: 0.85rem 2.75rem 0.85rem 1rem;
-    color: #22d3ee;
+    color: #0369a1;
     font-size: 0.95rem;
-    font-weight: 700;
+    font-weight: 800;
     outline: none;
 }
 
 .unit-locked-box i {
     position: absolute;
     right: 1rem;
-    color: #22d3ee;
+    color: #0284c7;
     font-size: 0.9rem;
 }
 
@@ -113,30 +113,27 @@
 .aar-select {
     width: 100%;
     box-sizing: border-box;
-    background-color: #020617;
-    border: 1px solid #334155;
+    background-color: #f8fafc;
+    border: 1.5px solid #cbd5e1;
     border-radius: 0.85rem;
     padding: 0.8rem 1rem;
-    color: #ffffff;
+    color: #0f172a;
     font-size: 0.9rem;
     outline: none;
-    transition: border-color 0.2s, box-shadow 0.2s;
+    transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
 }
 
 .aar-input:focus,
 .aar-select:focus {
-    border-color: #22d3ee;
-    box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.12);
-}
-
-.aar-date {
-    color-scheme: dark;
+    background-color: #ffffff;
+    border-color: #0284c7;
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
 }
 
 /* Drag & Drop File Upload Box */
 .file-dropzone {
-    border: 1.5px dashed #334155;
-    background: #020617;
+    border: 2px dashed #93c5fd;
+    background: #f8fafc;
     border-radius: 0.95rem;
     padding: 1.5rem 1.25rem;
     text-align: center;
@@ -147,8 +144,8 @@
 
 .file-dropzone:hover,
 .file-dropzone.dragover {
-    border-color: #22d3ee;
-    background: rgba(8, 51, 68, 0.28);
+    border-color: #0284c7;
+    background: #f0f9ff;
 }
 
 .file-dropzone input[type="file"] {
@@ -164,8 +161,8 @@
     width: 2.75rem;
     height: 2.75rem;
     border-radius: 0.75rem;
-    background: rgba(34, 211, 238, 0.12);
-    color: #22d3ee;
+    background: #e0f2fe;
+    color: #0284c7;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -178,11 +175,11 @@
     margin-top: 0.75rem;
     padding: 0.5rem 0.85rem;
     border-radius: 0.6rem;
-    background: rgba(16, 185, 129, 0.14);
-    border: 1px solid rgba(16, 185, 129, 0.35);
-    color: #34d399;
+    background: #dcfce7;
+    border: 1px solid #86efac;
+    color: #047857;
     font-size: 0.8rem;
-    font-weight: 600;
+    font-weight: 700;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
@@ -200,41 +197,44 @@
     justify-content: space-between;
     margin-top: 1.75rem;
     padding-top: 1.5rem;
-    border-top: 1px solid #1e293b;
+    border-top: 1px solid #e2e8f0;
 }
 
 .btn-outline-slate {
-    background: transparent;
-    border: 1px solid #334155;
-    color: #cbd5e1;
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    color: #334155;
     border-radius: 9999px;
     padding: 0.75rem 1.4rem;
     font-size: 0.85rem;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
     text-decoration: none;
     transition: all 0.2s ease;
 }
 
 .btn-outline-slate:hover {
-    border-color: #22d3ee;
-    color: #22d3ee;
+    border-color: #0284c7;
+    color: #0284c7;
+    background: #f0f9ff;
 }
 
 /* Right Info Sidebar */
 .aar-side-card {
-    background: rgba(15, 23, 42, 0.88);
-    border: 1px solid #1e293b;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-top: 4px solid #d97706;
     border-radius: 1.35rem;
     padding: 1.75rem;
     display: flex;
     flex-direction: column;
     gap: 1.35rem;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.05);
 }
 
 .side-stat-box {
-    background: #020617;
-    border: 1px solid #1e293b;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
     border-radius: 0.85rem;
     padding: 0.95rem 1rem;
 }
@@ -243,25 +243,25 @@
     display: flex;
     align-items: flex-start;
     gap: 0.65rem;
-    font-size: 0.82rem;
-    color: #cbd5e1;
-    line-height: 1.45;
+    font-size: 0.83rem;
+    color: #475569;
+    line-height: 1.5;
 }
 
 .checklist-item i {
-    color: #22d3ee;
+    color: #059669;
     margin-top: 0.2rem;
 }
 
 /* Success Banner */
 .aar-success-banner {
     display: none;
-    background: rgba(16, 185, 129, 0.12);
-    border: 1px solid rgba(16, 185, 129, 0.4);
+    background: #dcfce7;
+    border: 1px solid #86efac;
     border-radius: 1rem;
     padding: 1.25rem 1.5rem;
     margin-bottom: 1.5rem;
-    color: #a7f3d0;
+    color: #065f46;
     font-size: 0.9rem;
     align-items: center;
     justify-content: space-between;

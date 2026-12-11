@@ -1,22 +1,28 @@
-/* Compliance Kit Page Layout */
+/* Compliance Kit Daylight Page Layout */
 .ck-modern-page {
-    padding: 2.5rem 0 5rem;
+    padding: 2.75rem 0 5.5rem;
     min-height: calc(100vh - 10rem);
-    background: radial-gradient(circle at top right, rgba(34, 211, 238, 0.08), transparent 45%), #0b1329;
+    background-image:
+        radial-gradient(circle at 88% 12%, rgba(251, 191, 36, 0.2), transparent 40%),
+        radial-gradient(circle at 12% 85%, rgba(16, 185, 129, 0.14), transparent 45%),
+        linear-gradient(rgba(14, 165, 233, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(14, 165, 233, 0.04) 1px, transparent 1px),
+        linear-gradient(180deg, #ffffff 0%, #f0fdf4 55%, #eff6ff 100%);
+    background-size: auto, auto, 34px 34px, 34px 34px, auto;
 }
 
 /* Top Command Banner */
 .ck-hero-banner {
-    background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(8, 51, 68, 0.75));
-    border: 1px solid rgba(34, 211, 238, 0.25);
+    background: linear-gradient(135deg, #ffffff 0%, #eff6ff 55%, #fef3c7 100%);
+    border: 1px solid #dbeafe;
     border-radius: 1.5rem;
     padding: 2rem 2.25rem;
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
     justify-content: space-between;
-    margin-bottom: 2rem;
-    box-shadow: 0 20px 40px rgba(2, 6, 23, 0.5);
+    margin-bottom: 1.75rem;
+    box-shadow: 0 14px 35px rgba(15, 41, 74, 0.06);
 }
 
 @media (min-width: 900px) {
@@ -29,55 +35,61 @@
 .ck-hero-left {
     display: flex;
     align-items: center;
-    gap: 1.25rem;
+    gap: 1.35rem;
 }
 
 .ck-hero-badge {
-    width: 72px;
-    height: 72px;
+    width: 82px;
+    height: 82px;
     border-radius: 50%;
     background: #ffffff;
-    padding: 4px;
+    padding: 5px;
     object-fit: contain;
-    box-shadow: 0 0 25px rgba(34, 211, 238, 0.35);
+    border: 3px solid #ffffff;
+    box-shadow:
+        0 0 0 3px rgba(5, 150, 105, 0.24),
+        0 10px 24px rgba(15, 41, 74, 0.14);
     flex-shrink: 0;
 }
 
 .ck-kicker {
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
+    gap: 0.45rem;
     font-size: 0.72rem;
-    font-weight: 700;
+    font-weight: 800;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #22d3ee;
-    background: rgba(34, 211, 238, 0.12);
-    border: 1px solid rgba(34, 211, 238, 0.3);
-    padding: 0.25rem 0.75rem;
+    color: #047857;
+    background: #dcfce7;
+    border: 1px solid #86efac;
+    padding: 0.28rem 0.85rem;
     border-radius: 9999px;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.45rem;
 }
 
 .ck-hero-title {
-    font-size: 1.85rem;
-    font-weight: 800;
-    color: #ffffff;
-    letter-spacing: 0.03em;
-    line-height: 1.2;
+    font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+    font-weight: 900;
+    letter-spacing: 0.02em;
+    line-height: 1.15;
+    margin: 0;
+    background: linear-gradient(135deg, #0f294a 0%, #1d4ed8 55%, #059669 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
 .ck-hero-sub {
-    color: #94a3b8;
-    font-size: 0.925rem;
-    margin-top: 0.25rem;
+    color: #475569;
+    font-size: 0.94rem;
+    margin: 0.3rem 0 0;
 }
 
 .ck-hero-right {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.75rem;
+    gap: 0.65rem;
 }
 
 @media (min-width: 900px) {
@@ -93,14 +105,51 @@
 }
 
 .ck-pill-clock {
-    background: rgba(2, 6, 23, 0.8);
-    border: 1px solid #1e293b;
-    color: #e2e8f0;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #0f294a;
     font-size: 0.8rem;
     font-weight: 700;
     padding: 0.45rem 0.85rem;
-    border-radius: 0.6rem;
+    border-radius: 0.65rem;
     font-variant-numeric: tabular-nums;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+/* 3-Card Compliance Status Strip */
+.ck-stats-strip {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-bottom: 1.85rem;
+}
+
+@media (min-width: 768px) {
+    .ck-stats-strip {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.ck-stat-box {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 1.1rem;
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.95rem;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+
+.ck-stat-icon {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
 }
 
 /* Horizontal Category Tabs + Search Bar */
@@ -126,9 +175,9 @@
 }
 
 .ck-pill-tab {
-    background: rgba(15, 23, 42, 0.85);
-    border: 1px solid #1e293b;
-    color: #94a3b8;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #475569;
     padding: 0.6rem 1rem;
     border-radius: 9999px;
     font-size: 0.78rem;
@@ -142,22 +191,27 @@
 }
 
 .ck-pill-tab:hover {
-    border-color: #22d3ee;
-    color: #ffffff;
+    border-color: #0284c7;
+    color: #0284c7;
+    background: #f0f9ff;
 }
 
 .ck-pill-tab.active {
-    background: #22d3ee;
-    color: #020617;
-    border-color: #22d3ee;
-    box-shadow: 0 4px 18px rgba(34, 211, 238, 0.35);
+    background: linear-gradient(135deg, #0f294a, #0284c7);
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 0 6px 16px rgba(2, 132, 199, 0.28);
 }
 
 .ck-tab-count {
-    background: rgba(2, 6, 23, 0.2);
+    background: rgba(15, 23, 42, 0.08);
     padding: 0.1rem 0.45rem;
     border-radius: 9999px;
     font-size: 0.7rem;
+}
+
+.ck-pill-tab.active .ck-tab-count {
+    background: rgba(255, 255, 255, 0.24);
 }
 
 .ck-search-wrap {
@@ -168,27 +222,27 @@
 
 .ck-search-wrap i {
     position: absolute;
-    left: 0.9rem;
+    left: 0.95rem;
     top: 50%;
     transform: translateY(-50%);
-    color: #22d3ee;
+    color: #0284c7;
     font-size: 0.85rem;
 }
 
 .ck-search-wrap input {
     width: 100%;
     box-sizing: border-box;
-    background: #020617;
-    border: 1px solid #334155;
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
     border-radius: 9999px;
     padding: 0.6rem 1rem 0.6rem 2.35rem;
-    color: #ffffff;
+    color: #0f172a;
     font-size: 0.85rem;
     outline: none;
 }
 
 .ck-search-wrap input:focus {
-    border-color: #22d3ee;
+    border-color: #0284c7;
 }
 
 /* Bento Grid: Reports on Left, Warden Upload & Quick Links on Right */
@@ -197,12 +251,21 @@
     grid-template-columns: 1fr;
     gap: 1.75rem;
     align-items: start;
+    margin-bottom: 2.75rem;
 }
 
 @media (min-width: 960px) {
     .ck-bento-layout {
         grid-template-columns: 1fr 340px;
     }
+}
+
+.ck-section-heading {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #0f294a;
+    margin: 0 0 1rem;
+    letter-spacing: 0.03em;
 }
 
 .ck-bento-cards {
@@ -218,24 +281,29 @@
 }
 
 .ck-module-card {
-    background: rgba(15, 23, 42, 0.85);
-    border: 1px solid #1e293b;
-    border-left: 4px solid #22d3ee;
-    border-radius: 1.15rem;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-left: 5px solid #0284c7;
+    border-radius: 1.2rem;
     padding: 1.5rem;
     text-decoration: none;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     gap: 1.25rem;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.04);
     transition: all 0.25s ease;
+}
+
+.ck-module-card:nth-child(even) {
+    border-left-color: #059669;
 }
 
 .ck-module-card:hover {
     transform: translateY(-4px);
-    border-color: #22d3ee;
-    background: rgba(30, 41, 59, 0.7);
-    box-shadow: 0 12px 28px rgba(6, 182, 212, 0.16);
+    border-color: #0284c7;
+    background: #f0f9ff;
+    box-shadow: 0 14px 30px rgba(2, 132, 199, 0.12);
 }
 
 .ck-module-top {
@@ -248,35 +316,41 @@
     width: 3rem;
     height: 3rem;
     border-radius: 0.85rem;
-    background: rgba(34, 211, 238, 0.12);
-    color: #22d3ee;
+    background: #e0f2fe;
+    color: #0284c7;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 1.3rem;
 }
 
+.ck-module-card:nth-child(even) .ck-module-icon {
+    background: #dcfce7;
+    color: #059669;
+}
+
 .ck-schedule-tag {
     font-size: 0.7rem;
-    font-weight: 700;
-    color: #34d399;
-    background: rgba(16, 185, 129, 0.12);
-    border: 1px solid rgba(16, 185, 129, 0.25);
-    padding: 0.2rem 0.6rem;
+    font-weight: 800;
+    color: #047857;
+    background: #dcfce7;
+    border: 1px solid #86efac;
+    padding: 0.2rem 0.65rem;
     border-radius: 9999px;
 }
 
 .ck-module-title {
     font-size: 1.1rem;
-    font-weight: 700;
-    color: #ffffff;
-    margin-bottom: 0.35rem;
+    font-weight: 800;
+    color: #0f294a;
+    margin: 0 0 0.35rem;
 }
 
 .ck-module-desc {
-    font-size: 0.84rem;
-    color: #94a3b8;
+    font-size: 0.85rem;
+    color: #475569;
     line-height: 1.5;
+    margin: 0;
 }
 
 .ck-module-footer {
@@ -284,26 +358,28 @@
     align-items: center;
     justify-content: space-between;
     padding-top: 0.85rem;
-    border-top: 1px solid rgba(51, 65, 85, 0.45);
+    border-top: 1px solid #f1f5f9;
     font-size: 0.8rem;
     font-weight: 700;
-    color: #22d3ee;
+    color: #0284c7;
 }
 
 /* Right Sticky Action Panel */
 .ck-side-panel {
-    background: rgba(15, 23, 42, 0.9);
-    border: 1px solid #1e293b;
-    border-radius: 1.25rem;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-top: 4px solid #d97706;
+    border-radius: 1.35rem;
     padding: 1.75rem;
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
+    gap: 1.2rem;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.05);
 }
 
 .ck-dropzone-box {
-    border: 1.5px dashed rgba(34, 211, 238, 0.45);
-    background: rgba(2, 6, 23, 0.65);
+    border: 2px dashed #f59e0b;
+    background: #fffbeb;
     border-radius: 1rem;
     padding: 1.5rem 1.25rem;
     text-align: center;
@@ -312,14 +388,14 @@
 }
 
 .ck-dropzone-box:hover {
-    border-color: #22d3ee;
-    background: rgba(8, 51, 68, 0.35);
+    border-color: #d97706;
+    background: #fef3c7;
 }
 
 .ck-dropzone-box i {
     font-size: 2rem;
-    color: #22d3ee;
-    margin-bottom: 0.75rem;
+    color: #d97706;
+    margin-bottom: 0.65rem;
 }
 
 .ck-side-btn-secondary {
@@ -328,11 +404,12 @@
     justify-content: center;
     gap: 0.6rem;
     width: 100%;
+    box-sizing: border-box;
     padding: 0.85rem 1rem;
     border-radius: 0.85rem;
-    background: rgba(30, 41, 59, 0.7);
-    border: 1px solid #334155;
-    color: #f8fafc;
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    color: #0f294a;
     font-size: 0.82rem;
     font-weight: 700;
     text-decoration: none;
@@ -340,6 +417,82 @@
 }
 
 .ck-side-btn-secondary:hover {
-    border-color: #22d3ee;
-    color: #22d3ee;
+    border-color: #0284c7;
+    color: #0284c7;
+    background: #f0f9ff;
+}
+
+/* Personal Warden-Signed Transmittal Log Card */
+.ck-history-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-top: 4px solid #059669;
+    border-radius: 1.35rem;
+    padding: 1.75rem;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.05);
+}
+
+.ck-history-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+/* Light-Mode Modal for Warden-Signed Upload */
+.mc-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(6px);
+    padding: 1.5rem;
+    align-items: center;
+    justify-content: center;
+    overflow-y: auto;
+}
+
+.mc-modal.active {
+    display: flex;
+}
+
+.mc-modal-content {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-top: 5px solid #d97706;
+    border-radius: 1.35rem;
+    padding: 2rem;
+    width: 100%;
+    max-width: 36rem;
+    box-shadow: 0 25px 50px rgba(15, 23, 42, 0.2);
+}
+
+.mc-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1.25rem;
+}
+
+.mc-modal-close {
+    background: none;
+    border: none;
+    font-size: 1.6rem;
+    color: #64748b;
+    cursor: pointer;
+}
+
+.modal-two-col {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+}
+
+@media (min-width: 540px) {
+    .modal-two-col {
+        grid-template-columns: 140px 1fr;
+    }
 }

@@ -20,31 +20,32 @@
             
             <nav class="desktop-menu">
                 <a href="index.html#home" class="nav-link">Home</a>
-               
                 <a href="Report.html" class="nav-link">After Activity Report</a>
-                <a href="compliancekit.html" class="nav-link" style="color: #22d3ee;">Compliance Kit</a>
+                <a href="compliancekit.html" class="nav-link" style="color: #0284c7; font-weight: 700;">Compliance Kit</a>
                 <a href="memorandum-circular.html" class="nav-link">Memorandum Circular</a>
+                <a href="index.html#my-records" class="nav-link" style="color: #059669; font-weight: 700;">My Records</a>
                 <a href="index.html#contact" class="nav-link">Contact</a>
             </nav>
 
-            <div class="desktop-menu">
-                <a href="index.html" class="btn-primary">Logout</a>
+            <!-- Dynamic User Badge + Logout -->
+            <div class="desktop-menu" id="desktop-auth-area">
+                <a href="login.html?redirect=compliancekit.html" class="btn-primary">Login</a>
             </div>
 
-            <button id="menu-btn" class="mobile-menu-btn">
+            <button id="menu-btn" class="mobile-menu-btn" aria-label="Open Navigation">
                 <i class="fa-solid fa-bars"></i>
             </button>
         </div>
 
         <div id="mobile-menu" class="mobile-menu">
             <a href="index.html#home">Home</a>
-            <a href="index.html#about">About</a>
-            <a href="index.html#announcements">After Activity Report</a>
-            <a href="compliancekit.html" style="color: #22d3ee;">Compliance Kit</a>
+            <a href="Report.html">After Activity Report</a>
+            <a href="compliancekit.html" style="color: #0284c7;">Compliance Kit</a>
             <a href="memorandum-circular.html">Memorandum Circular</a>
+            <a href="index.html#my-records" style="color: #059669;">My Records</a>
             <a href="index.html#contact">Contact</a>
-            <div style="margin-top: 1rem;">
-                <a href="index.html" class="btn-primary" style="display: block; text-align: center;">Logout</a>
+            <div style="margin-top: 1rem;" id="mobile-auth-area">
+                <a href="login.html?redirect=compliancekit.html" class="btn-primary" style="display: block; text-align: center;">Login</a>
             </div>
         </div>
     </header>
@@ -55,7 +56,7 @@
             <!-- Top Command Banner -->
             <div class="ck-hero-banner">
                 <div class="ck-hero-left">
-                    <img src="rcs.png" alt="BJMPRCS Badge" class="ck-hero-badge">
+                    <img src="rcs.png" alt="BJMPRCS Badge" class="ck-hero-badge" onerror="this.src='bjmp.png'">
                     <div>
                         <span class="ck-kicker"><i class="fa-solid fa-shield-halved"></i> Regional Chaplaincy Section</span>
                         <h1 class="ck-hero-title">RCS COMPLIANCE KIT</h1>
@@ -65,8 +66,33 @@
 
                 <div class="ck-hero-right">
                     <div class="ck-live-strip">
-                        <span class="ck-pill-clock"><i class="fa-regular fa-calendar" style="color:#22d3ee; margin-right:0.4rem;"></i><span id="ck-live-date">December 11, 2026</span></span>
-                        <span class="ck-pill-clock"><i class="fa-regular fa-clock" style="color:#22d3ee; margin-right:0.4rem;"></i><span id="ck-live-clock">12:58:14 PM</span></span>
+                        <span class="ck-pill-clock"><i class="fa-regular fa-calendar" style="color:#0284c7; margin-right:0.4rem;"></i><span id="ck-live-date">December 11, 2026</span></span>
+                        <span class="ck-pill-clock"><i class="fa-regular fa-clock" style="color:#d97706; margin-right:0.4rem;"></i><span id="ck-live-clock">12:58:14 PM</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Live Compliance Cycle & Personal Summary Strip -->
+            <div class="ck-stats-strip">
+                <div class="ck-stat-box">
+                    <div class="ck-stat-icon" style="background: #dcfce7; color: #059669;"><i class="fa-solid fa-id-card-clip"></i></div>
+                    <div>
+                        <div style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; font-weight: 800;">Single Carpeta Cycle</div>
+                        <div style="font-size: 0.95rem; font-weight: 800; color: #0f294a;">Wednesday – Tuesday Weekly Cutoff</div>
+                    </div>
+                </div>
+                <div class="ck-stat-box">
+                    <div class="ck-stat-icon" style="background: #e0f2fe; color: #0284c7;"><i class="fa-solid fa-file-signature"></i></div>
+                    <div>
+                        <div style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; font-weight: 800;">My Warden-Signed Uploads</div>
+                        <div id="ck-personal-upload-count" style="font-size: 0.95rem; font-weight: 800; color: #0284c7;">Syncing...</div>
+                    </div>
+                </div>
+                <div class="ck-stat-box">
+                    <div class="ck-stat-icon" style="background: #fef3c7; color: #d97706;"><i class="fa-solid fa-database"></i></div>
+                    <div>
+                        <div style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; font-weight: 800;">My Single Carpeta Logs</div>
+                        <div id="ck-personal-sc-count" style="font-size: 0.95rem; font-weight: 800; color: #d97706;">Syncing...</div>
                     </div>
                 </div>
             </div>
@@ -75,22 +101,22 @@
             <div class="ck-toolbar">
                 <div class="ck-tabs-bar" id="ck-tabs-bar">
                     <button type="button" class="ck-pill-tab active" data-category="WEEKLY">
-                        <i class="fa-solid fa-table-list"></i> WEEKLY <span class="ck-tab-count">2</span>
+                        <i class="fa-solid fa-table-list"></i> WEEKLY <span class="ck-tab-count" id="count-WEEKLY">2</span>
                     </button>
                     <button type="button" class="ck-pill-tab" data-category="MONTHLY">
-                        <i class="fa-regular fa-calendar-days"></i> MONTHLY <span class="ck-tab-count">2</span>
+                        <i class="fa-regular fa-calendar-days"></i> MONTHLY <span class="ck-tab-count" id="count-MONTHLY">2</span>
                     </button>
                     <button type="button" class="ck-pill-tab" data-category="QUARTERLY">
-                        <i class="fa-solid fa-chart-column"></i> QUARTERLY <span class="ck-tab-count">2</span>
+                        <i class="fa-solid fa-chart-column"></i> QUARTERLY <span class="ck-tab-count" id="count-QUARTERLY">2</span>
                     </button>
                     <button type="button" class="ck-pill-tab" data-category="BI-ANNUAL">
-                        <i class="fa-solid fa-folder-open"></i> BI-ANNUAL <span class="ck-tab-count">1</span>
+                        <i class="fa-solid fa-folder-open"></i> BI-ANNUAL <span class="ck-tab-count" id="count-BI-ANNUAL">1</span>
                     </button>
                     <button type="button" class="ck-pill-tab" data-category="ANNUAL">
-                        <i class="fa-solid fa-landmark"></i> ANNUAL <span class="ck-tab-count">1</span>
+                        <i class="fa-solid fa-landmark"></i> ANNUAL <span class="ck-tab-count" id="count-ANNUAL">1</span>
                     </button>
                     <button type="button" class="ck-pill-tab" data-category="EVENT ACTIVITIES">
-                        <i class="fa-solid fa-star"></i> OBSERVANCES <span class="ck-tab-count">2</span>
+                        <i class="fa-solid fa-star"></i> OBSERVANCES <span class="ck-tab-count" id="count-EVENT ACTIVITIES">2</span>
                     </button>
                 </div>
 
@@ -104,7 +130,7 @@
             <div class="ck-bento-layout">
                 <!-- Left Cards Grid -->
                 <div>
-                    <h2 id="ck-current-category" style="font-size: 1.15rem; font-weight: 700; color: #ffffff; margin-bottom: 1rem; letter-spacing: 0.03em;">
+                    <h2 id="ck-current-category" class="ck-section-heading">
                         WEEKLY REPORTS
                     </h2>
                     <div class="ck-bento-cards" id="ck-cards-grid"></div>
@@ -113,31 +139,71 @@
                 <!-- Right Action Panel -->
                 <aside class="ck-side-panel">
                     <div>
-                        <h3 style="font-size: 1rem; font-weight: 700; color: #ffffff; margin-bottom: 0.3rem;">Official Transmittal</h3>
-                        <p style="font-size: 0.8rem; color: #94a3b8; line-height: 1.45;">Submit scanned PDF/image copies duly signed by the City/Municipal/District Jail Warden.</p>
+                        <h3 style="font-size: 1.05rem; font-weight: 800; color: #0f294a; margin: 0 0 0.3rem;">Official Transmittal</h3>
+                        <p style="font-size: 0.82rem; color: #475569; line-height: 1.5; margin: 0;">Submit scanned PDF/image copies duly signed by the City/Municipal/District Jail Warden.</p>
                     </div>
 
                     <div class="ck-dropzone-box" onclick="openCkUploadModal()">
                         <i class="fa-solid fa-file-signature"></i>
-                        <div style="font-size: 0.88rem; font-weight: 700; color: #ffffff; margin-bottom: 0.25rem;">
+                        <div style="font-size: 0.9rem; font-weight: 800; color: #92400e; margin-bottom: 0.25rem;">
                             Upload Signed Report
                         </div>
-                        <div style="font-size: 0.75rem; color: #94a3b8;">
+                        <div style="font-size: 0.76rem; color: #b45309;">
                             Click to attach Warden-Signed PDF or JPG
                         </div>
                     </div>
 
-                    <a href="Report.html" class="ck-side-btn-secondary">
-                        <i class="fa-solid fa-folder-open" style="color: #22d3ee;"></i>
-                        <span>VIEW SUBMITTED AAR REPORTS</span>
+                    <a href="index.html#my-records" class="ck-side-btn-secondary">
+                        <i class="fa-solid fa-folder-open" style="color: #0284c7;"></i>
+                        <span>VIEW MY SUBMITTED REPORTS</span>
                     </a>
 
                     <a href="single-carpeta-units.html" class="ck-side-btn-secondary">
-                        <i class="fa-solid fa-id-card" style="color: #34d399;"></i>
+                        <i class="fa-solid fa-id-card" style="color: #059669;"></i>
                         <span>ENCODE SINGLE CARPETA</span>
                     </a>
                 </aside>
             </div>
+
+            <!-- Personal Warden-Signed Transmittals Log -->
+            <section class="ck-history-card">
+                <div class="ck-history-header">
+                    <div>
+                        <h3 style="font-size: 1.15rem; font-weight: 800; color: #0f294a; margin: 0;">
+                            <i class="fa-solid fa-file-circle-check" style="color: #059669; margin-right: 0.45rem;"></i>
+                            My Warden-Signed Transmittals (<span id="ck-table-user"></span>)
+                        </h3>
+                        <p style="font-size: 0.84rem; color: #64748b; margin: 0.25rem 0 0;">
+                            Scanned compliance reports uploaded under your registered account.
+                        </p>
+                    </div>
+                    <button type="button" onclick="openCkUploadModal()" class="btn-primary">
+                        <i class="fa-solid fa-plus" style="margin-right: 0.35rem;"></i> New Transmittal
+                    </button>
+                </div>
+
+                <div class="mc-table-wrapper">
+                    <table class="mc-table">
+                        <thead>
+                            <tr>
+                                <th>Date of Report</th>
+                                <th>Jail Unit</th>
+                                <th>Rank &amp; Full Name</th>
+                                <th>Category</th>
+                                <th>Report Title</th>
+                                <th>Signed Copy</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ck-transmittals-body">
+                            <tr>
+                                <td colspan="6" style="text-align: center; padding: 1.5rem; color: #64748b;">
+                                    Loading your uploaded transmittals...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
 
         </div>
     </main>
@@ -147,6 +213,7 @@
             <p>&copy; 2026 BJMP Regional Chaplaincy Section. All rights reserved.</p>
             <div class="footer-links">
                 <a href="index.html#home">Home</a>
+                <a href="memorandum-circular.html">Memorandum Circulars</a>
                 <a href="index.html#contact">Contact</a>
             </div>
         </div>
@@ -157,24 +224,76 @@
         <div class="mc-modal-content">
             <div class="mc-modal-header">
                 <div>
-                    <span class="announcement-date" style="margin-bottom: 0.4rem;">WARDEN-SIGNED REPORT</span>
+                    <span class="announcement-date" style="margin-bottom: 0.4rem; background: #fef3c7; color: #b45309;">WARDEN-SIGNED REPORT</span>
                     <h3 class="feature-title" style="margin-bottom: 0;">Upload Scanned Copy of Report</h3>
                 </div>
                 <button type="button" class="mc-modal-close" onclick="closeCkUploadModal()">&times;</button>
             </div>
             <form id="ck-upload-form">
                 <div class="form-group">
-                    <label class="form-label">Jail Unit / Facility</label>
+                    <label class="form-label" for="ck-unit-name">Jail Unit / Facility *</label>
                     <input type="text" id="ck-unit-name" class="form-input" placeholder="e.g., Manila City Jail Male Dorm" required>
                 </div>
+
                 <div class="form-group">
-                    <label class="form-label">Report Category & Title</label>
+                    <label class="form-label">BJMP Rank &amp; Full Name (LASTNAME, FIRSTNAME M.I.) *</label>
+                    <div class="modal-two-col">
+                        <select id="ck-rank-select" class="form-select" required>
+                            <option value="" disabled selected>Rank...</option>
+                            <option value="JO1">JO1</option>
+                            <option value="JO2">JO2</option>
+                            <option value="JO3">JO3</option>
+                            <option value="SJO1">SJO1</option>
+                            <option value="SJO2">SJO2</option>
+                            <option value="SJO3">SJO3</option>
+                            <option value="SJO4">SJO4</option>
+                            <option value="JINSP">JINSP</option>
+                            <option value="JSINSP">JSINSP</option>
+                            <option value="JCINSP">JCINSP</option>
+                            <option value="JSUPT">JSUPT</option>
+                            <option value="JSSUPT">JSSUPT</option>
+                            <option value="NUP">NUP</option>
+                        </select>
+                        <input
+                            type="text"
+                            id="ck-fullname-input"
+                            class="form-input"
+                            placeholder="DELA CRUZ, JUAN A."
+                            pattern="^[A-Za-zÑñ\s\-']+,\s*[A-Za-zÑñ\s\-']+\s+[A-Za-zÑñ]\.?$"
+                            title="Required format: LASTNAME, FIRSTNAME M.I. (e.g., DELA CRUZ, JUAN A.)"
+                            style="text-transform: uppercase;"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="ck-category-select">Compliance Period Category *</label>
+                    <select id="ck-category-select" class="form-select" required>
+                        <option value="WEEKLY">WEEKLY</option>
+                        <option value="MONTHLY">MONTHLY</option>
+                        <option value="QUARTERLY">QUARTERLY</option>
+                        <option value="BI-ANNUAL">BI-ANNUAL</option>
+                        <option value="ANNUAL">ANNUAL</option>
+                        <option value="EVENT ACTIVITIES">EVENT OBSERVANCES</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="ck-report-title">Report Title *</label>
                     <input type="text" id="ck-report-title" class="form-input" placeholder="e.g., Weekly Values Focus Report - Dec 2026" required>
                 </div>
+
                 <div class="form-group">
-                    <label class="form-label">Scanned PDF / Image File</label>
-                    <input type="file" id="ck-scanned-file" class="form-input" accept=".pdf,.jpg,.jpeg,.png" required>
+                    <label class="form-label" for="ck-report-date">Date of Report *</label>
+                    <input type="date" id="ck-report-date" class="form-input" required>
                 </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="ck-scanned-file">Scanned PDF / Image File *</label>
+                    <input type="file" id="ck-scanned-file" class="form-input" accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" required>
+                </div>
+
                 <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem;">
                     <button type="button" class="btn-secondary" style="padding: 0.625rem 1.25rem;" onclick="closeCkUploadModal()">Cancel</button>
                     <button type="submit" class="btn-primary" id="ck-submit-scan-btn">Upload Scanned Report</button>
@@ -184,12 +303,47 @@
     </div>
 
     <script>
+        // 1. Auth Check & Navbar User Badge
+        const isLoggedIn = sessionStorage.getItem('isLoggedIn') === 'true' && Boolean(sessionStorage.getItem('userId'));
+        if (!isLoggedIn) {
+            window.location.href = 'login.html?redirect=compliancekit.html';
+        }
+
+        const currentUsername = sessionStorage.getItem('username') || 'User';
+        const currentUserId = sessionStorage.getItem('userId');
+
+        function logoutUser() {
+            sessionStorage.clear();
+            window.location.href = 'index.html';
+        }
+
+        if (isLoggedIn) {
+            document.getElementById('desktop-auth-area').innerHTML = `
+                <span style="color: #0369a1; background: #e0f2fe; border: 1px solid #bae6fd; padding: 0.35rem 0.85rem; border-radius: 9999px; font-size: 0.82rem; font-weight: 700; margin-right: 0.65rem;">
+                    <i class="fa-solid fa-user-check"></i> ${currentUsername}
+                </span>
+                <button type="button" onclick="logoutUser()" class="btn-primary">Logout</button>
+            `;
+            document.getElementById('mobile-auth-area').innerHTML = `
+                <div style="text-align: center; color: #0369a1; font-weight: 700; margin-bottom: 0.5rem;">Signed in as ${currentUsername}</div>
+                <button type="button" onclick="logoutUser()" class="btn-primary" style="width: 100%; text-align: center;">Logout</button>
+            `;
+            document.getElementById('ck-table-user').textContent = currentUsername;
+        }
+
+        // 2. Supabase Client
+        const SUPABASE_URL = 'https://ibdeplhebknhyidqywns.supabase.co';
+        const SUPABASE_KEY = 'sb_publishable_158pAO69sV1qQ9kOgl7NTg_rKlU-V5F';
+        const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+        // 3. Mobile Menu Toggle
         const menuBtn = document.getElementById('menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
         if (menuBtn && mobileMenu) {
             menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('active'));
         }
 
+        // 4. Live Clock
         function updateComplianceClock() {
             const now = new Date();
             document.getElementById('ck-live-date').textContent = now.toLocaleDateString('en-US', {
@@ -202,6 +356,7 @@
         updateComplianceClock();
         setInterval(updateComplianceClock, 1000);
 
+        // 5. Compliance Kit Modules Data
         const complianceKitData = {
             'WEEKLY': [
                 { title: 'Single Carpeta', subtitle: 'Weekly PDL encoding compliance tracker in the WD Module.', schedule: 'Wed – Tue Cycle', icon: 'fa-id-card-clip', url: 'single-carpeta-units.html' },
@@ -227,6 +382,11 @@
             ]
         };
 
+        Object.keys(complianceKitData).forEach(cat => {
+            const badge = document.getElementById(`count-${cat}`);
+            if (badge) badge.textContent = complianceKitData[cat].length;
+        });
+
         let activeCkCategory = 'WEEKLY';
         let ckSearchTerm = '';
 
@@ -242,7 +402,7 @@
             );
 
             if (filtered.length === 0) {
-                grid.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; padding: 2.5rem; color: #94a3b8;">No report forms match your search.</div>`;
+                grid.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; padding: 2.5rem; color: #64748b;">No report forms match your search.</div>`;
                 return;
             }
 
@@ -280,7 +440,64 @@
 
         renderComplianceCards();
 
+        // 6. Load Personal Compliance Kit Stats & Warden-Signed Transmittals
+        async function loadPersonalComplianceHistory() {
+            const filterParts = [];
+            if (currentUserId) filterParts.push(`user_id.eq.${currentUserId}`);
+            if (currentUsername) filterParts.push(`submitted_by.eq."${currentUsername}"`);
+            const orFilter = filterParts.join(',');
+
+            try {
+                const [aarRes, scRes] = await Promise.all([
+                    supabaseClient.from('aar_submissions').select('*').or(orFilter).order('created_at', { ascending: false }),
+                    supabaseClient.from('single_carpeta_submissions').select('*').or(orFilter).order('created_at', { ascending: false })
+                ]);
+
+                const allUserAar = aarRes.data || [];
+                const scRows = scRes.data || [];
+
+                const ckUploads = allUserAar.filter(r =>
+                    (r.activity_type || '').startsWith('Compliance Kit') ||
+                    (r.sender_name || '').includes('[Warden-Signed]')
+                );
+
+                document.getElementById('ck-personal-upload-count').textContent = `${ckUploads.length} Signed File${ckUploads.length === 1 ? '' : 's'}`;
+                document.getElementById('ck-personal-sc-count').textContent = `${scRows.length} Weekly Log${scRows.length === 1 ? '' : 's'}`;
+
+                const tbody = document.getElementById('ck-transmittals-body');
+                if (!ckUploads.length) {
+                    tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; padding: 1.5rem; color: #64748b;">No Warden-Signed reports uploaded under your account yet.</td></tr>`;
+                    return;
+                }
+
+                tbody.innerHTML = ckUploads.map(r => `
+                    <tr>
+                        <td style="white-space: nowrap;">${r.activity_date || 'N/A'}</td>
+                        <td style="font-weight: 700; color: #0284c7;">${r.jail_unit || 'N/A'}</td>
+                        <td style="font-weight: 600; color: #0f294a;">${r.fullname_rank || 'N/A'}</td>
+                        <td><span style="font-size: 0.74rem; font-weight: 800; color: #047857; background: #dcfce7; padding: 0.2rem 0.6rem; border-radius: 9999px;">${r.activity_type}</span></td>
+                        <td>${r.sender_name || 'N/A'}</td>
+                        <td>${r.file_url ? `<a href="${r.file_url}" target="_blank" class="mc-view-btn" style="text-decoration: none;">View Scan</a>` : 'None'}</td>
+                    </tr>
+                `).join('');
+            } catch (err) {
+                console.error('Compliance history load error:', err);
+            }
+        }
+
+        loadPersonalComplianceHistory();
+
+        // 7. Warden-Signed Scanned Report Upload Modal & Validation
+        document.getElementById('ck-fullname-input')?.addEventListener('input', function () {
+            this.value = this.value.toUpperCase();
+        });
+
         function openCkUploadModal() {
+            const dateInput = document.getElementById('ck-report-date');
+            if (dateInput && !dateInput.value) {
+                dateInput.valueAsDate = new Date();
+            }
+            document.getElementById('ck-category-select').value = activeCkCategory;
             document.getElementById('ck-upload-modal').classList.add('active');
         }
 
@@ -288,13 +505,78 @@
             document.getElementById('ck-upload-modal').classList.remove('active');
         }
 
-        document.getElementById('ck-upload-form').addEventListener('submit', (e) => {
+        document.getElementById('ck-upload-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'ck-upload-modal') closeCkUploadModal();
+        });
+
+        document.getElementById('ck-upload-form').addEventListener('submit', async (e) => {
             e.preventDefault();
+            const submitBtn = document.getElementById('ck-submit-scan-btn');
             const unit = document.getElementById('ck-unit-name').value.trim();
+            const rank = document.getElementById('ck-rank-select').value.trim();
+            const rawName = document.getElementById('ck-fullname-input').value.trim().toUpperCase();
+            const category = document.getElementById('ck-category-select').value;
             const title = document.getElementById('ck-report-title').value.trim();
-            alert(`Scanned report "${title}" for ${unit} has been queued for submission!`);
-            document.getElementById('ck-upload-form').reset();
-            closeCkUploadModal();
+            const reportDate = document.getElementById('ck-report-date').value;
+            const fileInput = document.getElementById('ck-scanned-file');
+
+            const nameFormatRegex = /^[A-ZÑ\s\-']+,\s*[A-ZÑ\s\-']+\s+[A-ZÑ]\.?$/;
+            if (!rank || !nameFormatRegex.test(rawName)) {
+                alert('Please select your BJMP Rank and enter your name as: LASTNAME, FIRSTNAME M.I. (e.g., DELA CRUZ, JUAN A.)');
+                return;
+            }
+
+            const formattedName = rawName.endsWith('.') ? rawName : `${rawName}.`;
+            const fullnameRank = `${rank} ${formattedName}`;
+
+            if (!fileInput.files || fileInput.files.length === 0) {
+                alert('Please select a scanned report file.');
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.innerText = 'Uploading...';
+
+            try {
+                const file = fileInput.files[0];
+                const cleanFileName = `ck_${Date.now()}_${file.name.replace(/[^a-zA-Z0-9._-]/g, '_')}`;
+
+                const { error: uploadError } = await supabaseClient.storage
+                    .from('reports-bucket')
+                    .upload(cleanFileName, file);
+
+                if (uploadError) throw uploadError;
+
+                const { data: urlData } = supabaseClient.storage
+                    .from('reports-bucket')
+                    .getPublicUrl(cleanFileName);
+
+                const { error: insertError } = await supabaseClient
+                    .from('aar_submissions')
+                    .insert([{
+                        user_id: currentUserId,
+                        submitted_by: currentUsername,
+                        jail_unit: unit,
+                        fullname_rank: fullnameRank,
+                        activity_type: `Compliance Kit (${category})`,
+                        activity_date: reportDate,
+                        sender_name: `[Warden-Signed] ${title}`,
+                        file_url: urlData.publicUrl
+                    }]);
+
+                if (insertError) throw insertError;
+
+                alert(`Scanned report "${title}" for ${unit} has been uploaded successfully!`);
+                document.getElementById('ck-upload-form').reset();
+                closeCkUploadModal();
+                loadPersonalComplianceHistory();
+            } catch (err) {
+                console.error('Scanned report upload error:', err);
+                alert('Upload failed: ' + err.message);
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerText = 'Upload Scanned Report';
+            }
         });
     </script>
 

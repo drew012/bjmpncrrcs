@@ -20,15 +20,17 @@
             
             <nav class="desktop-menu">
                 <a href="index.html#home" class="nav-link">Home</a>
-                
-                <a href="Report.html" class="nav-link">After Activity Report</a>
-                <a href="compliancekit.html" class="nav-link">Compliance Kit</a>
-                <a href="memorandum-circular.html" class="nav-link" style="color: #22d3ee; font-weight: 600;">Memorandum Circular</a>
+                <a href="Report.html" onclick="return requireAuth(event, 'Report.html')" class="nav-link">After Activity Report</a>
+                <a href="compliancekit.html" onclick="return requireAuth(event, 'compliancekit.html')" class="nav-link">Compliance Kit</a>
+                <a href="memorandum-circular.html" class="nav-link" style="color: #0284c7; font-weight: 700;">Memorandum Circular</a>
                 <a href="index.html#contact" class="nav-link">Contact</a>
             </nav>
 
-            <div class="desktop-menu">
-                <a href="index.html" class="btn-primary">Logout</a>
+            <!-- Dynamic Login / User Area -->
+            <div class="desktop-menu" id="desktop-auth-area">
+                <a href="login.html?redirect=memorandum-circular.html" class="btn-primary">
+                    <i class="fa-solid fa-right-to-bracket" style="margin-right: 0.4rem;"></i> Login / Register
+                </a>
             </div>
 
             <button id="menu-btn" class="mobile-menu-btn" aria-label="Open Navigation">
@@ -38,13 +40,12 @@
 
         <div id="mobile-menu" class="mobile-menu">
             <a href="index.html#home">Home</a>
-            <a href="index.html#about">About</a>
-            <a href="Report.html">After Activity Report</a>
-            <a href="compliancekit.html">Compliance Kit</a>
-            <a href="memorandum-circular.html" style="color: #22d3ee;">Memorandum Circular</a>
+            <a href="Report.html" onclick="return requireAuth(event, 'Report.html')">After Activity Report</a>
+            <a href="compliancekit.html" onclick="return requireAuth(event, 'compliancekit.html')">Compliance Kit</a>
+            <a href="memorandum-circular.html" style="color: #0284c7;">Memorandum Circular</a>
             <a href="index.html#contact">Contact</a>
-            <div style="margin-top: 1rem;">
-                <a href="index.html" class="btn-primary" style="display: block; text-align: center;">Logout</a>
+            <div style="margin-top: 1rem;" id="mobile-auth-area">
+                <a href="login.html?redirect=memorandum-circular.html" class="btn-primary" style="display: block; text-align: center;">Login / Register</a>
             </div>
         </div>
     </header>
@@ -52,10 +53,10 @@
     <main class="mc-archive-page">
         <div class="section-container">
 
-            <!-- Command Hero Banner -->
+            <!-- Command Hero Banner (Solid Logo + Bright Multi-Color Palette) -->
             <div class="mc-hero-card">
                 <div class="mc-hero-left">
-                    <img src="rcs.png" alt="BJMPRCS Logo" class="mc-hero-emblem">
+                    <img src="rcs.png" alt="BJMPRCS Logo" class="mc-hero-emblem" onerror="this.src='bjmp.png'">
                     <div>
                         <span class="mc-kicker-pill"><i class="fa-solid fa-file-shield"></i> Policy &amp; Issuances Archive</span>
                         <h1 class="mc-hero-title">MEMORANDUM CIRCULARS</h1>
@@ -69,26 +70,52 @@
                         <div class="mc-metric-val" id="metric-total-policies">0</div>
                     </div>
                     <div class="mc-metric-chip">
-                        <div class="mc-metric-label">Active Filter</div>
-                        <div class="mc-metric-val" id="metric-active-year" style="color: #34d399;">ALL</div>
+                        <div class="mc-metric-label">Active Year</div>
+                        <div class="mc-metric-val" id="metric-active-year" style="color: #059669;">ALL</div>
+                    </div>
+                    <div class="mc-metric-chip">
+                        <div class="mc-metric-label">Pinned</div>
+                        <div class="mc-metric-val" id="metric-pinned-count" style="color: #d97706;">0</div>
                     </div>
                 </div>
             </div>
 
+            <!-- Pinned / Starred Circulars Quick-Access Shelf -->
+            <section id="mc-pinned-shelf" class="mc-pinned-shelf">
+                <div class="mc-pinned-header">
+                    <strong style="font-size: 0.85rem; color: #b45309;">
+                        <i class="fa-solid fa-star" style="margin-right: 0.35rem;"></i> Pinned Circulars for Quick Reference
+                    </strong>
+                    <button type="button" onclick="clearAllPins()" style="background: none; border: none; color: #b45309; font-size: 0.75rem; font-weight: 700; cursor: pointer; text-decoration: underline;">
+                        Clear All
+                    </button>
+                </div>
+                <div id="mc-pinned-list" class="mc-pinned-list"></div>
+            </section>
+
             <!-- Split-Screen Archive Workspace -->
             <div class="mc-workspace-grid">
 
-                <!-- Left Sticky Year Timeline Rail -->
+                <!-- Left Sticky Year Timeline Rail with Volume Bars -->
                 <aside class="mc-year-rail">
                     <div class="mc-rail-header">
-                        <h2 class="mc-rail-title"><i class="fa-regular fa-calendar" style="color: #22d3ee; margin-right: 0.4rem;"></i> Policy Year</h2>
-                        <a href="index.html" style="font-size: 0.75rem; color: #22d3ee; text-decoration: none; font-weight: 700;">← Home</a>
+                        <h2 class="mc-rail-title"><i class="fa-regular fa-calendar" style="color: #0284c7; margin-right: 0.4rem;"></i> Policy Year</h2>
+                        <a href="index.html" style="font-size: 0.75rem; color: #0284c7; text-decoration: none; font-weight: 700;">← Home</a>
                     </div>
                     <div id="year-buttons" class="mc-year-scroll"></div>
                 </aside>
 
                 <!-- Right Repository Panel -->
                 <div class="mc-repo-card">
+                    <!-- Smart Topic Filter Chips -->
+                    <div class="mc-topic-bar" id="mc-topic-bar">
+                        <button type="button" class="mc-topic-chip active" data-topic="ALL">All Topics</button>
+                        <button type="button" class="mc-topic-chip" data-topic="VALUES">Values Focus</button>
+                        <button type="button" class="mc-topic-chip" data-topic="CHAPLAINCY">Chaplaincy &amp; Spiritual</button>
+                        <button type="button" class="mc-topic-chip" data-topic="PDL">PDL Welfare &amp; Carpeta</button>
+                        <button type="button" class="mc-topic-chip" data-topic="PERSONNEL">Personnel &amp; Admin</button>
+                    </div>
+
                     <div class="mc-toolbar-top">
                         <div class="mc-search-field">
                             <i class="fa-solid fa-magnifying-glass"></i>
@@ -97,7 +124,7 @@
 
                         <div class="mc-toolbar-actions">
                             <div class="mc-entries-control">
-                                <label for="entries-select" style="font-size: 0.8rem; color: #94a3b8;">Show</label>
+                                <label for="entries-select" style="font-size: 0.8rem; color: #475569; font-weight: 600;">Show</label>
                                 <select id="entries-select" class="mc-select">
                                     <option value="10" selected>10</option>
                                     <option value="25">25</option>
@@ -127,12 +154,12 @@
                                     <th data-sort="date" class="sortable">Date <i class="fa-solid fa-sort"></i></th>
                                     <th data-sort="docNo" class="sortable">Document No. <i class="fa-solid fa-sort"></i></th>
                                     <th data-sort="subject" class="sortable">Subject <i class="fa-solid fa-sort"></i></th>
-                                    <th style="text-align: center;">Action</th>
+                                    <th style="text-align: center;">Actions</th>
                                 </tr>
                             </thead>
                             <tbody id="mc-table-body">
                                 <tr>
-                                    <td colspan="6" style="text-align: center; padding: 2.5rem; color: #94a3b8;">
+                                    <td colspan="6" style="text-align: center; padding: 2.5rem; color: #64748b;">
                                         Loading Memorandum Circulars...
                                     </td>
                                 </tr>
@@ -145,7 +172,7 @@
 
                     <div class="mc-footer-bar" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
                         <span id="mc-table-info" class="mc-table-info">Showing 0 to 0 of 0 entries</span>
-                        <span style="font-size: 0.78rem; color: #64748b;">Click column headers to sort</span>
+                        <span style="font-size: 0.78rem; color: #64748b;">Star any circular to pin it • Click column headers to sort</span>
                     </div>
                 </div>
 
@@ -159,7 +186,7 @@
             <div class="doc-preview-top">
                 <div style="overflow: hidden;">
                     <span id="preview-doc-no" class="mc-doc-chip" style="margin-right: 0.5rem;"></span>
-                    <strong id="preview-doc-subject" style="color: #ffffff; font-size: 0.9rem;"></strong>
+                    <strong id="preview-doc-subject" style="color: #0f294a; font-size: 0.9rem;"></strong>
                 </div>
                 <div style="display: flex; align-items: center; gap: 0.65rem; flex-shrink: 0;">
                     <a id="preview-open-tab" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary" style="padding: 0.45rem 1rem; font-size: 0.78rem;">
@@ -176,14 +203,47 @@
         <div class="footer-container">
             <p>&copy; 2026 BJMP Regional Chaplaincy Section. All rights reserved.</p>
             <div class="footer-links">
-                <a href="home1.html">Home</a>
-                <a href="compliancekit.html">Compliance Kit</a>
-                <a href="Report.html">AAR Portal</a>
+                <a href="index.html">Home</a>
+                <a href="compliancekit.html" onclick="return requireAuth(event, 'compliancekit.html')">Compliance Kit</a>
+                <a href="Report.html" onclick="return requireAuth(event, 'Report.html')">AAR Portal</a>
             </div>
         </div>
     </footer>
 
     <script>
+        // 0. Session & Auth Controls
+        function isUserLoggedIn() {
+            return sessionStorage.getItem('isLoggedIn') === 'true' && Boolean(sessionStorage.getItem('userId'));
+        }
+
+        function requireAuth(event, targetPage) {
+            if (!isUserLoggedIn()) {
+                event.preventDefault();
+                window.location.href = `login.html?redirect=${encodeURIComponent(targetPage)}`;
+                return false;
+            }
+            return true;
+        }
+
+        function logoutUser() {
+            sessionStorage.clear();
+            window.location.href = 'index.html';
+        }
+
+        if (isUserLoggedIn()) {
+            const username = sessionStorage.getItem('username') || 'User';
+            document.getElementById('desktop-auth-area').innerHTML = `
+                <span style="color: #0369a1; background: #e0f2fe; border: 1px solid #bae6fd; padding: 0.35rem 0.85rem; border-radius: 9999px; font-size: 0.82rem; font-weight: 700; margin-right: 0.65rem;">
+                    <i class="fa-solid fa-user-check"></i> ${username}
+                </span>
+                <button type="button" onclick="logoutUser()" class="btn-primary">Logout</button>
+            `;
+            document.getElementById('mobile-auth-area').innerHTML = `
+                <div style="text-align: center; color: #0369a1; font-weight: 700; margin-bottom: 0.5rem;">Signed in as ${username}</div>
+                <button type="button" onclick="logoutUser()" class="btn-primary" style="width: 100%; text-align: center;">Logout</button>
+            `;
+        }
+
         // 1. Mobile Menu Toggle
         const menuBtn = document.getElementById('menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
@@ -191,14 +251,16 @@
             menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('active'));
         }
 
-        // 2. State
+        // 2. State & Pinned Storage
         let policiesData = [];
         let selectedYear = 'ALL';
+        let selectedTopic = 'ALL';
         let searchQuery = '';
         let entriesLimit = 10;
         let sortColumn = 'no';
         let sortAsc = true;
         let viewMode = 'table';
+        let pinnedDocNos = JSON.parse(localStorage.getItem('bjmp_mc_pins') || '[]');
 
         const yearButtonsContainer = document.getElementById('year-buttons');
         const tableBody = document.getElementById('mc-table-body');
@@ -208,10 +270,53 @@
         const searchInput = document.getElementById('policy-search');
         const entriesSelect = document.getElementById('entries-select');
 
+        function togglePin(docNo) {
+            if (pinnedDocNos.includes(docNo)) {
+                pinnedDocNos = pinnedDocNos.filter(d => d !== docNo);
+            } else {
+                pinnedDocNos.push(docNo);
+            }
+            localStorage.setItem('bjmp_mc_pins', JSON.stringify(pinnedDocNos));
+            renderPinnedShelf();
+            renderPolicies();
+        }
+
+        function clearAllPins() {
+            pinnedDocNos = [];
+            localStorage.setItem('bjmp_mc_pins', '[]');
+            renderPinnedShelf();
+            renderPolicies();
+        }
+
+        function renderPinnedShelf() {
+            const shelf = document.getElementById('mc-pinned-shelf');
+            const list = document.getElementById('mc-pinned-list');
+            const pinnedItems = policiesData.filter(p => pinnedDocNos.includes(p.docNo));
+
+            document.getElementById('metric-pinned-count').textContent = pinnedItems.length;
+
+            if (!pinnedItems.length) {
+                shelf.classList.remove('visible');
+                return;
+            }
+
+            shelf.classList.add('visible');
+            list.innerHTML = pinnedItems.map(item => `
+                <div class="mc-pinned-pill">
+                    <strong style="color: #0369a1;">${item.docNo}</strong>
+                    <span style="color: #334155; max-width: 240px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${item.subject}</span>
+                    <button type="button" class="mc-btn-preview" style="padding: 0.2rem 0.55rem;" onclick="openDocPreview('${encodeURIComponent(item.docNo)}', '${encodeURIComponent(item.subject)}', '${encodeURIComponent(item.fileUrl)}')">Preview</button>
+                    <button type="button" onclick="togglePin('${item.docNo.replace(/'/g, "\\'")}')" style="background: none; border: none; color: #dc2626; cursor: pointer; font-weight: 800;" title="Unpin">&times;</button>
+                </div>
+            `).join('');
+        }
+
         function renderYearButtons() {
             const countsByYear = {};
+            let maxCount = 1;
             policiesData.forEach(p => {
                 countsByYear[p.year] = (countsByYear[p.year] || 0) + 1;
+                if (countsByYear[p.year] > maxCount) maxCount = countsByYear[p.year];
             });
 
             const allActive = selectedYear === 'ALL' ? 'active' : '';
@@ -225,8 +330,10 @@
             for (let y = 2026; y >= 2005; y--) {
                 const isActive = selectedYear === String(y) ? 'active' : '';
                 const count = countsByYear[y] || 0;
+                const barPct = count > 0 ? Math.round((count / maxCount) * 100) : 0;
                 html += `
                     <button type="button" class="mc-rail-btn ${isActive}" data-year="${y}">
+                        <div class="mc-year-bar-fill" style="width: ${barPct}%;"></div>
                         <span>${y}</span>
                         <span class="mc-year-badge">${count}</span>
                     </button>
@@ -272,12 +379,13 @@
 
                 document.getElementById('metric-total-policies').textContent = policiesData.length;
                 renderYearButtons();
+                renderPinnedShelf();
                 renderPolicies();
             } catch (err) {
                 console.error('Supabase fetch error:', err);
                 tableBody.innerHTML = `
                     <tr>
-                        <td colspan="6" style="text-align: center; padding: 2rem; color: #f87171;">
+                        <td colspan="6" style="text-align: center; padding: 2rem; color: #dc2626;">
                             Database Error: ${err.message}
                         </td>
                     </tr>
@@ -294,16 +402,41 @@
             renderPolicies();
         }
 
+        function matchesTopic(subject) {
+            if (selectedTopic === 'ALL') return true;
+            const s = (subject || '').toLowerCase();
+            if (selectedTopic === 'VALUES') return /value|moral|focus|flag|character|integrity/.test(s);
+            if (selectedTopic === 'CHAPLAINCY') return /chaplain|spiritual|pastoral|religious|worship|bible|faith/.test(s);
+            if (selectedTopic === 'PDL') return /pdl|carpeta|inmate|detainee|rehab|welfare/.test(s);
+            if (selectedTopic === 'PERSONNEL') return /personnel|officer|uniform|leave|admin|training|promotion/.test(s);
+            return true;
+        }
+
+        function highlightText(text, query) {
+            if (!query) return text;
+            const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            return String(text).replace(new RegExp(`(${escaped})`, 'gi'), '<mark class="mc-hl">$1</mark>');
+        }
+
+        function copyCitation(docNo, year, subject, btn) {
+            const citation = `${docNo} (${year}) — ${subject}`;
+            navigator.clipboard?.writeText(citation);
+            const orig = btn.innerHTML;
+            btn.innerHTML = '<i class="fa-solid fa-check" style="color: #059669;"></i>';
+            setTimeout(() => { btn.innerHTML = orig; }, 1200);
+        }
+
         function renderPolicies() {
             let filtered = policiesData.filter(item => {
                 const matchesYear = selectedYear === 'ALL' || String(item.year) === selectedYear;
+                const matchesCat = matchesTopic(item.subject);
                 const q = searchQuery.toLowerCase();
                 const matchesSearch =
                     (item.docNo || '').toLowerCase().includes(q) ||
                     (item.subject || '').toLowerCase().includes(q) ||
                     (item.date || '').toLowerCase().includes(q) ||
                     String(item.year).includes(q);
-                return matchesYear && matchesSearch;
+                return matchesYear && matchesCat && matchesSearch;
             });
 
             filtered.sort((a, b) => {
@@ -322,13 +455,13 @@
             if (displayed.length === 0) {
                 tableBody.innerHTML = `
                     <tr>
-                        <td colspan="6" style="text-align: center; padding: 2.5rem; color: #94a3b8;">
+                        <td colspan="6" style="text-align: center; padding: 2.5rem; color: #64748b;">
                             No Memorandum Circular records found for the selected filter.
                         </td>
                     </tr>
                 `;
                 cardsWrapper.innerHTML = `
-                    <div style="grid-column: 1 / -1; text-align: center; padding: 2.5rem; color: #94a3b8;">
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 2.5rem; color: #64748b;">
                         No Memorandum Circular records found for the selected filter.
                     </div>
                 `;
@@ -337,48 +470,68 @@
             }
 
             // Render Table Rows
-            tableBody.innerHTML = displayed.map((item, idx) => `
-                <tr>
-                    <td>${idx + 1}</td>
-                    <td>${item.year}</td>
-                    <td style="white-space: nowrap;">${item.date}</td>
-                    <td style="font-weight: 700; color: #22d3ee; white-space: nowrap;">${item.docNo}</td>
-                    <td style="font-weight: 500; color: #f8fafc;">${item.subject}</td>
-                    <td style="text-align: center; white-space: nowrap;">
-                        <div class="mc-action-group">
-                            <button type="button" class="mc-btn-preview" onclick="openDocPreview('${encodeURIComponent(item.docNo)}', '${encodeURIComponent(item.subject)}', '${encodeURIComponent(item.fileUrl)}')">
-                                <i class="fa-regular fa-eye"></i> Preview
-                            </button>
-                            <a href="${item.fileUrl}" target="_blank" rel="noopener noreferrer" class="mc-view-btn" style="text-decoration: none; display: inline-block;">
-                                Open
-                            </a>
-                        </div>
-                    </td>
-                </tr>
-            `).join('');
+            tableBody.innerHTML = displayed.map((item, idx) => {
+                const isPinned = pinnedDocNos.includes(item.docNo);
+                const safeDoc = item.docNo.replace(/'/g, "\\'");
+                const safeSubj = item.subject.replace(/'/g, "\\'");
+                return `
+                    <tr>
+                        <td>${idx + 1}</td>
+                        <td style="font-weight: 700;">${item.year}</td>
+                        <td style="white-space: nowrap;">${item.date}</td>
+                        <td style="font-weight: 800; color: #0284c7; white-space: nowrap;">${highlightText(item.docNo, searchQuery)}</td>
+                        <td style="font-weight: 600; color: #0f172a;">${highlightText(item.subject, searchQuery)}</td>
+                        <td style="text-align: center; white-space: nowrap;">
+                            <div class="mc-action-group">
+                                <button type="button" class="mc-icon-btn ${isPinned ? 'starred' : ''}" onclick="togglePin('${safeDoc}')" title="${isPinned ? 'Unpin Circular' : 'Pin Circular'}">
+                                    <i class="fa-${isPinned ? 'solid' : 'regular'} fa-star"></i>
+                                </button>
+                                <button type="button" class="mc-icon-btn" onclick="copyCitation('${safeDoc}', '${item.year}', '${safeSubj}', this)" title="Copy Policy Citation">
+                                    <i class="fa-regular fa-copy"></i>
+                                </button>
+                                <button type="button" class="mc-btn-preview" onclick="openDocPreview('${encodeURIComponent(item.docNo)}', '${encodeURIComponent(item.subject)}', '${encodeURIComponent(item.fileUrl)}')">
+                                    <i class="fa-regular fa-eye"></i> Preview
+                                </button>
+                                <a href="${item.fileUrl}" target="_blank" rel="noopener noreferrer" class="mc-view-btn" style="text-decoration: none; display: inline-block;">
+                                    Open
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
 
             // Render Policy Cards
-            cardsWrapper.innerHTML = displayed.map(item => `
-                <article class="mc-policy-item-card">
-                    <div>
-                        <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
-                            <span class="mc-doc-chip">${item.docNo}</span>
-                            <span style="font-size: 0.78rem; color: #94a3b8; font-weight: 600;">${item.date} ${item.year}</span>
+            cardsWrapper.innerHTML = displayed.map(item => {
+                const isPinned = pinnedDocNos.includes(item.docNo);
+                const safeDoc = item.docNo.replace(/'/g, "\\'");
+                return `
+                    <article class="mc-policy-item-card">
+                        <div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
+                                <span class="mc-doc-chip">${highlightText(item.docNo, searchQuery)}</span>
+                                <span style="font-size: 0.78rem; color: #64748b; font-weight: 700;">${item.date} ${item.year}</span>
+                            </div>
+                            <h3 style="font-size: 0.96rem; font-weight: 800; color: #0f294a; line-height: 1.45; margin: 0;">
+                                ${highlightText(item.subject, searchQuery)}
+                            </h3>
                         </div>
-                        <h3 style="font-size: 0.95rem; font-weight: 700; color: #ffffff; line-height: 1.45; margin: 0;">
-                            ${item.subject}
-                        </h3>
-                    </div>
-                    <div style="display: flex; justify-content: flex-end; gap: 0.5rem; padding-top: 0.85rem; border-top: 1px solid #1e293b;">
-                        <button type="button" class="mc-btn-preview" onclick="openDocPreview('${encodeURIComponent(item.docNo)}', '${encodeURIComponent(item.subject)}', '${encodeURIComponent(item.fileUrl)}')">
-                            <i class="fa-regular fa-eye"></i> Preview
-                        </button>
-                        <a href="${item.fileUrl}" target="_blank" rel="noopener noreferrer" class="mc-view-btn" style="text-decoration: none; display: inline-block;">
-                            Open File
-                        </a>
-                    </div>
-                </article>
-            `).join('');
+                        <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; padding-top: 0.85rem; border-top: 1px solid #e2e8f0;">
+                            <button type="button" class="mc-icon-btn ${isPinned ? 'starred' : ''}" onclick="togglePin('${safeDoc}')">
+                                <i class="fa-${isPinned ? 'solid' : 'regular'} fa-star"></i> ${isPinned ? 'Pinned' : 'Pin'}
+                            </button>
+                            <div class="mc-action-group">
+                                <button type="button" class="mc-btn-preview" onclick="openDocPreview('${encodeURIComponent(item.docNo)}', '${encodeURIComponent(item.subject)}', '${encodeURIComponent(item.fileUrl)}')">
+                                    <i class="fa-regular fa-eye"></i> Preview
+                                </button>
+                                <a href="${item.fileUrl}" target="_blank" rel="noopener noreferrer" class="mc-view-btn" style="text-decoration: none; display: inline-block;">
+                                    Open File
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
 
             tableInfo.textContent = `Showing 1 to ${displayed.length} of ${total} entries`;
         }
@@ -403,6 +556,15 @@
 
         document.getElementById('doc-preview-modal').addEventListener('click', (e) => {
             if (e.target.id === 'doc-preview-modal') closeDocPreview();
+        });
+
+        document.querySelectorAll('.mc-topic-chip').forEach(chip => {
+            chip.addEventListener('click', () => {
+                document.querySelectorAll('.mc-topic-chip').forEach(c => c.classList.remove('active'));
+                chip.classList.add('active');
+                selectedTopic = chip.getAttribute('data-topic');
+                renderPolicies();
+            });
         });
 
         searchInput.addEventListener('input', (e) => {

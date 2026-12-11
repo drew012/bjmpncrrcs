@@ -4,67 +4,53 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Login - BJMP NCR</title>
-    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <link rel="stylesheet" href="adminlogin.css">
-    <style>
-       
-        iframe[src*="netlify"],
-        div[class*="netlify"],
-        [data-netlify-badge],
-        #netlify-drawer-root,
-        .netlify-feedback-button,
-        div:has(> button:contains("Powered by Netlify")) {
-            display: none !important;
-            visibility: hidden !important;
-            opacity: 0 !important;
-            pointer-events: none !important;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        
-    </style>
+    <link rel="stylesheet" href="auth.css">
 </head>
-<body>
+<body class="admin-auth-bg">
 
-    <div class="login-container">
-        <img src="rcs.png" alt="BJMP Logo" onerror="this.src='https://via.placeholder.com/90?text=BJMP'">
+    <div class="login-container admin-card-accent">
+        <img src="rcs.png" alt="BJMP Logo" class="login-emblem" onerror="this.src='bjmp.png'">
+        <div>
+            <span class="admin-pill"><i class="fa-solid fa-user-shield"></i> Restricted Command Access</span>
+        </div>
         <h2>ADMIN LOGIN</h2>
         <h3>REGIONAL CHAPLAINCY SECTION</h3>
 
         <form id="adminLoginForm">
             <div class="input-group">
                 <label for="admin-username">ADMIN USERNAME</label>
-                <input type="text" id="admin-username" name="username" required autocomplete="username" placeholder="Enter admin username">
+                <div class="input-wrap">
+                    <i class="fa-solid fa-user-tie"></i>
+                    <input type="text" id="admin-username" name="username" required autocomplete="username" placeholder="Enter admin username">
+                </div>
             </div>
 
             <div class="input-group">
                 <label for="admin-password">ADMIN PASSWORD</label>
-                <input type="password" id="admin-password" name="password" required autocomplete="current-password" placeholder="Enter admin password">
+                <div class="input-wrap">
+                    <i class="fa-solid fa-key"></i>
+                    <input type="password" id="admin-password" name="password" required autocomplete="current-password" placeholder="Enter admin password">
+                </div>
             </div>
 
-            <button type="submit" id="submitBtn" class="btn-submit">ADMIN LOGIN</button>
+            <button type="submit" id="submitBtn" class="btn-submit gold-btn">VERIFY &amp; ENTER ADMIN CONSOLE</button>
 
             <div class="secondary-links">
-                <a href="index.html" class="btn-back">BACK TO USER LOGIN</a>
+                <a href="login.html" class="btn-back"><i class="fa-solid fa-arrow-left" style="margin-right: 0.3rem;"></i> USER LOGIN</a>
+                <a href="index.html" class="btn-back"><i class="fa-solid fa-house" style="margin-right: 0.3rem;"></i> HOME</a>
             </div>
         </form>
     </div>
 
     <script>
-        
         const SUPABASE_URL = 'https://ibdeplhebknhyidqywns.supabase.co';
-        const SUPABASE_KEY = 'sb_publishable_158pAO69sV1qQ9kOgl7NTg_rKlU-V5F'; 
+        const SUPABASE_KEY = 'sb_publishable_158pAO69sV1qQ9kOgl7NTg_rKlU-V5F';
         const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
         document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
-            e.preventDefault(); 
+            e.preventDefault();
 
             const usernameInput = document.getElementById('admin-username').value.trim();
             const passwordInput = document.getElementById('admin-password').value;
@@ -85,26 +71,28 @@
                     return;
                 }
 
-                
-                if (user.role !== 'admin' && usernameInput.toLowerCase() !== 'admin') {
+                if (user.is_active === false) {
+                    alert('This administrator account is currently inactive.');
+                    return;
+                }
+
+                if ((user.role || '').toLowerCase() !== 'admin' && usernameInput.toLowerCase() !== 'admin') {
                     alert('Access denied. Administrator privileges required.');
                     return;
                 }
 
-                
                 sessionStorage.setItem('isLoggedIn', 'true');
+                sessionStorage.setItem('userId', user.id);
                 sessionStorage.setItem('username', user.username);
                 sessionStorage.setItem('role', 'admin');
 
-                
                 window.location.href = 'admin.html';
-
             } catch (err) {
                 console.error('Admin login error:', err);
                 alert('Connection error. Could not reach database.');
             } finally {
                 submitBtn.disabled = false;
-                submitBtn.innerText = "ADMIN LOGIN";
+                submitBtn.innerText = "VERIFY & ENTER ADMIN CONSOLE";
             }
         });
     </script>

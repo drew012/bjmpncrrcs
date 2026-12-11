@@ -21,10 +21,12 @@
                 <a href="Report.html" class="nav-link" style="color: #22d3ee; font-weight: 600;">After Activity Report</a>
                 <a href="compliancekit.html" class="nav-link">Compliance Kit</a>
                 <a href="memorandum-circular.html" class="nav-link">Memorandum Circular</a>
+                <a href="index.html#my-records" class="nav-link" style="color: #34d399; font-weight: 600;">My Records</a>
             </nav>
 
-            <div class="desktop-menu">
-                <a href="index.html" class="btn-primary">Logout</a>
+            <!-- Dynamic User Badge + Logout -->
+            <div class="desktop-menu" id="desktop-auth-area">
+                <a href="login.html?redirect=Report.html" class="btn-primary">Login</a>
             </div>
 
             <button id="menu-btn" class="mobile-menu-btn" aria-label="Open Navigation">
@@ -37,8 +39,9 @@
             <a href="Report.html" style="color: #22d3ee;">After Activity Report</a>
             <a href="compliancekit.html">Compliance Kit</a>
             <a href="memorandum-circular.html">Memorandum Circular</a>
-            <div style="margin-top: 1rem;">
-                <a href="index.html" class="btn-primary" style="display: block; text-align: center;">Logout</a>
+            <a href="index.html#my-records" style="color: #34d399;">My Records</a>
+            <div style="margin-top: 1rem;" id="mobile-auth-area">
+                <a href="login.html?redirect=Report.html" class="btn-primary" style="display: block; text-align: center;">Login</a>
             </div>
         </div>
     </header>
@@ -86,7 +89,7 @@
 
             <div class="units-count-bar reveal">
                 <span id="units-showing-text">Showing 34 NCR Jail Units</span>
-                <a href="home1.html" style="color: #22d3ee; text-decoration: none; font-weight: 600;">
+                <a href="index.html" style="color: #22d3ee; text-decoration: none; font-weight: 600;">
                     <i class="fa-solid fa-arrow-left" style="margin-right: 0.35rem;"></i> Back to Home
                 </a>
             </div>
@@ -99,7 +102,7 @@
         <div class="footer-container">
             <p>&copy; 2026 BJMP Regional Chaplaincy Section. All rights reserved.</p>
             <div class="footer-links">
-                <a href="home1.html">Home</a>
+                <a href="index.html">Home</a>
                 <a href="compliancekit.html">Compliance Kit</a>
                 <a href="memorandum-circular.html">Memorandum Circulars</a>
             </div>
@@ -107,6 +110,32 @@
     </footer>
 
     <script>
+        // 0. Auth Check & Navbar User Badge
+        const isLoggedIn = sessionStorage.getItem('isLoggedIn') === 'true' && Boolean(sessionStorage.getItem('userId'));
+        if (!isLoggedIn) {
+            window.location.href = 'login.html?redirect=Report.html';
+        }
+
+        const currentUsername = sessionStorage.getItem('username') || 'User';
+
+        function logoutUser() {
+            sessionStorage.clear();
+            window.location.href = 'index.html';
+        }
+
+        if (isLoggedIn) {
+            document.getElementById('desktop-auth-area').innerHTML = `
+                <span style="color: #22d3ee; font-size: 0.82rem; font-weight: 700; margin-right: 0.75rem;">
+                    <i class="fa-solid fa-user-check"></i> ${currentUsername}
+                </span>
+                <button type="button" onclick="logoutUser()" class="btn-primary">Logout</button>
+            `;
+            document.getElementById('mobile-auth-area').innerHTML = `
+                <div style="text-align: center; color: #22d3ee; font-weight: 700; margin-bottom: 0.5rem;">Signed in as ${currentUsername}</div>
+                <button type="button" onclick="logoutUser()" class="btn-primary" style="width: 100%; text-align: center;">Logout</button>
+            `;
+        }
+
         // 1. Mobile Menu Toggle
         const menuBtn = document.getElementById('menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');

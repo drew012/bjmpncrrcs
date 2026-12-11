@@ -3,79 +3,122 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - BJMP NCR</title>
-    <!-- Supabase Client Library -->
+    <title>Portal Access &amp; Registration - BJMP RCS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <link rel="stylesheet" href="index.css">
-    <style>
-        
-        iframe[src*="netlify"],
-        div[class*="netlify"],
-        [data-netlify-badge],
-        #netlify-drawer-root,
-        .netlify-feedback-button,
-        div:has(> button:contains("Powered by Netlify")) {
-            display: none !important;
-            visibility: hidden !important;
-            opacity: 0 !important;
-            pointer-events: none !important;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-       
-    </style>
+    <link rel="stylesheet" href="auth.css">
 </head>
 <body>
 
     <div class="login-container">
-        <img src="rcs.png" alt="BJMP Logo" onerror="this.src='https://via.placeholder.com/90?text=BJMP'">
-        <h2>SYSTEM LOGIN</h2>
-        <h3>REGIONAL CHAPLAINCY SECTION </h3>
+        <img src="rcs.png" alt="BJMP RCS Logo" class="login-emblem" onerror="this.src='bjmp.png'">
+        <div>
+            <span class="gov-pill"><i class="fa-solid fa-shield-halved" style="color: #d97706;"></i> BJMP • NCR</span>
+        </div>
+        <h2 id="auth-heading">PORTAL ACCESS</h2>
+        <h3>REGIONAL CHAPLAINCY SECTION</h3>
 
+        <div id="redirect-notice" class="auth-notice">
+            <i class="fa-solid fa-circle-info" style="margin-right: 0.4rem;"></i>
+            Please log in or register an account before submitting or uploading reports.
+        </div>
+
+        <div class="auth-tabs">
+            <button type="button" class="auth-tab-btn active" id="tab-login" onclick="switchAuthMode('login')">LOG IN</button>
+            <button type="button" class="auth-tab-btn" id="tab-register" onclick="switchAuthMode('register')">REGISTER</button>
+        </div>
+
+        <!-- LOGIN FORM -->
         <form id="loginForm">
             <div class="input-group">
                 <label for="login-username">USERNAME</label>
-                <input type="text" id="login-username" name="username" required autocomplete="username" placeholder="Enter username">
+                <div class="input-wrap">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" id="login-username" required autocomplete="username" placeholder="Enter your username">
+                </div>
             </div>
 
             <div class="input-group">
                 <label for="login-password">PASSWORD</label>
-                <input type="password" id="login-password" name="password" required autocomplete="current-password" placeholder="Enter password">
+                <div class="input-wrap">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="login-password" required autocomplete="current-password" placeholder="Enter your password">
+                </div>
             </div>
 
-            <button type="submit" id="submitBtn" class="btn-submit">LOG IN</button>
+            <button type="submit" id="submitBtn" class="btn-submit">LOG IN TO PORTAL</button>
 
             <div class="secondary-links">
-                <a href="adminlogin.html" class="btn-admin">ADMIN ACCESS</a>
-                <a href="signup.html" class="btn-admin">SIGN UP</a>
+                <a href="index.html" class="btn-admin"><i class="fa-solid fa-arrow-left" style="margin-right: 0.3rem;"></i> BACK TO HOME</a>
+                <a href="adminlogin.html" class="btn-admin gold"><i class="fa-solid fa-user-shield" style="margin-right: 0.3rem;"></i> ADMIN ACCESS</a>
+            </div>
+        </form>
+
+        <!-- REGISTER FORM -->
+        <form id="registerForm" style="display: none;">
+            <div class="input-group">
+                <label for="reg-username">CHOOSE USERNAME</label>
+                <div class="input-wrap">
+                    <i class="fa-solid fa-user-plus"></i>
+                    <input type="text" id="reg-username" required placeholder="e.g., jo1_delacruz">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="reg-password">CREATE PASSWORD</label>
+                <div class="input-wrap">
+                    <i class="fa-solid fa-key"></i>
+                    <input type="password" id="reg-password" required placeholder="Create a password">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="reg-confirm">CONFIRM PASSWORD</label>
+                <div class="input-wrap">
+                    <i class="fa-solid fa-shield-check"></i>
+                    <input type="password" id="reg-confirm" required placeholder="Re-enter password">
+                </div>
+            </div>
+
+            <button type="submit" id="registerBtn" class="btn-submit emerald-btn">CREATE ACCOUNT</button>
+
+            <div class="secondary-links">
+                <a href="index.html" class="btn-admin"><i class="fa-solid fa-arrow-left" style="margin-right: 0.3rem;"></i> BACK TO HOME</a>
             </div>
         </form>
     </div>
 
     <script>
-        // Supabase Initialization
         const SUPABASE_URL = 'https://ibdeplhebknhyidqywns.supabase.co';
-        const SUPABASE_KEY = 'sb_publishable_158pAO69sV1qQ9kOgl7NTg_rKlU-V5F'; 
+        const SUPABASE_KEY = 'sb_publishable_158pAO69sV1qQ9kOgl7NTg_rKlU-V5F';
         const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-        document.getElementById('loginForm').addEventListener('submit', async (e) => {
-            e.preventDefault(); 
+        const params = new URLSearchParams(window.location.search);
+        const redirectTarget = params.get('redirect') || 'index.html';
 
+        if (params.get('redirect')) {
+            document.getElementById('redirect-notice').style.display = 'block';
+        }
+
+        function switchAuthMode(mode) {
+            const isLogin = mode === 'login';
+            document.getElementById('tab-login').classList.toggle('active', isLogin);
+            document.getElementById('tab-register').classList.toggle('active', !isLogin);
+            document.getElementById('loginForm').style.display = isLogin ? 'block' : 'none';
+            document.getElementById('registerForm').style.display = isLogin ? 'none' : 'block';
+            document.getElementById('auth-heading').textContent = isLogin ? 'PORTAL ACCESS' : 'NEW USER REGISTRATION';
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
             const usernameInput = document.getElementById('login-username').value.trim();
             const passwordInput = document.getElementById('login-password').value;
             const submitBtn = document.getElementById('submitBtn');
 
             submitBtn.disabled = true;
-            submitBtn.innerText = "AUTHENTICATING...";
+            submitBtn.innerText = 'AUTHENTICATING...';
 
             try {
-                // Query the 'users' table in Supabase
                 const { data: user, error } = await supabaseClient
                     .from('users')
                     .select('*')
@@ -87,24 +130,78 @@
                     return;
                 }
 
-                // Save session state
+                if (user.is_active === false) {
+                    alert('Your account is currently inactive. Please contact the administrator.');
+                    return;
+                }
+
                 sessionStorage.setItem('isLoggedIn', 'true');
+                sessionStorage.setItem('userId', user.id);
                 sessionStorage.setItem('username', user.username);
                 sessionStorage.setItem('role', user.role || 'user');
 
-                // Check if user has admin privileges or redirect accordingly
-                if (user.role === 'admin' || usernameInput.toLowerCase() === 'admin') {
-                    window.location.href = 'index.html'; // Redirect to admin dashboard if applicable
+                if ((user.role || '').toLowerCase() === 'admin') {
+                    window.location.href = 'admin.html';
                 } else {
-                    window.location.href = 'index.html'; // Redirect to standard user home page
+                    window.location.href = redirectTarget;
                 }
-
             } catch (err) {
                 console.error('Login error:', err);
                 alert('Connection error. Could not reach database.');
             } finally {
                 submitBtn.disabled = false;
-                submitBtn.innerText = "LOG IN";
+                submitBtn.innerText = 'LOG IN TO PORTAL';
+            }
+        });
+
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const username = document.getElementById('reg-username').value.trim();
+            const password = document.getElementById('reg-password').value;
+            const confirm = document.getElementById('reg-confirm').value;
+            const registerBtn = document.getElementById('registerBtn');
+
+            if (password !== confirm) {
+                alert('Passwords do not match.');
+                return;
+            }
+
+            registerBtn.disabled = true;
+            registerBtn.innerText = 'REGISTERING...';
+
+            try {
+                const { data: existing } = await supabaseClient
+                    .from('users')
+                    .select('id')
+                    .eq('username', username)
+                    .maybeSingle();
+
+                if (existing) {
+                    alert('Username is already taken. Please choose another.');
+                    return;
+                }
+
+                const { data: newUser, error } = await supabaseClient
+                    .from('users')
+                    .insert([{ username, password, role: 'user', is_active: true }])
+                    .select()
+                    .single();
+
+                if (error) throw error;
+
+                sessionStorage.setItem('isLoggedIn', 'true');
+                sessionStorage.setItem('userId', newUser.id);
+                sessionStorage.setItem('username', newUser.username);
+                sessionStorage.setItem('role', 'user');
+
+                alert('Registration successful! Welcome, ' + newUser.username + '.');
+                window.location.href = redirectTarget;
+            } catch (err) {
+                console.error('Registration error:', err);
+                alert('Registration failed: ' + err.message);
+            } finally {
+                registerBtn.disabled = false;
+                registerBtn.innerText = 'CREATE ACCOUNT';
             }
         });
     </script>
