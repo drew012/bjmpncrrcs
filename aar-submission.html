@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page-title">AAR Submission - BJMP RCS</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="reportstyle.css">
+    <link rel="stylesheet" href="aar-submission.css">
+</head>
+<body>
+
+    <header class="header-nav">
+        <div class="nav-container">
+            <a href="home1.html" style="text-decoration: none; display: flex; align-items: center; gap: 0.75rem;">
+                <img src="rcs.png" alt="BJMPRCS Logo" class="logo-img">
+                <span class="logo-text">BJMP RCS</span>
+            </a>
+            
+            <nav class="desktop-menu">
+                <a href="home1.html#home" class="nav-link">Home</a>
+                <a href="Report.html" class="nav-link" style="color: #22d3ee; font-weight: 600;">After Activity Report</a>
+                <a href="compliancekit.html" class="nav-link">Compliance Kit</a>
+                <a href="memorandum-circular.html" class="nav-link">Memorandum Circular</a>
+            </nav>
+
+            <div class="desktop-menu">
+                <a href="Report.html" class="btn-primary"><i class="fa-solid fa-arrow-left" style="margin-right: 0.45rem;"></i> Change Unit</a>
+            </div>
+
+            <button id="menu-btn" class="mobile-menu-btn" aria-label="Open Navigation">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="mobile-menu">
+            <a href="home1.html#home">Home</a>
+            <a href="Report.html"><i class="fa-solid fa-arrow-left" style="margin-right: 0.45rem;"></i> Back to Units</a>
+            <a href="compliancekit.html">Compliance Kit</a>
+            <a href="memorandum-circular.html">Memorandum Circular</a>
+        </div>
+    </header>
+
+    <!-- UNIT HERO BANNER -->
+    <section class="hero-section reveal">
+        <div class="hero-flex-row">
+            <img id="unit-hero-logo" src="bjmp.png" alt="Unit Logo" class="hero-logo-img" onerror="this.src='bjmp.png'">
+            <div class="hero-banner-content">
+                <span class="gov-kicker"><i class="fa-solid fa-building-shield"></i> Assigned Facility • Weekly AAR Portal</span>
+                <h1 id="unit-hero-title" class="hero-banner-title">
+                    SELECT A JAIL UNIT
+                </h1>
+                <p class="hero-banner-text">
+                    File your Weekly After Activity Report (AAR) for Values Focus discussions, pastoral counseling, and moral recovery programs.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SUBMISSION WORKSPACE -->
+    <section class="aar-workspace-section">
+        <div class="section-container">
+            <div class="aar-grid-layout">
+
+                <!-- Left Main Submission Form -->
+                <div class="aar-card reveal">
+                    <div class="aar-card-header">
+                        <div>
+                            <h2 class="aar-card-title">Online AAR Submission Portal</h2>
+                            <p class="aar-card-sub">Complete all required fields accurately before transmitting your unit report.</p>
+                        </div>
+                        <span style="font-size: 0.75rem; font-weight: 700; color: #f87171;">* Required Fields</span>
+                    </div>
+
+                    <div id="aar-success-banner" class="aar-success-banner">
+                        <div style="display: flex; align-items: center; gap: 0.75rem;">
+                            <i class="fa-solid fa-circle-check" style="font-size: 1.35rem; color: #34d399;"></i>
+                            <div>
+                                <strong style="color: #ffffff; display: block;">Report Successfully Transmitted</strong>
+                                <span>Your Weekly After Activity Report has been recorded in the RCS database.</span>
+                            </div>
+                        </div>
+                        <a href="Report.html" class="btn-primary" style="padding: 0.5rem 1.1rem; font-size: 0.8rem;">Back to Units</a>
+                    </div>
+
+                    <form id="aarForm">
+                        <!-- Assigned Jail Unit (Auto-filled & Locked) -->
+                        <div class="aar-group">
+                            <label class="aar-label" for="selected-unit-input">
+                                <span>Assigned Jail Unit <span class="aar-req">*</span></span>
+                                <span style="font-size: 0.72rem; color: #22d3ee; font-weight: 600;">Auto-Assigned</span>
+                            </label>
+                            <div class="unit-locked-box">
+                                <input type="text" id="selected-unit-input" readonly>
+                                <i class="fa-solid fa-lock" title="Locked to selected unit"></i>
+                            </div>
+                        </div>
+
+                        <!-- 2-Column Row: Full Name & Rank + Date Conducted -->
+                        <div class="aar-form-row">
+                            <div class="aar-group">
+                                <label class="aar-label" for="fullname-input">
+                                    <span>Full Name &amp; Rank <span class="aar-req">*</span></span>
+                                </label>
+                                <input type="text" id="fullname-input" class="aar-input" placeholder="e.g., JO1 Juan Dela Cruz" required>
+                            </div>
+
+                            <div class="aar-group">
+                                <label class="aar-label" for="date-input">
+                                    <span>Date of Activity Conducted <span class="aar-req">*</span></span>
+                                </label>
+                                <input type="date" id="date-input" class="aar-input aar-date" required>
+                            </div>
+                        </div>
+
+                        <!-- Values Focus Discussed -->
+                        <div class="aar-group">
+                            <label class="aar-label" for="activity-select">
+                                <span>Values Focus Discussed <span class="aar-req">*</span></span>
+                            </label>
+                            <select id="activity-select" class="aar-select" required>
+                                <option value="" disabled selected>Select Values Focus Topic...</option>
+                                <option value="Unity">Unity</option>
+                                <option value="Fairness">Fairness</option>
+                                <option value="Humility">Humility</option>
+                                <option value="Commitment to Democracy">Commitment to Democracy</option>
+                                <option value="Other">Other (Please specify)</option>
+                            </select>
+                        </div>
+
+                        <!-- Conditional Other Input -->
+                        <div class="aar-group" id="other-activity-container" style="display: none;">
+                            <label class="aar-label" for="other-activity-input">
+                                <span>Specify Other Values Focus / Activity <span class="aar-req">*</span></span>
+                            </label>
+                            <input type="text" id="other-activity-input" class="aar-input" placeholder="Enter custom activity or topic description...">
+                        </div>
+
+                        <!-- Subject of Report -->
+                        <div class="aar-group">
+                            <label class="aar-label" for="sender-input">
+                                <span>Subject of Report <span class="aar-req">*</span></span>
+                            </label>
+                            <input type="text" id="sender-input" class="aar-input" placeholder="e.g., AAR Re: Values Focus Discussion (Humility)" required>
+                        </div>
+
+                        <!-- Drag & Drop Attachment -->
+                        <div class="aar-group">
+                            <label class="aar-label" for="report-file">
+                                <span>Attach Signed Report File (PDF / Image / DOCX)</span>
+                                <span style="font-size: 0.72rem; color: #94a3b8; font-weight: 500;">Optional</span>
+                            </label>
+                            <div class="file-dropzone" id="file-dropzone">
+                                <input type="file" id="report-file" accept=".pdf,.png,.jpg,.jpeg,.doc,.docx">
+                                <div class="file-drop-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                                <div style="font-size: 0.88rem; font-weight: 700; color: #f8fafc;">
+                                    Click to choose a file or drag &amp; drop here
+                                </div>
+                                <div style="font-size: 0.76rem; color: #94a3b8; margin-top: 0.25rem;">
+                                    Supports PDF, PNG, JPG, DOC, DOCX
+                                </div>
+                                <div id="file-selected-badge" class="file-selected-badge">
+                                    <i class="fa-solid fa-paperclip"></i>
+                                    <span id="file-selected-name"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="aar-actions">
+                            <a href="Report.html" class="btn-outline-slate">
+                                <i class="fa-solid fa-arrow-left" style="margin-right: 0.4rem;"></i> Switch Jail Unit
+                            </a>
+                            <button type="submit" id="submitBtn" class="btn-primary" style="padding: 0.85rem 2.25rem; font-size: 0.92rem;">
+                                <i class="fa-solid fa-paper-plane" style="margin-right: 0.45rem;"></i> Submit Report
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Right Guidelines & Live Clock Panel -->
+                <aside class="aar-side-card reveal">
+                    <div>
+                        <span class="gov-kicker" style="margin-bottom: 0.5rem;">Submission Guide</span>
+                        <h3 style="color: #ffffff; font-size: 1.05rem; font-weight: 700; margin: 0;">Reporting Reminders</h3>
+                    </div>
+
+                    <div class="side-stat-box">
+                        <div style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: #94a3b8; font-weight: 700;">Philippine Standard Time</div>
+                        <div id="aar-live-clock" style="font-size: 0.92rem; font-weight: 700; color: #22d3ee; margin-top: 0.2rem; font-variant-numeric: tabular-nums;">Loading...</div>
+                    </div>
+
+                    <div style="display: flex; flex-direction: column; gap: 0.9rem;">
+                        <div class="checklist-item">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span>Verify that the <strong>Assigned Jail Unit</strong> above matches your current duty assignment.</span>
+                        </div>
+                        <div class="checklist-item">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span>Include your complete rank and full name (e.g., <em>JO1 Juan Dela Cruz</em>).</span>
+                        </div>
+                        <div class="checklist-item">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span>Attach the scanned After Activity Report with photo documentation if available.</span>
+                        </div>
+                    </div>
+
+                    <div style="padding-top: 1rem; border-top: 1px solid #1e293b; display: flex; flex-direction: column; gap: 0.6rem;">
+                        <a href="compliancekit.html" class="btn-outline-slate" style="text-align: center; border-radius: 0.75rem;">
+                            <i class="fa-solid fa-folder-open" style="margin-right: 0.4rem; color: #22d3ee;"></i> Open Compliance Kit
+                        </a>
+                    </div>
+                </aside>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer reveal">
+        <div class="footer-container">
+            <p>&copy; 2026 BJMP Regional Chaplaincy Section. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="home1.html">Home</a>
+                <a href="Report.html">Select Unit</a>
+                <a href="compliancekit.html">Compliance Kit</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        // 1. Read selected unit and logo from Report.html URL parameters
+        const params = new URLSearchParams(window.location.search);
+        const selectedUnit = params.get('unit');
+        const selectedLogo = params.get('logo') || 'bjmp.png';
+
+        if (!selectedUnit) {
+            window.location.href = 'Report.html';
+        } else {
+            document.getElementById('page-title').textContent = `${selectedUnit} - AAR Submission`;
+            document.getElementById('unit-hero-title').textContent = selectedUnit.toUpperCase();
+            document.getElementById('unit-hero-logo').src = selectedLogo;
+            document.getElementById('selected-unit-input').value = selectedUnit;
+        }
+
+        // 2. Mobile Menu Toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (menuBtn && mobileMenu) {
+            menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('active'));
+        }
+
+        // 3. Live Clock
+        function updateAarClock() {
+            const el = document.getElementById('aar-live-clock');
+            if (!el) return;
+            const now = new Date();
+            el.textContent = now.toLocaleString('en-US', {
+                month: 'short', day: 'numeric', year: 'numeric',
+                hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true
+            });
+        }
+        updateAarClock();
+        setInterval(updateAarClock, 1000);
+
+        // 4. Scroll Reveal
+        const observer = new IntersectionObserver((entries, obs) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    obs.unobserve(entry.target);
+                }
+            });
+        }, { root: null, rootMargin: '0px', threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
+
+        // 5. Form Interactions & Supabase Submission
+        document.addEventListener('DOMContentLoaded', function () {
+            const activitySelect = document.getElementById('activity-select');
+            const otherContainer = document.getElementById('other-activity-container');
+            const otherInput = document.getElementById('other-activity-input');
+            const fileInput = document.getElementById('report-file');
+            const dropzone = document.getElementById('file-dropzone');
+            const fileBadge = document.getElementById('file-selected-badge');
+            const fileNameSpan = document.getElementById('file-selected-name');
+
+            const dateInput = document.getElementById('date-input');
+            if (dateInput && !dateInput.value) {
+                dateInput.valueAsDate = new Date();
+            }
+
+            if (activitySelect) {
+                activitySelect.addEventListener('change', function () {
+                    if (this.value === 'Other') {
+                        otherContainer.style.display = 'block';
+                        otherInput.setAttribute('required', 'true');
+                    } else {
+                        otherContainer.style.display = 'none';
+                        otherInput.removeAttribute('required');
+                        otherInput.value = '';
+                    }
+                });
+            }
+
+            if (fileInput) {
+                fileInput.addEventListener('change', function () {
+                    if (this.files && this.files.length > 0) {
+                        const f = this.files[0];
+                        const sizeKB = Math.max(1, Math.round(f.size / 1024));
+                        fileNameSpan.textContent = `${f.name} (${sizeKB} KB)`;
+                        fileBadge.classList.add('visible');
+                    } else {
+                        fileBadge.classList.remove('visible');
+                    }
+                });
+            }
+
+            if (dropzone) {
+                ['dragenter', 'dragover'].forEach(evt => {
+                    dropzone.addEventListener(evt, () => dropzone.classList.add('dragover'));
+                });
+                ['dragleave', 'drop'].forEach(evt => {
+                    dropzone.addEventListener(evt, () => dropzone.classList.remove('dragover'));
+                });
+            }
+
+            const SUPABASE_URL = 'https://ibdeplhebknhyidqywns.supabase.co';
+            const SUPABASE_KEY = 'sb_publishable_158pAO69sV1qQ9kOgl7NTg_rKlU-V5F'; 
+            const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+            const reportForm = document.getElementById('aarForm');
+            const successBanner = document.getElementById('aar-success-banner');
+
+            if (reportForm) {
+                reportForm.addEventListener('submit', async function (e) {
+                    e.preventDefault();
+
+                    const submitBtn = document.getElementById('submitBtn');
+                    if (submitBtn) {
+                        submitBtn.disabled = true;
+                        submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin" style="margin-right: 0.45rem;"></i> Submitting Report...';
+                    }
+
+                    try {
+                        const jailUnit = document.getElementById('selected-unit-input').value;
+                        const fullnameRank = document.getElementById('fullname-input').value.trim();
+                        let activityType = activitySelect.value;
+                        if (activityType === 'Other') {
+                            activityType = otherInput.value.trim();
+                        }
+                        const activityDate = document.getElementById('date-input').value;
+                        const senderName = document.getElementById('sender-input').value.trim();
+
+                        let filePublicUrl = null;
+                        if (fileInput && fileInput.files.length > 0) {
+                            const file = fileInput.files[0];
+                            const fileName = `${Date.now()}_${file.name}`;
+                            
+                            const { error: uploadError } = await supabaseClient.storage
+                                .from('reports-bucket')
+                                .upload(fileName, file);
+
+                            if (uploadError) {
+                                alert('File upload failed: ' + uploadError.message);
+                                return;
+                            }
+
+                            const { data: urlData } = supabaseClient.storage
+                                .from('reports-bucket')
+                                .getPublicUrl(fileName);
+                            
+                            filePublicUrl = urlData.publicUrl;
+                        }
+
+                        const { error: insertError } = await supabaseClient
+                            .from('aar_submissions')
+                            .insert([
+                                {
+                                    jail_unit: jailUnit,
+                                    fullname_rank: fullnameRank,
+                                    activity_type: activityType,
+                                    activity_date: activityDate,
+                                    sender_name: senderName,
+                                    file_url: filePublicUrl
+                                }
+                            ]);
+
+                        if (insertError) {
+                            alert('Database error: ' + insertError.message);
+                            return;
+                        }
+
+                        reportForm.reset();
+                        document.getElementById('selected-unit-input').value = selectedUnit;
+                        document.getElementById('date-input').valueAsDate = new Date();
+                        if (otherContainer) otherContainer.style.display = 'none';
+                        if (fileBadge) fileBadge.classList.remove('visible');
+
+                        if (successBanner) {
+                            successBanner.classList.add('visible');
+                            successBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        } else {
+                            alert('Success! Your After Activity Report has been successfully submitted.');
+                        }
+
+                    } catch (err) {
+                        console.error('Submission error:', err);
+                        alert('Failed to submit report. Please check your console for details.');
+                    } finally {
+                        if (submitBtn) {
+                            submitBtn.disabled = false;
+                            submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane" style="margin-right: 0.45rem;"></i> Submit Report';
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

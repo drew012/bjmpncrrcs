@@ -3,13 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BJMP Regional Chaplaincy Section (BJMPRCS)</title>
+    <title>After Activity Report - Select Jail Unit | BJMPRCS</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="reportstyle.css">
 </head>
 <body>
 
-    
     <header class="header-nav">
         <div class="nav-container">
             <a href="home1.html" style="text-decoration: none; display: flex; align-items: center; gap: 0.75rem;">
@@ -17,39 +16,40 @@
                 <span class="logo-text">BJMPRCS</span>
             </a>
             
-        
             <nav class="desktop-menu">
-                <a href="home1.html" class="nav-link">Home</a>
-                
+                <a href="home1.html#home" class="nav-link">Home</a>
+                <a href="Report.html" class="nav-link" style="color: #22d3ee; font-weight: 600;">After Activity Report</a>
+                <a href="compliancekit.html" class="nav-link">Compliance Kit</a>
+                <a href="memorandum-circular.html" class="nav-link">Memorandum Circular</a>
             </nav>
 
             <div class="desktop-menu">
-                <a href="#units" class="btn-primary">Select Unit</a>
+                <a href="index.html" class="btn-primary">Logout</a>
             </div>
 
-            
-            <button id="menu-btn" class="mobile-menu-btn">
+            <button id="menu-btn" class="mobile-menu-btn" aria-label="Open Navigation">
                 <i class="fa-solid fa-bars"></i>
             </button>
         </div>
 
-        
         <div id="mobile-menu" class="mobile-menu">
-            <a href="home1.html">Home</a>
-            
+            <a href="home1.html#home">Home</a>
+            <a href="Report.html" style="color: #22d3ee;">After Activity Report</a>
+            <a href="compliancekit.html">Compliance Kit</a>
+            <a href="memorandum-circular.html">Memorandum Circular</a>
             <div style="margin-top: 1rem;">
-                <a href="#units" class="btn-primary" style="display: block; text-align: center;">Select Unit</a>
+                <a href="index.html" class="btn-primary" style="display: block; text-align: center;">Logout</a>
             </div>
         </div>
     </header>
 
-    
+    <!-- HERO SECTION -->
     <section class="hero-section reveal">
         <div class="hero-flex-row">
             <img src="rcs.png" alt="BJMPRCS Logo" class="hero-logo-img">
             
-            
             <div class="hero-banner-content">
+                <span class="gov-kicker"><i class="fa-solid fa-file-pen"></i> Weekly After Activity Report (AAR)</span>
                 <h1 class="hero-banner-title">
                     REGIONAL CHAPLAINCY SECTION
                 </h1>
@@ -60,260 +60,170 @@
         </div>
     </section>
 
-   
+    <!-- JAIL UNITS DIRECTORY -->
     <section id="units" class="units-section">
         <div class="section-container">
-            <div class="section-header reveal">
+            <div class="section-header reveal" style="margin-bottom: 2.5rem;">
                 <h2 class="section-title">Select Your Jail Unit</h2>
-                <p class="section-subtitle">Click on your assigned facility badge to open the dedicated report submission page for your unit.</p>
+                <p class="section-subtitle">Filter by facility type or search your city/dorm below, then click your unit badge to open the AAR submission portal.</p>
             </div>
 
-            <div class="units-grid reveal">
-                
-                <a href="manila-female.html" class="unit-card">
-                    <img src="MJfem.jpg" alt="MCJ Female Dorm" class="unit-logo" onerror="this.src='bjmp.png'">
-                    <span class="unit-name">Manila City Jail<br>Female Dorm</span>
-                </a>
-                
-                <a href="manila-male.html" class="unit-card">
-                    <img src="MJmale.jpg" alt="MCJ Male Dorm" class="unit-logo" onerror="this.src='bjmp.png'">
-                    <span class="unit-name">Manila City Jail<br>Male Dorm</span>
-                </a>
-                
-                <a href="marikina-female.html" class="unit-card">
-                    <img src="MarFemale.jpg" alt="Marikina Female Dorm" class="unit-logo" onerror="this.src='bjmp.png'">
-                    <span class="unit-name">Marikina City Jail<br>Female Dorm</span>
-                </a>
-                
-                <a href="marikina-male.html" class="unit-card">
-                    <img src="MarMale.jpg" alt="Marikina Male Dorm" class="unit-logo" onerror="this.src='bjmp.png'">
-                    <span class="unit-name">Marikina City Jail<br>Male Dorm</span>
-                </a>
-                
-                <a href="manila-annex.html" class="unit-card">
-                    <img src="Mannex1.jpg" alt="MCJ Annex" class="unit-logo" onerror="this.src='bjmp.png'">
-                    <span class="unit-name">Manila City Jail<br>Annex</span>
-                </a>
-                
-                <a href="mmdj-annex1.html" class="unit-card">
-                    <img src="mmdjannex1.jpg" alt="MMDJ Annex 1" class="unit-logo" onerror="this.src='bjmp.png'">
-                    <span class="unit-name">MMDJ Annex 1</span>
-                </a>
-                
-                <a href="mmdj-annex2.html" class="unit-card">
-                    <img src="mmdjannex2.jpg" alt="MMDJ Annex 2" class="unit-logo" onerror="this.src='bjmp.png'">
-                    <span class="unit-name">MMDJ Annex 2</span>
-                </a>
+            <!-- Filter Pills & Search -->
+            <div class="units-toolbar reveal">
+                <div class="filter-pills" id="filter-pills">
+                    <button type="button" class="filter-pill active" data-filter="ALL">All Units</button>
+                    <button type="button" class="filter-pill" data-filter="CITY">City Jails</button>
+                    <button type="button" class="filter-pill" data-filter="MMDJ">MMDJ Annexes</button>
+                    <button type="button" class="filter-pill" data-filter="FEMALE">Female Dorms</button>
+                    <button type="button" class="filter-pill" data-filter="MALE">Male Dorms</button>
+                </div>
 
-                <a href="paranaque-male.html" class="unit-card">
-                    <img src="images.jpg" alt="MMDJ ANNEX 3" class="unit-logo" onerror="this.src='bjmp.png'">
-                    <span class="unit-name">MMDJ ANNEX 3</span>
-                </a>
+                <div class="unit-search-wrap">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="unit-search-input" placeholder="Search jail unit or city...">
+                </div>
+            </div>
 
-                <a href="paranaque-male.html" class="unit-card">
-                    <img src="mmdj4.jpg" alt="MMDJ ANNEX 4" class="unit-logo" onerror="this.src='bjmp.png'">
-                    <span class="unit-name">MMDJ ANNEX 4</span>
-                </a>
-                
-                <a href="mmdj-annex6.html" class="unit-card">
-                    <img src="mmdjannex6.jpg" alt="MMDJ Annex 6" class="unit-logo" onerror="this.src='bjmp.png'">
-                    <span class="unit-name">MMDJ Annex 6</span>
-                </a>
-                
-                <a href="muntinlupa-female.html" class="unit-card">
-                    <img src="MunFem.jpg" alt="Muntinlupa Female Dorm" class="unit-logo" onerror="this.src='bjmp.png'">
-                    <span class="unit-name">Muntinlupa City Jail<br>Female Dorm</span>
-                </a>
-                
-                <a href="muntinlupa-male.html" class="unit-card">
-                    <img src="MunMale.jpg" alt="Muntinlupa Male Dorm" class="unit-logo" onerror="this.src='bjmp.png'">
-                    <span class="unit-name">Muntinlupa City Jail<br>Male Dorm</span>
-                </a>
-                
-                <a href="navotas.html" class="unit-card">
-                    <img src="navotas.jpg" alt="Navotas City Jail" class="unit-logo" onerror="this.src='bjmp.png'">
-                    <span class="unit-name">Navotas City Jail</span>
-                </a>
-                
-                <a href="paranaque-female.html" class="unit-card">
-                    <img src="ParFemale.jpg" alt="Parañaque Female Dorm" class="unit-logo" onerror="this.src='bjmp.png'">
-                    <span class="unit-name">Parañaque City Jail<br>Female Dorm</span>
-                </a>
-                
-                <a href="paranaque-male.html" class="unit-card">
-                    <img src="paranaquemd.png" alt="Parañaque Male Dorm" class="unit-logo" onerror="this.src='bjmp.png'">
-                    <span class="unit-name">Parañaque City Jail<br>Male Dorm</span>
-
-                 <a href="caloocan.html" class="unit-card">
-                    <img src="paranaquemd.png" alt="Caloocan City Jail" class="unit-logo" onerror="this.src='bjmp.png'">
-                    <span class="unit-name">Caloocan City Jail<br></span>
-                </a>
-
-                 <a href="paranaque-male.html" class="unit-card">
-                    <img src="paranaquemd.png" alt="LAS PIÑAS CITY JAIL FEMALE DORM" class="unit-logo" onerror="this.src='bjmp.png'">
-                    <span class="unit-name">LAS PIÑAS CITY JAIL<br>Female Dorm</span>
-                </a>
-
-                 <a href="paranaque-male.html" class="unit-card">
-                    <img src="paranaquemd.png" alt="LAS PIÑAS CITY JAIL MALE DORM" class="unit-logo" onerror="this.src='bjmp.png'">
-                    <span class="unit-name">LAS PIÑAS CITY JAIL<br>Male Dorm</span>
-                </a>
-
-                 <a href="paranaque-male.html" class="unit-card">
-                    <img src="paranaquemd.png" alt="MAKATI CITY JAIL FEMALE DORM" class="unit-logo" onerror="this.src='bjmp.png'">
-                    <span class="unit-name">MAKATI CITY JAIL<br>Female Dorm</span>
-                </a>
-
-                 <a href="paranaque-male.html" class="unit-card">
-                    <img src="paranaquemd.png" alt="MAKATI CITY JAIL MALE DORM" class="unit-logo" onerror="this.src='bjmp.png'">
-                    <span class="unit-name">MAKATI CITY JAIL <br>MALE DORM</span>
-                </a>
-
-                 <a href="paranaque-male.html" class="unit-card">
-                    <img src="paranaquemd.png" alt="MALABON CITY JAIL FEMALE DORM" class="unit-logo" onerror="this.src='bjmp.png'">
-                    <span class="unit-name">MALABON CITY JAIL<br>FEMALE DORM</span>
-                </a>
-
-                 <a href="paranaque-male.html" class="unit-card">
-                    <img src="paranaquemd.png" alt="MALABON CITY JAIL MALE DORM" class="unit-logo" onerror="this.src='bjmp.png'">
-                    <span class="unit-name">MALABON CITY JAIL MALE DORM</span>
-                </a>
-
-                 <a href="paranaque-male.html" class="unit-card">
-                    <img src="paranaquemd.png" alt="MANDALUYONG CITY JAIL FEMALE DORM" class="unit-logo" onerror="this.src='bjmp.png'">
-                    <span class="unit-name">MANDALUYONG CITY JAIL FEMALE DORM</span>
-                </a>
-
-                 <a href="paranaque-male.html" class="unit-card">
-                    <img src="paranaquemd.png" alt="MANDALUYONG CITY JAIL MALE DORM" class="unit-logo" onerror="this.src='bjmp.png'">
-                    <span class="unit-name">MANDALUYONG CITY JAIL MALE DORM</span>
-                </a>
-
-                 <a href="paranaque-male.html" class="unit-card">
-                    <img src="paranaquemd.png" alt="MMDJ ANNEX 3" class="unit-logo" onerror="this.src='bjmp.png'">
-                    <span class="unit-name">MMDJ ANNEX 3</span>
-                </a>
-
-                 <a href="paranaque-male.html" class="unit-card">
-                    <img src="paranaquemd.png" alt="Parañaque Male Dorm" class="unit-logo" onerror="this.src='bjmp.png'">
-                    <span class="unit-name">Parañaque City Jail<br>Male Dorm</span>
-                </a>
-
-                 <a href="paranaque-male.html" class="unit-card">
-                    <img src="paranaquemd.png" alt="Parañaque Male Dorm" class="unit-logo" onerror="this.src='bjmp.png'">
-                    <span class="unit-name">Parañaque City Jail<br>Male Dorm</span>
-                </a>
-
-                 <a href="paranaque-male.html" class="unit-card">
-                    <img src="paranaquemd.png" alt="Parañaque Male Dorm" class="unit-logo" onerror="this.src='bjmp.png'">
-                    <span class="unit-name">Parañaque City Jail<br>Male Dorm</span>
-                </a>
-
-                 <a href="paranaque-male.html" class="unit-card">
-                    <img src="paranaquemd.png" alt="Parañaque Male Dorm" class="unit-logo" onerror="this.src='bjmp.png'">
-                    <span class="unit-name">Parañaque City Jail<br>Male Dorm</span>
-                </a>
-
-                 <a href="paranaque-male.html" class="unit-card">
-                    <img src="paranaquemd.png" alt="Parañaque Male Dorm" class="unit-logo" onerror="this.src='bjmp.png'">
-                    <span class="unit-name">Parañaque City Jail<br>Male Dorm</span>
-                </a>
-
-                 <a href="paranaque-male.html" class="unit-card">
-                    <img src="paranaquemd.png" alt="Parañaque Male Dorm" class="unit-logo" onerror="this.src='bjmp.png'">
-                    <span class="unit-name">Parañaque City Jail<br>Male Dorm</span>
-                </a>
-
-                 <a href="paranaque-male.html" class="unit-card">
-                    <img src="paranaquemd.png" alt="Parañaque Male Dorm" class="unit-logo" onerror="this.src='bjmp.png'">
-                    <span class="unit-name">Parañaque City Jail<br>Male Dorm</span>
-                </a>
-
-                 <a href="paranaque-male.html" class="unit-card">
-                    <img src="paranaquemd.png" alt="Parañaque Male Dorm" class="unit-logo" onerror="this.src='bjmp.png'">
-                    <span class="unit-name">Parañaque City Jail<br>Male Dorm</span>
-                </a>
-
-                 <a href="paranaque-male.html" class="unit-card">
-                    <img src="paranaquemd.png" alt="Parañaque Male Dorm" class="unit-logo" onerror="this.src='bjmp.png'">
-                    <span class="unit-name">Parañaque City Jail<br>Male Dorm</span>
-                </a>
-
-                 <a href="paranaque-male.html" class="unit-card">
-                    <img src="paranaquemd.png" alt="Parañaque Male Dorm" class="unit-logo" onerror="this.src='bjmp.png'">
-                    <span class="unit-name">Parañaque City Jail<br>Male Dorm</span>
-                </a>
-
-                 <a href="paranaque-male.html" class="unit-card">
-                    <img src="paranaquemd.png" alt="Parañaque Male Dorm" class="unit-logo" onerror="this.src='bjmp.png'">
-                    <span class="unit-name">Parañaque City Jail<br>Male Dorm</span>
-                </a>
-
-                 <a href="paranaque-male.html" class="unit-card">
-                    <img src="paranaquemd.png" alt="Parañaque Male Dorm" class="unit-logo" onerror="this.src='bjmp.png'">
-                    <span class="unit-name">Parañaque City Jail<br>Male Dorm</span>
-                </a>
-
-                 <a href="paranaque-male.html" class="unit-card">
-                    <img src="paranaquemd.png" alt="Parañaque Male Dorm" class="unit-logo" onerror="this.src='bjmp.png'">
-                    <span class="unit-name">Parañaque City Jail<br>Male Dorm</span>
-                </a>
-
-                 <a href="paranaque-male.html" class="unit-card">
-                    <img src="paranaquemd.png" alt="Parañaque Male Dorm" class="unit-logo" onerror="this.src='bjmp.png'">
-                    <span class="unit-name">Parañaque City Jail<br>Male Dorm</span>
-                
+            <div class="units-count-bar reveal">
+                <span id="units-showing-text">Showing 34 NCR Jail Units</span>
+                <a href="home1.html" style="color: #22d3ee; text-decoration: none; font-weight: 600;">
+                    <i class="fa-solid fa-arrow-left" style="margin-right: 0.35rem;"></i> Back to Home
                 </a>
             </div>
+
+            <div class="units-grid reveal" id="units-grid"></div>
         </div>
     </section>
 
-    
     <footer class="site-footer reveal">
         <div class="footer-container">
             <p>&copy; 2026 BJMP Regional Chaplaincy Section. All rights reserved.</p>
             <div class="footer-links">
-                <a href="index.html">Privacy Policy</a>
-                <a href="index.html">Terms of Use</a>
+                <a href="home1.html">Home</a>
+                <a href="compliancekit.html">Compliance Kit</a>
+                <a href="memorandum-circular.html">Memorandum Circulars</a>
             </div>
         </div>
     </footer>
 
-   
     <script>
-        
+        // 1. Mobile Menu Toggle
         const menuBtn = document.getElementById('menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
 
-        menuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('active');
+        if (menuBtn && mobileMenu) {
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('active');
+            });
+
+            document.querySelectorAll('#mobile-menu a').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.remove('active'));
+            });
+        }
+
+        // 2. Unified 34-Unit NCR Directory (All point to aar-submission.html)
+        const aarUnits = [
+            { label: 'Manila City Jail<br>Female Dorm', value: 'Manila City Jail Female Dorm', search: 'Manila City Jail Female Dorm', img: 'MJfem.jpg', tag: 'Female Dorm', types: ['CITY', 'FEMALE'] },
+            { label: 'Manila City Jail<br>Male Dorm', value: 'Manila City Jail Male Dorm', search: 'Manila City Jail Male Dorm', img: 'MJmale.jpg', tag: 'Male Dorm', types: ['CITY', 'MALE'] },
+            { label: 'Manila City Jail<br>Annex', value: 'Manila City Jail Annex', search: 'Manila City Jail Annex', img: 'Mannex1.jpg', tag: 'Annex', types: ['CITY'] },
+            { label: 'Marikina City Jail<br>Female Dorm', value: 'Marikina City Jail Female Dorm', search: 'Marikina City Jail Female Dorm', img: 'MarFemale.jpg', tag: 'Female Dorm', types: ['CITY', 'FEMALE'] },
+            { label: 'Marikina City Jail<br>Male Dorm', value: 'Marikina City Jail Male Dorm', search: 'Marikina City Jail Male Dorm', img: 'MarMale.jpg', tag: 'Male Dorm', types: ['CITY', 'MALE'] },
+            { label: 'MMDJ Annex 1', value: 'MMDJ Annex 1', search: 'MMDJ Annex 1 Metro Manila District Jail', img: 'mmdjannex1.jpg', tag: 'District Jail', types: ['MMDJ'] },
+            { label: 'MMDJ Annex 2', value: 'MMDJ Annex 2', search: 'MMDJ Annex 2 Metro Manila District Jail', img: 'mmdjannex2.jpg', tag: 'District Jail', types: ['MMDJ'] },
+            { label: 'MMDJ Annex 3', value: 'MMDJ Annex 3', search: 'MMDJ Annex 3 Metro Manila District Jail', img: 'images.jpg', tag: 'District Jail', types: ['MMDJ'] },
+            { label: 'MMDJ Annex 4', value: 'MMDJ Annex 4', search: 'MMDJ Annex 4 Metro Manila District Jail', img: 'mmdj4.jpg', tag: 'District Jail', types: ['MMDJ'] },
+            { label: 'MMDJ Annex 6', value: 'MMDJ Annex 6', search: 'MMDJ Annex 6 Metro Manila District Jail', img: 'mmdjannex6.jpg', tag: 'District Jail', types: ['MMDJ'] },
+            { label: 'Muntinlupa City Jail<br>Female Dorm', value: 'Muntinlupa City Jail Female Dorm', search: 'Muntinlupa City Jail Female Dorm', img: 'MunFem.jpg', tag: 'Female Dorm', types: ['CITY', 'FEMALE'] },
+            { label: 'Muntinlupa City Jail<br>Male Dorm', value: 'Muntinlupa City Jail Male Dorm', search: 'Muntinlupa City Jail Male Dorm', img: 'MunMale.jpg', tag: 'Male Dorm', types: ['CITY', 'MALE'] },
+            { label: 'Navotas City Jail', value: 'Navotas City Jail', search: 'Navotas City Jail', img: 'navotas.jpg', tag: 'City Jail', types: ['CITY'] },
+            { label: 'Parañaque City Jail<br>Female Dorm', value: 'Parañaque City Jail Female Dorm', search: 'Paranaque Parañaque City Jail Female Dorm', img: 'ParFemale.jpg', tag: 'Female Dorm', types: ['CITY', 'FEMALE'] },
+            { label: 'Parañaque City Jail<br>Male Dorm', value: 'Parañaque City Jail Male Dorm', search: 'Paranaque Parañaque City Jail Male Dorm', img: 'paranaquemd.png', tag: 'Male Dorm', types: ['CITY', 'MALE'] },
+            { label: 'Caloocan City Jail', value: 'Caloocan City Jail', search: 'Caloocan City Jail', img: 'bjmp.png', tag: 'City Jail', types: ['CITY'] },
+            { label: 'Las Piñas City Jail<br>Female Dorm', value: 'Las Piñas City Jail Female Dorm', search: 'Las Pinas Las Piñas City Jail Female Dorm', img: 'bjmp.png', tag: 'Female Dorm', types: ['CITY', 'FEMALE'] },
+            { label: 'Las Piñas City Jail<br>Male Dorm', value: 'Las Piñas City Jail Male Dorm', search: 'Las Pinas Las Piñas City Jail Male Dorm', img: 'bjmp.png', tag: 'Male Dorm', types: ['CITY', 'MALE'] },
+            { label: 'Makati City Jail<br>Female Dorm', value: 'Makati City Jail Female Dorm', search: 'Makati City Jail Female Dorm', img: 'bjmp.png', tag: 'Female Dorm', types: ['CITY', 'FEMALE'] },
+            { label: 'Makati City Jail<br>Male Dorm', value: 'Makati City Jail Male Dorm', search: 'Makati City Jail Male Dorm', img: 'bjmp.png', tag: 'Male Dorm', types: ['CITY', 'MALE'] },
+            { label: 'Malabon City Jail<br>Female Dorm', value: 'Malabon City Jail Female Dorm', search: 'Malabon City Jail Female Dorm', img: 'bjmp.png', tag: 'Female Dorm', types: ['CITY', 'FEMALE'] },
+            { label: 'Malabon City Jail<br>Male Dorm', value: 'Malabon City Jail Male Dorm', search: 'Malabon City Jail Male Dorm', img: 'bjmp.png', tag: 'Male Dorm', types: ['CITY', 'MALE'] },
+            { label: 'Mandaluyong City Jail<br>Female Dorm', value: 'Mandaluyong City Jail Female Dorm', search: 'Mandaluyong City Jail Female Dorm', img: 'bjmp.png', tag: 'Female Dorm', types: ['CITY', 'FEMALE'] },
+            { label: 'Mandaluyong City Jail<br>Male Dorm', value: 'Mandaluyong City Jail Male Dorm', search: 'Mandaluyong City Jail Male Dorm', img: 'bjmp.png', tag: 'Male Dorm', types: ['CITY', 'MALE'] },
+            { label: 'Pasay City Jail<br>Female Dorm', value: 'Pasay City Jail Female Dorm', search: 'Pasay City Jail Female Dorm', img: 'bjmp.png', tag: 'Female Dorm', types: ['CITY', 'FEMALE'] },
+            { label: 'Pasay City Jail<br>Male Dorm', value: 'Pasay City Jail Male Dorm', search: 'Pasay City Jail Male Dorm', img: 'bjmp.png', tag: 'Male Dorm', types: ['CITY', 'MALE'] },
+            { label: 'Pasig City Jail<br>Female Dorm', value: 'Pasig City Jail Female Dorm', search: 'Pasig City Jail Female Dorm', img: 'bjmp.png', tag: 'Female Dorm', types: ['CITY', 'FEMALE'] },
+            { label: 'Pasig City Jail<br>Male Dorm', value: 'Pasig City Jail Male Dorm', search: 'Pasig City Jail Male Dorm', img: 'bjmp.png', tag: 'Male Dorm', types: ['CITY', 'MALE'] },
+            { label: 'Quezon City Jail<br>Female Dorm', value: 'Quezon City Jail Female Dorm', search: 'Quezon City Jail Female Dorm', img: 'bjmp.png', tag: 'Female Dorm', types: ['CITY', 'FEMALE'] },
+            { label: 'Quezon City Jail<br>Male Dorm', value: 'Quezon City Jail Male Dorm', search: 'Quezon City Jail Male Dorm', img: 'bjmp.png', tag: 'Male Dorm', types: ['CITY', 'MALE'] },
+            { label: 'San Juan City Jail', value: 'San Juan City Jail', search: 'San Juan City Jail', img: 'bjmp.png', tag: 'City Jail', types: ['CITY'] },
+            { label: 'Taguig City Jail<br>Female Dorm', value: 'Taguig City Jail Female Dorm', search: 'Taguig City Jail Female Dorm', img: 'bjmp.png', tag: 'Female Dorm', types: ['CITY', 'FEMALE'] },
+            { label: 'Taguig City Jail<br>Male Dorm', value: 'Taguig City Jail Male Dorm', search: 'Taguig City Jail Male Dorm', img: 'bjmp.png', tag: 'Male Dorm', types: ['CITY', 'MALE'] },
+            { label: 'Valenzuela City Jail', value: 'Valenzuela City Jail', search: 'Valenzuela City Jail', img: 'bjmp.png', tag: 'City Jail', types: ['CITY'] }
+        ];
+
+        let activeFilter = 'ALL';
+        let unitSearchQuery = '';
+
+        const unitsGrid = document.getElementById('units-grid');
+        const showingText = document.getElementById('units-showing-text');
+
+        function renderUnits() {
+            const filtered = aarUnits.filter(u => {
+                const matchesFilter = activeFilter === 'ALL' || u.types.includes(activeFilter);
+                const matchesSearch = u.search.toLowerCase().includes(unitSearchQuery.toLowerCase());
+                return matchesFilter && matchesSearch;
+            });
+
+            showingText.textContent = `Showing ${filtered.length} of ${aarUnits.length} NCR Jail Units`;
+
+            if (filtered.length === 0) {
+                unitsGrid.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 3rem; color: #94a3b8; background: rgba(15, 23, 42, 0.6); border-radius: 1.25rem; border: 1px solid #1e293b;">
+                        No jail unit matched your search. Try another city or dorm name.
+                    </div>
+                `;
+                return;
+            }
+
+            unitsGrid.innerHTML = filtered.map(u => {
+                const targetUrl = `aar-submission.html?unit=${encodeURIComponent(u.value)}&logo=${encodeURIComponent(u.img)}`;
+                return `
+                    <a href="${targetUrl}" class="unit-card">
+                        <span class="unit-tag">${u.tag}</span>
+                        <img src="${u.img}" alt="${u.value}" class="unit-logo" onerror="this.src='bjmp.png'">
+                        <span class="unit-name">${u.label}</span>
+                        <span class="unit-action-hint">Submit AAR <i class="fa-solid fa-arrow-right"></i></span>
+                    </a>
+                `;
+            }).join('');
+        }
+
+        document.querySelectorAll('.filter-pill').forEach(pill => {
+            pill.addEventListener('click', () => {
+                document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+                pill.classList.add('active');
+                activeFilter = pill.getAttribute('data-filter');
+                renderUnits();
+            });
         });
 
-        document.querySelectorAll('#mobile-menu a').forEach(link => {
-            link.addEventListener('click', () => mobileMenu.classList.remove('active'));
+        document.getElementById('unit-search-input').addEventListener('input', (e) => {
+            unitSearchQuery = e.target.value.trim();
+            renderUnits();
         });
 
-       
-        const observerOptions = {
-            root: null,
-            rootMargin: '0px',
-            threshold: 0.15
-        };
+        renderUnits();
 
-        const observer = new IntersectionObserver((entries, observer) => {
+        // 3. Scroll Reveal
+        const observer = new IntersectionObserver((entries, obs) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add('active');
-                    observer.unobserve(entry.target);
+                    obs.unobserve(entry.target);
                 }
             });
-        }, observerOptions);
+        }, { root: null, rootMargin: '0px', threshold: 0.1 });
 
-        document.querySelectorAll('.reveal').forEach(element => {
-            observer.observe(element);
-        });
+        document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
     </script>
 
-    
 </body>
 </html>

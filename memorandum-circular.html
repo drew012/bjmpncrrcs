@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="memorandum-circular.css">
 </head>
 <body>
 
@@ -20,7 +21,7 @@
             <nav class="desktop-menu">
                 <a href="home1.html#home" class="nav-link">Home</a>
                 <a href="home1.html#about" class="nav-link">About</a>
-                <a href="home1.html#announcements" class="nav-link">After Activity Report</a>
+                <a href="Report.html" class="nav-link">After Activity Report</a>
                 <a href="compliancekit.html" class="nav-link">Compliance Kit</a>
                 <a href="memorandum-circular.html" class="nav-link" style="color: #22d3ee; font-weight: 600;">Memorandum Circular</a>
                 <a href="home1.html#contact" class="nav-link">Contact</a>
@@ -38,7 +39,7 @@
         <div id="mobile-menu" class="mobile-menu">
             <a href="home1.html#home">Home</a>
             <a href="home1.html#about">About</a>
-            <a href="home1.html#announcements">After Activity Report</a>
+            <a href="Report.html">After Activity Report</a>
             <a href="compliancekit.html">Compliance Kit</a>
             <a href="memorandum-circular.html" style="color: #22d3ee;">Memorandum Circular</a>
             <a href="home1.html#contact">Contact</a>
@@ -48,79 +49,134 @@
         </div>
     </header>
 
-    <!-- MEMORANDUM CIRCULAR REPOSITORY SECTION -->
-    <section id="memorandum-circular" class="mc-section" style="min-height: calc(100vh - 10rem);">
+    <main class="mc-archive-page">
         <div class="section-container">
-            <div class="section-header" style="text-align: left; margin-bottom: 2rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;">
-                <div>
-                    <h1 class="section-title" style="letter-spacing: 0.04em; margin-bottom: 0.35rem;">MEMORANDUM CIRCULAR</h1>
-                    <p class="section-subtitle" style="margin-left: 0;">Official BJMP policy issuances, standard operating procedures, and directives.</p>
-                </div>
-                <a href="home1.html" class="btn-secondary" style="padding: 0.625rem 1.25rem; font-size: 0.85rem; font-weight: 600;">
-                    <i class="fa-solid fa-arrow-left" style="margin-right: 0.4rem;"></i> Back to Home
-                </a>
-            </div>
 
-            <!-- Select Policy Year Card -->
-            <div class="mc-year-card">
-                <h3 class="mc-card-label">Select Policy Year</h3>
-                <div id="year-buttons" class="mc-year-grid"></div>
-            </div>
-
-            <!-- Policy Table Card -->
-            <div class="mc-table-card">
-                <div class="mc-controls">
-                    <div class="mc-entries-control">
-                        <label for="entries-select">Show</label>
-                        <select id="entries-select" class="mc-select">
-                            <option value="10" selected>10</option>
-                            <option value="25">25</option>
-                            <option value="50">50</option>
-                            <option value="all">All</option>
-                        </select>
-                        <span>entries</span>
-                    </div>
-
-                    <div class="mc-search-control">
-                        <label for="policy-search"><i class="fa-solid fa-magnifying-glass" style="color: #22d3ee; margin-right: 0.35rem;"></i>Search Policies:</label>
-                        <input type="text" id="policy-search" class="mc-search-input" placeholder="Document No. or Subject...">
+            <!-- Command Hero Banner -->
+            <div class="mc-hero-card">
+                <div class="mc-hero-left">
+                    <img src="rcs.png" alt="BJMPRCS Logo" class="mc-hero-emblem">
+                    <div>
+                        <span class="mc-kicker-pill"><i class="fa-solid fa-file-shield"></i> Policy &amp; Issuances Archive</span>
+                        <h1 class="mc-hero-title">MEMORANDUM CIRCULARS</h1>
+                        <p class="mc-hero-sub">Official BJMP standard operating procedures, directives, and chaplaincy policy guidelines.</p>
                     </div>
                 </div>
 
-                <div class="mc-table-wrapper">
-                    <table class="mc-table">
-                        <thead>
-                            <tr>
-                                <th data-sort="no" class="sortable">No. <i class="fa-solid fa-sort"></i></th>
-                                <th data-sort="year" class="sortable">Year <i class="fa-solid fa-sort"></i></th>
-                                <th data-sort="date" class="sortable">Date <i class="fa-solid fa-sort"></i></th>
-                                <th data-sort="docNo" class="sortable">Document No. <i class="fa-solid fa-sort"></i></th>
-                                <th data-sort="subject" class="sortable">Subject <i class="fa-solid fa-sort"></i></th>
-                                <th style="text-align: center;">View Policy</th>
-                            </tr>
-                        </thead>
-                        <tbody id="mc-table-body">
-                            <tr>
-                                <td colspan="6" style="text-align: center; padding: 2rem; color: #94a3b8;">
-                                    Loading Memorandum Circulars...
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
+                <div class="mc-hero-metrics">
+                    <div class="mc-metric-chip">
+                        <div class="mc-metric-label">Total Issuances</div>
+                        <div class="mc-metric-val" id="metric-total-policies">0</div>
+                    </div>
+                    <div class="mc-metric-chip">
+                        <div class="mc-metric-label">Active Filter</div>
+                        <div class="mc-metric-val" id="metric-active-year" style="color: #34d399;">ALL</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Split-Screen Archive Workspace -->
+            <div class="mc-workspace-grid">
+
+                <!-- Left Sticky Year Timeline Rail -->
+                <aside class="mc-year-rail">
+                    <div class="mc-rail-header">
+                        <h2 class="mc-rail-title"><i class="fa-regular fa-calendar" style="color: #22d3ee; margin-right: 0.4rem;"></i> Policy Year</h2>
+                        <a href="home1.html" style="font-size: 0.75rem; color: #22d3ee; text-decoration: none; font-weight: 700;">← Home</a>
+                    </div>
+                    <div id="year-buttons" class="mc-year-scroll"></div>
+                </aside>
+
+                <!-- Right Repository Panel -->
+                <div class="mc-repo-card">
+                    <div class="mc-toolbar-top">
+                        <div class="mc-search-field">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="text" id="policy-search" placeholder="Search Document No., Subject, or Date...">
+                        </div>
+
+                        <div class="mc-toolbar-actions">
+                            <div class="mc-entries-control">
+                                <label for="entries-select" style="font-size: 0.8rem; color: #94a3b8;">Show</label>
+                                <select id="entries-select" class="mc-select">
+                                    <option value="10" selected>10</option>
+                                    <option value="25">25</option>
+                                    <option value="50">50</option>
+                                    <option value="all">All</option>
+                                </select>
+                            </div>
+
+                            <div class="mc-view-toggle">
+                                <button type="button" class="mc-toggle-btn active" id="btn-table-view" onclick="setViewMode('table')">
+                                    <i class="fa-solid fa-table-list"></i> Table
+                                </button>
+                                <button type="button" class="mc-toggle-btn" id="btn-cards-view" onclick="setViewMode('cards')">
+                                    <i class="fa-solid fa-grip"></i> Cards
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Table View -->
+                    <div id="mc-table-wrapper" class="mc-table-wrapper">
+                        <table class="mc-table">
+                            <thead>
+                                <tr>
+                                    <th data-sort="no" class="sortable">No. <i class="fa-solid fa-sort"></i></th>
+                                    <th data-sort="year" class="sortable">Year <i class="fa-solid fa-sort"></i></th>
+                                    <th data-sort="date" class="sortable">Date <i class="fa-solid fa-sort"></i></th>
+                                    <th data-sort="docNo" class="sortable">Document No. <i class="fa-solid fa-sort"></i></th>
+                                    <th data-sort="subject" class="sortable">Subject <i class="fa-solid fa-sort"></i></th>
+                                    <th style="text-align: center;">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="mc-table-body">
+                                <tr>
+                                    <td colspan="6" style="text-align: center; padding: 2.5rem; color: #94a3b8;">
+                                        Loading Memorandum Circulars...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Cards View (Hidden by default) -->
+                    <div id="mc-cards-wrapper" class="mc-cards-view" style="display: none;"></div>
+
+                    <div class="mc-footer-bar" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+                        <span id="mc-table-info" class="mc-table-info">Showing 0 to 0 of 0 entries</span>
+                        <span style="font-size: 0.78rem; color: #64748b;">Click column headers to sort</span>
+                    </div>
                 </div>
 
-                <div class="mc-footer-bar">
-                    <span id="mc-table-info" class="mc-table-info">Showing 0 to 0 of 0 entries</span>
-                </div>
             </div>
         </div>
-    </section>
+    </main>
+
+    <!-- Built-In Document Preview Modal -->
+    <div id="doc-preview-modal" class="doc-preview-modal">
+        <div class="doc-preview-box">
+            <div class="doc-preview-top">
+                <div style="overflow: hidden;">
+                    <span id="preview-doc-no" class="mc-doc-chip" style="margin-right: 0.5rem;"></span>
+                    <strong id="preview-doc-subject" style="color: #ffffff; font-size: 0.9rem;"></strong>
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.65rem; flex-shrink: 0;">
+                    <a id="preview-open-tab" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary" style="padding: 0.45rem 1rem; font-size: 0.78rem;">
+                        <i class="fa-solid fa-arrow-up-right-from-square" style="margin-right: 0.35rem;"></i> Open Tab
+                    </a>
+                    <button type="button" class="mc-modal-close" onclick="closeDocPreview()">&times;</button>
+                </div>
+            </div>
+            <iframe id="doc-preview-frame" class="doc-preview-frame" title="Policy Document Preview"></iframe>
+        </div>
+    </div>
 
     <footer class="site-footer">
         <div class="footer-container">
             <p>&copy; 2026 BJMP Regional Chaplaincy Section. All rights reserved.</p>
             <div class="footer-links">
-                <a href="home1.html#home">Home</a>
+                <a href="home1.html">Home</a>
                 <a href="compliancekit.html">Compliance Kit</a>
                 <a href="Report.html">AAR Portal</a>
             </div>
@@ -131,53 +187,67 @@
         // 1. Mobile Menu Toggle
         const menuBtn = document.getElementById('menu-btn');
         const mobileMenu = document.getElementById('mobile-menu');
-
         if (menuBtn && mobileMenu) {
-            menuBtn.addEventListener('click', () => {
-                mobileMenu.classList.toggle('active');
-            });
-
-            document.querySelectorAll('#mobile-menu a').forEach(link => {
-                link.addEventListener('click', () => mobileMenu.classList.remove('active'));
-            });
+            menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('active'));
         }
 
-        // 2. Render Year Buttons (2026 down to 2005 + SHOW ALL)
+        // 2. State
         let policiesData = [];
         let selectedYear = 'ALL';
         let searchQuery = '';
         let entriesLimit = 10;
         let sortColumn = 'no';
         let sortAsc = true;
+        let viewMode = 'table';
 
         const yearButtonsContainer = document.getElementById('year-buttons');
         const tableBody = document.getElementById('mc-table-body');
+        const cardsWrapper = document.getElementById('mc-cards-wrapper');
+        const tableWrapper = document.getElementById('mc-table-wrapper');
         const tableInfo = document.getElementById('mc-table-info');
         const searchInput = document.getElementById('policy-search');
         const entriesSelect = document.getElementById('entries-select');
 
         function renderYearButtons() {
-            let html = '';
+            const countsByYear = {};
+            policiesData.forEach(p => {
+                countsByYear[p.year] = (countsByYear[p.year] || 0) + 1;
+            });
+
+            const allActive = selectedYear === 'ALL' ? 'active' : '';
+            let html = `
+                <button type="button" class="mc-rail-btn all-btn ${allActive}" data-year="ALL">
+                    <span>ALL YEARS</span>
+                    <span class="mc-year-badge">${policiesData.length}</span>
+                </button>
+            `;
+
             for (let y = 2026; y >= 2005; y--) {
                 const isActive = selectedYear === String(y) ? 'active' : '';
-                html += `<button type="button" class="mc-year-btn ${isActive}" data-year="${y}">${y}</button>`;
+                const count = countsByYear[y] || 0;
+                html += `
+                    <button type="button" class="mc-rail-btn ${isActive}" data-year="${y}">
+                        <span>${y}</span>
+                        <span class="mc-year-badge">${count}</span>
+                    </button>
+                `;
             }
-            const allActive = selectedYear === 'ALL' ? 'active' : '';
-            html += `<button type="button" class="mc-year-btn mc-show-all-btn ${allActive}" data-year="ALL">SHOW ALL</button>`;
+
             yearButtonsContainer.innerHTML = html;
 
-            document.querySelectorAll('.mc-year-btn').forEach(btn => {
+            document.querySelectorAll('.mc-rail-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
                     selectedYear = btn.getAttribute('data-year');
+                    document.getElementById('metric-active-year').textContent = selectedYear;
                     renderYearButtons();
-                    renderTable();
+                    renderPolicies();
                 });
             });
         }
 
         renderYearButtons();
 
-        // 3. Connect to Supabase and Fetch Uploaded Memorandum Circulars
+        // 3. Connect to Supabase
         const SUPABASE_URL = 'https://ibdeplhebknhyidqywns.supabase.co';
         const SUPABASE_KEY = 'sb_publishable_158pAO69sV1qQ9kOgl7NTg_rKlU-V5F';
         const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -200,7 +270,9 @@
                     fileUrl: row.file_url
                 }));
 
-                renderTable();
+                document.getElementById('metric-total-policies').textContent = policiesData.length;
+                renderYearButtons();
+                renderPolicies();
             } catch (err) {
                 console.error('Supabase fetch error:', err);
                 tableBody.innerHTML = `
@@ -213,7 +285,16 @@
             }
         }
 
-        function renderTable() {
+        function setViewMode(mode) {
+            viewMode = mode;
+            document.getElementById('btn-table-view').classList.toggle('active', mode === 'table');
+            document.getElementById('btn-cards-view').classList.toggle('active', mode === 'cards');
+            tableWrapper.style.display = mode === 'table' ? 'block' : 'none';
+            cardsWrapper.style.display = mode === 'cards' ? 'grid' : 'none';
+            renderPolicies();
+        }
+
+        function renderPolicies() {
             let filtered = policiesData.filter(item => {
                 const matchesYear = selectedYear === 'ALL' || String(item.year) === selectedYear;
                 const q = searchQuery.toLowerCase();
@@ -241,39 +322,97 @@
             if (displayed.length === 0) {
                 tableBody.innerHTML = `
                     <tr>
-                        <td colspan="6" style="text-align: center; padding: 2rem; color: #94a3b8;">
+                        <td colspan="6" style="text-align: center; padding: 2.5rem; color: #94a3b8;">
                             No Memorandum Circular records found for the selected filter.
                         </td>
                     </tr>
+                `;
+                cardsWrapper.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 2.5rem; color: #94a3b8;">
+                        No Memorandum Circular records found for the selected filter.
+                    </div>
                 `;
                 tableInfo.textContent = 'Showing 0 to 0 of 0 entries';
                 return;
             }
 
+            // Render Table Rows
             tableBody.innerHTML = displayed.map((item, idx) => `
                 <tr>
                     <td>${idx + 1}</td>
                     <td>${item.year}</td>
-                    <td>${item.date}</td>
-                    <td style="font-weight: 600; color: #22d3ee; white-space: nowrap;">${item.docNo}</td>
+                    <td style="white-space: nowrap;">${item.date}</td>
+                    <td style="font-weight: 700; color: #22d3ee; white-space: nowrap;">${item.docNo}</td>
                     <td style="font-weight: 500; color: #f8fafc;">${item.subject}</td>
-                    <td style="text-align: center;">
-                        <a href="${item.fileUrl}" target="_blank" rel="noopener noreferrer" class="mc-view-btn" style="text-decoration: none; display: inline-block;">View</a>
+                    <td style="text-align: center; white-space: nowrap;">
+                        <div class="mc-action-group">
+                            <button type="button" class="mc-btn-preview" onclick="openDocPreview('${encodeURIComponent(item.docNo)}', '${encodeURIComponent(item.subject)}', '${encodeURIComponent(item.fileUrl)}')">
+                                <i class="fa-regular fa-eye"></i> Preview
+                            </button>
+                            <a href="${item.fileUrl}" target="_blank" rel="noopener noreferrer" class="mc-view-btn" style="text-decoration: none; display: inline-block;">
+                                Open
+                            </a>
+                        </div>
                     </td>
                 </tr>
+            `).join('');
+
+            // Render Policy Cards
+            cardsWrapper.innerHTML = displayed.map(item => `
+                <article class="mc-policy-item-card">
+                    <div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
+                            <span class="mc-doc-chip">${item.docNo}</span>
+                            <span style="font-size: 0.78rem; color: #94a3b8; font-weight: 600;">${item.date} ${item.year}</span>
+                        </div>
+                        <h3 style="font-size: 0.95rem; font-weight: 700; color: #ffffff; line-height: 1.45; margin: 0;">
+                            ${item.subject}
+                        </h3>
+                    </div>
+                    <div style="display: flex; justify-content: flex-end; gap: 0.5rem; padding-top: 0.85rem; border-top: 1px solid #1e293b;">
+                        <button type="button" class="mc-btn-preview" onclick="openDocPreview('${encodeURIComponent(item.docNo)}', '${encodeURIComponent(item.subject)}', '${encodeURIComponent(item.fileUrl)}')">
+                            <i class="fa-regular fa-eye"></i> Preview
+                        </button>
+                        <a href="${item.fileUrl}" target="_blank" rel="noopener noreferrer" class="mc-view-btn" style="text-decoration: none; display: inline-block;">
+                            Open File
+                        </a>
+                    </div>
+                </article>
             `).join('');
 
             tableInfo.textContent = `Showing 1 to ${displayed.length} of ${total} entries`;
         }
 
+        // Document Preview Modal
+        function openDocPreview(docNoEnc, subjectEnc, urlEnc) {
+            const docNo = decodeURIComponent(docNoEnc);
+            const subject = decodeURIComponent(subjectEnc);
+            const fileUrl = decodeURIComponent(urlEnc);
+
+            document.getElementById('preview-doc-no').textContent = docNo;
+            document.getElementById('preview-doc-subject').textContent = subject;
+            document.getElementById('preview-open-tab').href = fileUrl;
+            document.getElementById('doc-preview-frame').src = fileUrl;
+            document.getElementById('doc-preview-modal').classList.add('active');
+        }
+
+        function closeDocPreview() {
+            document.getElementById('doc-preview-modal').classList.remove('active');
+            document.getElementById('doc-preview-frame').src = '';
+        }
+
+        document.getElementById('doc-preview-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'doc-preview-modal') closeDocPreview();
+        });
+
         searchInput.addEventListener('input', (e) => {
             searchQuery = e.target.value.trim();
-            renderTable();
+            renderPolicies();
         });
 
         entriesSelect.addEventListener('change', (e) => {
             entriesLimit = e.target.value;
-            renderTable();
+            renderPolicies();
         });
 
         document.querySelectorAll('.mc-table th.sortable').forEach(th => {
@@ -285,7 +424,7 @@
                     sortColumn = col;
                     sortAsc = true;
                 }
-                renderTable();
+                renderPolicies();
             });
         });
 

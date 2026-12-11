@@ -1,0 +1,274 @@
+/* Executive AAR Submission Layout */
+.aar-workspace-section {
+    padding: 3.5rem 0 6rem;
+    background: radial-gradient(circle at top right, rgba(34, 211, 238, 0.07), transparent 45%), #0b1329;
+    min-height: calc(100vh - 18rem);
+}
+
+.aar-grid-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+@media (min-width: 960px) {
+    .aar-grid-layout {
+        grid-template-columns: 1fr 330px;
+    }
+}
+
+.aar-card {
+    background: rgba(15, 23, 42, 0.88);
+    border: 1px solid #1e293b;
+    border-top: 4px solid #22d3ee;
+    border-radius: 1.5rem;
+    padding: 2.25rem;
+    box-shadow: 0 20px 45px rgba(2, 6, 23, 0.45);
+}
+
+.aar-card-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding-bottom: 1.5rem;
+    margin-bottom: 1.75rem;
+    border-bottom: 1px solid #1e293b;
+}
+
+.aar-card-title {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin: 0;
+}
+
+.aar-card-sub {
+    font-size: 0.85rem;
+    color: #94a3b8;
+    margin: 0.25rem 0 0;
+}
+
+.aar-form-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+    .aar-form-row {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.aar-group {
+    margin-bottom: 1.35rem;
+}
+
+.aar-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: #cbd5e1;
+    margin-bottom: 0.5rem;
+}
+
+.aar-req {
+    color: #f87171;
+    margin-left: 0.25rem;
+}
+
+.unit-locked-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.unit-locked-box input {
+    width: 100%;
+    box-sizing: border-box;
+    background: rgba(8, 51, 68, 0.35);
+    border: 1px solid rgba(34, 211, 238, 0.45);
+    border-radius: 0.85rem;
+    padding: 0.85rem 2.75rem 0.85rem 1rem;
+    color: #22d3ee;
+    font-size: 0.95rem;
+    font-weight: 700;
+    outline: none;
+}
+
+.unit-locked-box i {
+    position: absolute;
+    right: 1rem;
+    color: #22d3ee;
+    font-size: 0.9rem;
+}
+
+.aar-input,
+.aar-select {
+    width: 100%;
+    box-sizing: border-box;
+    background-color: #020617;
+    border: 1px solid #334155;
+    border-radius: 0.85rem;
+    padding: 0.8rem 1rem;
+    color: #ffffff;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.aar-input:focus,
+.aar-select:focus {
+    border-color: #22d3ee;
+    box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.12);
+}
+
+.aar-date {
+    color-scheme: dark;
+}
+
+/* Drag & Drop File Upload Box */
+.file-dropzone {
+    border: 1.5px dashed #334155;
+    background: #020617;
+    border-radius: 0.95rem;
+    padding: 1.5rem 1.25rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.file-dropzone:hover,
+.file-dropzone.dragover {
+    border-color: #22d3ee;
+    background: rgba(8, 51, 68, 0.28);
+}
+
+.file-dropzone input[type="file"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+}
+
+.file-drop-icon {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.75rem;
+    background: rgba(34, 211, 238, 0.12);
+    color: #22d3ee;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    margin-bottom: 0.65rem;
+}
+
+.file-selected-badge {
+    display: none;
+    margin-top: 0.75rem;
+    padding: 0.5rem 0.85rem;
+    border-radius: 0.6rem;
+    background: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    color: #34d399;
+    font-size: 0.8rem;
+    font-weight: 600;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.file-selected-badge.visible {
+    display: inline-flex;
+}
+
+.aar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 1.75rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #1e293b;
+}
+
+.btn-outline-slate {
+    background: transparent;
+    border: 1px solid #334155;
+    color: #cbd5e1;
+    border-radius: 9999px;
+    padding: 0.75rem 1.4rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.btn-outline-slate:hover {
+    border-color: #22d3ee;
+    color: #22d3ee;
+}
+
+/* Right Info Sidebar */
+.aar-side-card {
+    background: rgba(15, 23, 42, 0.88);
+    border: 1px solid #1e293b;
+    border-radius: 1.35rem;
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.35rem;
+}
+
+.side-stat-box {
+    background: #020617;
+    border: 1px solid #1e293b;
+    border-radius: 0.85rem;
+    padding: 0.95rem 1rem;
+}
+
+.checklist-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    font-size: 0.82rem;
+    color: #cbd5e1;
+    line-height: 1.45;
+}
+
+.checklist-item i {
+    color: #22d3ee;
+    margin-top: 0.2rem;
+}
+
+/* Success Banner */
+.aar-success-banner {
+    display: none;
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(16, 185, 129, 0.4);
+    border-radius: 1rem;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1.5rem;
+    color: #a7f3d0;
+    font-size: 0.9rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.aar-success-banner.visible {
+    display: flex;
+}
