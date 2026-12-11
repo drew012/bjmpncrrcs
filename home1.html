@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BJMP Regional Chaplaincy Section (BJMPRCS)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- REQUIRED: Supabase Client Library -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header-nav">
+        <div class="nav-container">
+            <a href="#home" style="text-decoration: none; display: flex; align-items: center; gap: 0.75rem;">
+                <img src="rcs.png" alt="BJMPRCS Logo" class="logo-img">
+                <span class="logo-text">BJMP RCS</span>
+            </a>
+            
+            <nav class="desktop-menu">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#announcements" class="nav-link">Announcements</a>
+                <a href="#memorandum-circular" class="nav-link">Memorandum Circular</a>
+                <a href="#services" class="nav-link">Services</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </nav>
+
+            <div class="desktop-menu">
+                <a href="index.html" class="btn-primary">Logout</a>
+            </div>
+
+            <button id="menu-btn" class="mobile-menu-btn">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="mobile-menu">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#announcements">Announcements</a>
+            <a href="#memorandum-circular">Memorandum Circular</a>
+            <a href="#services">Services</a>
+            <a href="#contact">Contact</a>
+            <div style="margin-top: 1rem;">
+                <a href="index.html" class="btn-primary" style="display: block; text-align: center;">Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="home" class="hero-section reveal">
+        <div class="hero-flex-row">
+            <img src="rcs.png" alt="BJMPRCS Logo" class="hero-logo-img">
+            
+            <div class="hero-banner-content">
+                <h1 class="hero-banner-title">
+                    REGIONAL CHAPLAINCY SECTION
+                </h1>
+                <p class="hero-banner-text">
+                    Kindly submit your Weekly After Activity Report (AAR) on the conduct of Values Focus during Flag Ceremony or any available Opportunity Time in your respective jail unit assignment.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about-section">
+        <div class="section-container">
+            <div class="section-header reveal">
+                <h2 class="section-title">Who We Are</h2>
+                <p class="section-subtitle">Dedicated to spiritual transformation, ethical leadership, and holistic inmate welfare.</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-card reveal">
+                    <h3 class="feature-title"><i class="fa-solid fa-bullseye" style="color: #22d3ee; margin-right: 0.5rem;"></i> Our Mission</h3>
+                    <p class="feature-desc" style="margin-top: 1rem;">
+                        To provide comprehensive spiritual guidance, moral recovery programs, and pastoral care services to all Persons Deprived of Liberty (PDLs) and BJMP personnel, fostering a reformed community grounded in faith and discipline.
+                    </p>
+                </div>
+                <div class="about-card reveal">
+                    <h3 class="feature-title"><i class="fa-solid fa-eye" style="color: #22d3ee; margin-right: 0.5rem;"></i> Our Vision</h3>
+                    <p class="feature-desc" style="margin-top: 1rem;">
+                        A highly responsive and values-oriented chaplaincy service that champions moral regeneration, spiritual renewal, and humane safekeeping across all regional jail facilities.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="announcements" class="announcements-section">
+        <div class="section-container">
+            <div class="section-header reveal">
+                <h2 class="section-title">Latest Announcements & Advisories</h2>
+                <p class="section-subtitle">Important notices and updates regarding regional chaplaincy programs and schedules.</p>
+            </div>
+            <div class="announcements-grid">
+                <div class="announcement-card reveal">
+                    <span class="announcement-date"><i class="fa-regular fa-calendar" style="margin-right: 0.25rem;"></i> Active Directive</span>
+                    <h3 class="feature-title">Submission of Weekly AAR</h3>
+                    <p class="feature-desc">All unit chaplains and designated personnel must ensure timely submission of Weekly After Activity Reports regarding Values Focus sessions conducted during flag ceremonies.</p>
+                    <a href="Report.html" class="btn-primary">Click Me</a>
+                </div>
+                <div class="announcement-card reveal">
+                    <span class="announcement-date"><i class="fa-regular fa-calendar" style="margin-right: 0.25rem;"></i> Upcoming Event</span>
+                    <h3 class="feature-title">Regional Values Orientation</h3>
+                    <p class="feature-desc">Preparation for the upcoming quarterly spiritual enrichment seminar for jail officers and personnel is currently underway across all district commands.</p>
+                    <button type="button" onclick="alert('Hello World!')" class="btn-primary">Click Me</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MEMORANDUM CIRCULAR SECTION -->
+    <section id="memorandum-circular" class="mc-section">
+        <div class="section-container">
+            <div class="section-header reveal" style="text-align: left; margin-bottom: 2rem;">
+                <h2 class="section-title" style="letter-spacing: 0.04em;">MEMORANDUM CIRCULAR</h2>
+                <p class="section-subtitle" style="margin-left: 0;">Official BJMP policy issuances, standard operating procedures, and directives.</p>
+            </div>
+
+            <!-- Select Policy Year Card -->
+            <div class="mc-year-card reveal">
+                <h3 class="mc-card-label">Select Policy Year</h3>
+                <div id="year-buttons" class="mc-year-grid"></div>
+            </div>
+
+            <!-- Policy Table Card -->
+            <div class="mc-table-card reveal">
+                <div class="mc-controls">
+                    <div class="mc-entries-control">
+                        <label for="entries-select">Show</label>
+                        <select id="entries-select" class="mc-select">
+                            <option value="10" selected>10</option>
+                            <option value="25">25</option>
+                            <option value="50">50</option>
+                            <option value="all">All</option>
+                        </select>
+                        <span>entries</span>
+                    </div>
+
+                    <div class="mc-search-control">
+                        <label for="policy-search"><i class="fa-solid fa-magnifying-glass" style="color: #22d3ee; margin-right: 0.35rem;"></i>Search Policies:</label>
+                        <input type="text" id="policy-search" class="mc-search-input" placeholder="Document No. or Subject...">
+                    </div>
+                </div>
+
+                <div class="mc-table-wrapper">
+                    <table class="mc-table">
+                        <thead>
+                            <tr>
+                                <th data-sort="no" class="sortable">No. <i class="fa-solid fa-sort"></i></th>
+                                <th data-sort="year" class="sortable">Year <i class="fa-solid fa-sort"></i></th>
+                                <th data-sort="date" class="sortable">Date <i class="fa-solid fa-sort"></i></th>
+                                <th data-sort="docNo" class="sortable">Document No. <i class="fa-solid fa-sort"></i></th>
+                                <th data-sort="subject" class="sortable">Subject <i class="fa-solid fa-sort"></i></th>
+                                <th style="text-align: center;">View Policy</th>
+                            </tr>
+                        </thead>
+                        <tbody id="mc-table-body">
+                            <tr>
+                                <td colspan="6" style="text-align: center; padding: 2rem; color: #94a3b8;">
+                                    Loading Memorandum Circulars...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="mc-footer-bar">
+                    <span id="mc-table-info" class="mc-table-info">Showing 0 to 0 of 0 entries</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="services-section">
+        <div class="section-container">
+            <div class="section-header reveal">
+                <h2 class="section-title">Our Core Mandates</h2>
+                <p class="section-subtitle">Focused on holistic rehabilitation, moral values formation, and regional community support.</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="feature-card reveal">
+                    <div class="feature-icon"><i class="fa-solid fa-book-bible"></i></div>
+                    <h3 class="feature-title">Spiritual Guidance</h3>
+                    <p class="feature-desc">Conducting structured worship services, regular bible study sessions, and individual faith-based counseling.</p>
+                </div>
+                
+                <div class="feature-card reveal">
+                    <div class="feature-icon"><i class="fa-solid fa-hands-holding-child"></i></div>
+                    <h3 class="feature-title">Moral Recovery</h3>
+                    <p class="feature-desc">Implementing intensive programs geared toward positive behavior modification, character building, and ethics.</p>
+                </div>
+                
+                <div class="feature-card reveal">
+                    <div class="feature-icon"><i class="fa-solid fa-people-group"></i></div>
+                    <h3 class="feature-title">Pastoral Care</h3>
+                    <p class="feature-desc">Extending supportive pastoral services and welfare assistance to personnel, staff families, and communities.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="section-container">
+            <div class="section-header reveal">
+                <h2 class="section-title">Get in Touch</h2>
+                <p class="section-subtitle">Reach out to the Regional Chaplaincy Section for inquiries, reports, or coordination.</p>
+            </div>
+            <div class="contact-form-box reveal">
+                <form onsubmit="event.preventDefault(); alert('Thank you! Your message has been sent.');">
+                    <div class="form-group">
+                        <label class="form-label">Full Name / Unit Designation</label>
+                        <input type="text" class="form-input" placeholder="e.g., JO1 Juan Dela Cruz (Taguig City Jail)" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" class="form-input" placeholder="name@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Message / Inquiry</label>
+                        <textarea class="form-textarea" placeholder="Type your message or report details here..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary" style="width: 100%; text-align: center; padding: 0.875rem;">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer reveal">
+        <div class="footer-container">
+            <p>&copy; 2026 BJMP Regional Chaplaincy Section. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#home">Privacy Policy</a>
+                <a href="#home">Terms of Use</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Mobile Menu Toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        if (menuBtn && mobileMenu) {
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('active');
+            });
+
+            document.querySelectorAll('#mobile-menu a').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.remove('active'));
+            });
+        }
+
+        // 2. Reveal on Scroll
+        const observer = new IntersectionObserver((entries, obs) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    obs.unobserve(entry.target);
+                }
+            });
+        }, { root: null, rootMargin: '0px', threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
+
+        // 3. Render Year Buttons First (2026 down to 2005 + SHOW ALL)
+        let policiesData = [];
+        let selectedYear = 'ALL'; // Shows all uploaded policies immediately
+        let searchQuery = '';
+        let entriesLimit = 10;
+        let sortColumn = 'no';
+        let sortAsc = true;
+
+        const yearButtonsContainer = document.getElementById('year-buttons');
+        const tableBody = document.getElementById('mc-table-body');
+        const tableInfo = document.getElementById('mc-table-info');
+        const searchInput = document.getElementById('policy-search');
+        const entriesSelect = document.getElementById('entries-select');
+
+        function renderYearButtons() {
+            let html = '';
+            for (let y = 2026; y >= 2005; y--) {
+                const isActive = selectedYear === String(y) ? 'active' : '';
+                html += `<button type="button" class="mc-year-btn ${isActive}" data-year="${y}">${y}</button>`;
+            }
+            const allActive = selectedYear === 'ALL' ? 'active' : '';
+            html += `<button type="button" class="mc-year-btn mc-show-all-btn ${allActive}" data-year="ALL">SHOW ALL</button>`;
+            yearButtonsContainer.innerHTML = html;
+
+            document.querySelectorAll('.mc-year-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    selectedYear = btn.getAttribute('data-year');
+                    renderYearButtons();
+                    renderTable();
+                });
+            });
+        }
+
+        renderYearButtons();
+
+        // 4. Connect to Supabase and Fetch Uploaded Memorandum Circulars
+        const SUPABASE_URL = 'https://ibdeplhebknhyidqywns.supabase.co';
+        const SUPABASE_KEY = 'sb_publishable_158pAO69sV1qQ9kOgl7NTg_rKlU-V5F';
+        const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+        async function loadPoliciesFromSupabase() {
+            try {
+                const { data, error } = await supabaseClient
+                    .from('memorandum_circulars')
+                    .select('*')
+                    .order('created_at', { ascending: false });
+
+                if (error) throw error;
+
+                policiesData = (data || []).map((row, index) => ({
+                    no: index + 1,
+                    year: row.year,
+                    date: row.date_issued,
+                    docNo: row.doc_no,
+                    subject: row.subject,
+                    fileUrl: row.file_url
+                }));
+
+                renderTable();
+            } catch (err) {
+                console.error('Supabase fetch error:', err);
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="6" style="text-align: center; padding: 2rem; color: #f87171;">
+                            Database Error: ${err.message}
+                        </td>
+                    </tr>
+                `;
+            }
+        }
+
+        function renderTable() {
+            let filtered = policiesData.filter(item => {
+                const matchesYear = selectedYear === 'ALL' || String(item.year) === selectedYear;
+                const q = searchQuery.toLowerCase();
+                const matchesSearch =
+                    (item.docNo || '').toLowerCase().includes(q) ||
+                    (item.subject || '').toLowerCase().includes(q) ||
+                    (item.date || '').toLowerCase().includes(q) ||
+                    String(item.year).includes(q);
+                return matchesYear && matchesSearch;
+            });
+
+            filtered.sort((a, b) => {
+                let valA = a[sortColumn];
+                let valB = b[sortColumn];
+                if (typeof valA === 'string') valA = valA.toLowerCase();
+                if (typeof valB === 'string') valB = valB.toLowerCase();
+                if (valA < valB) return sortAsc ? -1 : 1;
+                if (valA > valB) return sortAsc ? 1 : -1;
+                return 0;
+            });
+
+            const total = filtered.length;
+            const displayed = entriesLimit === 'all' ? filtered : filtered.slice(0, Number(entriesLimit));
+
+            if (displayed.length === 0) {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="6" style="text-align: center; padding: 2rem; color: #94a3b8;">
+                            No Memorandum Circular records found for the selected filter.
+                        </td>
+                    </tr>
+                `;
+                tableInfo.textContent = 'Showing 0 to 0 of 0 entries';
+                return;
+            }
+
+            tableBody.innerHTML = displayed.map((item, idx) => `
+                <tr>
+                    <td>${idx + 1}</td>
+                    <td>${item.year}</td>
+                    <td>${item.date}</td>
+                    <td style="font-weight: 600; color: #22d3ee; white-space: nowrap;">${item.docNo}</td>
+                    <td style="font-weight: 500; color: #f8fafc;">${item.subject}</td>
+                    <td style="text-align: center;">
+                        <a href="${item.fileUrl}" target="_blank" rel="noopener noreferrer" class="mc-view-btn" style="text-decoration: none; display: inline-block;">View</a>
+                    </td>
+                </tr>
+            `).join('');
+
+            tableInfo.textContent = `Showing 1 to ${displayed.length} of ${total} entries`;
+        }
+
+        searchInput.addEventListener('input', (e) => {
+            searchQuery = e.target.value.trim();
+            renderTable();
+        });
+
+        entriesSelect.addEventListener('change', (e) => {
+            entriesLimit = e.target.value;
+            renderTable();
+        });
+
+        document.querySelectorAll('.mc-table th.sortable').forEach(th => {
+            th.addEventListener('click', () => {
+                const col = th.getAttribute('data-sort');
+                if (sortColumn === col) {
+                    sortAsc = !sortAsc;
+                } else {
+                    sortColumn = col;
+                    sortAsc = true;
+                }
+                renderTable();
+            });
+        });
+
+        loadPoliciesFromSupabase();
+    </script>
+
+</body>
+</html>

@@ -167,3 +167,50 @@ body {
             font-weight: 700;
             color: #22d3ee;
         }
+
+        .action-btn {
+            background-color: #22d3ee;
+            color: #020617;
+            border: none;
+            padding: 0.4rem 0.75rem;
+            border-radius: 0.375rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-right: 0.25rem;
+            transition: all 0.2s ease;
+        }
+
+        .action-btn:hover {
+            background-color: #67e8f9;
+        }
+
+        .delete-btn {
+            background-color: #ef4444;
+            color: #ffffff;
+        }
+
+        .delete-btn:hover {
+            background-color: #dc2626;
+        }
+
+        .status-select, .role-select {
+            background-color: #020617;
+            color: #ffffff;
+            border: 1px solid #334155;
+            padding: 0.3rem 0.5rem;
+            border-radius: 0.375rem;
+            font-size: 0.75rem;
+            outline: none;
+        }
+
+        .edit-input {
+            background-color: #020617;
+            color: #ffffff;
+            border: 1px solid #334155;
+            padding: 0.3rem 0.5rem;
+            border-radius: 0.375rem;
+            font-size: 0.75rem;
+            width: 100px;
+            outline: none;
+        }
