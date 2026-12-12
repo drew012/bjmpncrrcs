@@ -7,23 +7,34 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <link rel="stylesheet" href="index-vortex.css">
+
+    <style>
+        /* =========================================================
+           1. WHITE BODY BACKGROUND + HEADER VORTEX RETURN
+           ========================================================= */
+        
+    </style>
 </head>
 <body>
 
-    <!-- Frosted Daylight Header -->
+    <!-- Canvas for Hero Centerpiece & Top-Left Header Logo Orbit -->
+    <canvas id="rcs-snake-canvas"></canvas>
+
+    <!-- Frosted Daylight Header (Vortex returns to this top-left logo when scrolling down) -->
     <header class="vortex-header">
         <div class="vortex-nav-inner">
-            <a href="#home" class="vortex-brand">
-                <img src="rcs.png" alt="BJMPRCS Logo" onerror="this.src='bjmp.png'">
+            <a href="#home" class="vortex-brand" id="header-brand-link">
+                <img src="rcs.png" alt="BJMPRCS Logo" id="header-brand-img" onerror="this.src='bjmp.png'">
                 <span class="vortex-brand-text">BJMP RCS</span>
             </a>
 
             <nav class="vortex-desktop-links">
                 <a href="#home" class="vortex-link">Home</a>
+                <a href="#fb-announcements" class="vortex-link">Announcements</a>
+                <a href="#org-chart" class="vortex-link">Organizational Chart</a>
                 <a href="Report.html" onclick="return requireAuth(event, 'Report.html')" class="vortex-link">After Activity Report</a>
                 <a href="compliancekit.html" onclick="return requireAuth(event, 'compliancekit.html')" class="vortex-link">Compliance Kit</a>
-                <a href="memorandum-circular.html" class="vortex-link">Memorandum Circular</a>
-                <a href="#my-records" id="nav-my-records" class="vortex-link" style="display: none; color: #059669; font-weight: 700;">My Records</a>
+                <a href="#memorandum-circular" onclick="openMcPartialTable(event)" class="vortex-link">Memorandum Circular</a>
                 <a href="#contact" class="vortex-link">Contact</a>
             </nav>
 
@@ -40,10 +51,11 @@
 
         <div id="mobile-menu" class="mobile-menu">
             <a href="#home">Home</a>
+            <a href="#fb-announcements">Announcements</a>
+            <a href="#org-chart">Organizational Chart</a>
             <a href="Report.html" onclick="return requireAuth(event, 'Report.html')">After Activity Report</a>
             <a href="compliancekit.html" onclick="return requireAuth(event, 'compliancekit.html')">Compliance Kit</a>
-            <a href="memorandum-circular.html">Memorandum Circular</a>
-            <a href="#my-records" id="mobile-my-records" style="display: none; color: #059669;">My Records</a>
+            <a href="#memorandum-circular" onclick="openMcPartialTable(event)">Memorandum Circular</a>
             <a href="#contact">Contact</a>
             <div style="margin-top: 1rem;" id="mobile-auth-area">
                 <a href="login.html" class="btn-primary-gradient" style="width: 100%; justify-content: center;">Login / Register</a>
@@ -52,154 +64,411 @@
     </header>
 
     <!-- =====================================================
-         320VH SCROLL-DRIVEN VORTEX + PERMANENT LOGO & TITLE
+         1ST LAYER: 3-STAGE SCROLL CHOREOGRAPHY HERO
          ===================================================== -->
-    <section id="home" class="vortex-scroll-track">
-        <div class="vortex-sticky-viewport">
-            <canvas id="rcs-particle-canvas"></canvas>
+    <section id="home" class="choreo-scroll-track">
+        <div class="choreo-sticky-viewport">
+            <!-- Top Title & Stage Subtitle -->
+            <div class="choreo-top-banner">
+                <span class="choreo-kicker">
+                    <i class="fa-solid fa-shield-halved"></i> Bureau of Jail Management and Penology • NCR
+                </span>
+                <h1 class="choreo-main-title">REGIONAL CHAPLAINCY SECTION</h1>
+                <p class="choreo-stage-caption" id="choreo-stage-caption">
+                    Initializing Regional Command Seal... Watch the energy serpent orbit the BJMP Emblem.
+                </p>
+            </div>
 
-            <div class="vortex-main-grid">
-                <!-- Left Column: Permanent Title + Scroll-Transitioning Highlights -->
-                <div class="hero-left-column">
-                    <span class="gov-kicker">
-                        <i class="fa-solid fa-shield-halved" style="color: #d97706;"></i> Bureau of Jail Management and Penology • NCR
-                    </span>
-                    <h1 class="hero-permanent-title">
-                        REGIONAL CHAPLAINCY SECTION
-                    </h1>
+            <!-- Centerpiece Morphing Emblem (bjmp.png -> rcs.png) -->
+            <div class="centerpiece-emblem-stage" id="emblem-hub">
+                <img src="bjmp.png" alt="BJMP Official Seal" class="centerpiece-logo" id="logo-bjmp">
+                <img src="rcs.png" alt="BJMP Regional Chaplaincy Section Logo" class="centerpiece-logo" id="logo-rcs" onerror="this.src='bjmp.png'">
+            </div>
 
-                    <div class="story-stage-wrapper">
-                        <!-- Stage 1 -->
-                        <div class="story-stage active" id="stage-0">
-                            <p class="stage-body">
-                                Kindly submit your Weekly After Activity Report (AAR) on the conduct of Values Focus during Flag Ceremony or any available Opportunity Time in your respective jail unit assignment.
-                            </p>
-                            <div class="stage-actions">
-                                <a href="Report.html" onclick="return requireAuth(event, 'Report.html')" class="btn-primary-gradient">
-                                    <i class="fa-solid fa-file-pen"></i> Submit Weekly AAR
-                                </a>
-                                <a href="compliancekit.html" onclick="return requireAuth(event, 'compliancekit.html')" class="btn-secondary-light">
-                                    Open Compliance Kit
-                                </a>
-                            </div>
-                        </div>
+            <!-- 5-Second Intro Orbit Timer Pill -->
+            <div class="intro-timer-pill" id="intro-timer-pill">
+                <i class="fa-solid fa-circle-notch fa-spin" style="color: #38bdf8;"></i>
+                <span id="intro-timer-text">Orbiting BJMP Seal (5s)...</span>
+                <button type="button" onclick="skipIntroDelay()" style="background: rgba(56, 189, 248, 0.2); border: 1px solid rgba(56, 189, 248, 0.45); color: #ffffff; border-radius: 9999px; padding: 0.18rem 0.65rem; font-size: 0.72rem; cursor: pointer;">
+                    Explore Now ↓
+                </button>
+            </div>
 
-                        <!-- Stage 2 -->
-                        <div class="story-stage" id="stage-1">
-                            <h2 class="stage-subhead">34 National Capital Region Jail Facilities</h2>
-                            <p class="stage-body">
-                                Unified reporting across all City Jails, Male &amp; Female Dormitories, and MMDJ Annexes—bringing spiritual guidance and moral recovery into one command portal.
-                            </p>
-                            <div class="stage-actions">
-                                <a href="Report.html" onclick="return requireAuth(event, 'Report.html')" class="btn-primary-gradient">
-                                    Select Jail Unit <i class="fa-solid fa-arrow-right"></i>
-                                </a>
-                                <a href="memorandum-circular.html" class="btn-secondary-light">
-                                    Memorandum Circulars
-                                </a>
-                            </div>
-                        </div>
+            <!-- Orbiting Floating Action Nodes -->
+            <div class="orbit-nodes-layer">
+                <!-- STAGE 2 NODES (Around bjmp.png) -->
+                <a href="Report.html" onclick="return requireAuth(event, 'Report.html')" class="orbit-node-card" id="s2-node-aar">
+                    <span class="node-badge"><i class="fa-solid fa-file-pen"></i> Weekly Directive</span>
+                    <h3 class="node-title">Submit Weekly AAR</h3>
+                    <p class="node-desc">Encode Values Focus conducted during Flag Ceremony or Opportunity Time across 34 NCR units.</p>
+                </a>
 
-                        <!-- Stage 3 -->
-                        <div class="story-stage" id="stage-2">
-                            <h2 class="stage-subhead">Compliance Kit &amp; Policy Repository (2005 – 2026)</h2>
-                            <p class="stage-body">
-                                Encode Weekly Single Carpeta compliance data, attach warden-signed reports, and view official BJMP Memorandum Circulars filtered by year.
-                            </p>
-                            <div class="stage-actions">
-                                <a href="compliancekit.html" onclick="return requireAuth(event, 'compliancekit.html')" class="btn-primary-gradient">
-                                    Launch Compliance Kit
-                                </a>
-                                <a href="#portals" class="btn-secondary-light">
-                                    Explore Below ↓
-                                </a>
-                            </div>
-                        </div>
+                <a href="compliancekit.html" onclick="return requireAuth(event, 'compliancekit.html')" class="orbit-node-card" id="s2-node-kit">
+                    <span class="node-badge gold"><i class="fa-solid fa-folder-open"></i> Compliance Hub</span>
+                    <h3 class="node-title">Open Compliance Kit</h3>
+                    <p class="node-desc">Submit Weekly Single Carpeta PDL compliance counts and upload warden-signed copies.</p>
+                </a>
+
+                <button type="button" onclick="toggleInlineDrawer('cmd', event)" class="orbit-node-card" id="s2-node-cmd">
+                    <span class="node-badge"><i class="fa-solid fa-layer-group"></i> Regional Operations</span>
+                    <h3 class="node-title">Chaplaincy Command Modules</h3>
+                    <p class="node-desc">Click to display the command modules table right beside this seal.</p>
+                </button>
+
+                <!-- IN-PLACE FLOATING TABLE BOX BESIDE CHAPLAINCY COMMAND MODULES -->
+                <div class="inline-cmd-table-box" id="cmd-inline-table-box" aria-live="polite">
+                    <div class="inline-cmd-header">
+                        <span class="node-badge gold" style="margin: 0;"><i class="fa-solid fa-table-list"></i> Command Modules Registry</span>
+                        <button type="button" class="inline-cmd-close" onclick="closeAllInlineDrawers()" title="Close Table" aria-label="Close Table">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                    <table class="inline-glass-table">
+                        <thead>
+                            <tr>
+                                <th>Module</th>
+                                <th>Directive</th>
+                                <th style="text-align: right;">Portal</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="font-weight: 700; color: #ffffff;">After Activity Report</td>
+                                <td>Weekly Values Focus (34 Units)</td>
+                                <td style="text-align: right;">
+                                    <a href="Report.html" onclick="return requireAuth(event, 'Report.html')" class="inline-table-btn">
+                                        Open <i class="fa-solid fa-arrow-right"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: 700; color: #ffffff;">RCS Compliance Kit</td>
+                                <td>Single Carpeta &amp; Signed Uploads</td>
+                                <td style="text-align: right;">
+                                    <a href="compliancekit.html" onclick="return requireAuth(event, 'compliancekit.html')" class="inline-table-btn">
+                                        Open <i class="fa-solid fa-arrow-right"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="font-weight: 700; color: #ffffff;">Memorandum Circulars</td>
+                                <td>2005 – 2026 Policy Repository</td>
+                                <td style="text-align: right;">
+                                    <a href="memorandum-circular.html" class="inline-table-btn">
+                                        Browse <i class="fa-solid fa-arrow-right"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- STAGE 3 NODES (Around rcs.png after morph & second snake orbit) -->
+                <button type="button" onclick="toggleInlineDrawer('rep', event)" class="orbit-node-card" id="s3-node-rep">
+                    <span class="node-badge"><i class="fa-solid fa-file-lines"></i> Unit Submissions</span>
+                    <h3 class="node-title">Submitted Reports</h3>
+                    <p class="node-desc">Click to display live AAR report records right beside this seal.</p>
+                </button>
+
+                <!-- IN-PLACE FLOATING TABLE BOX FOR SUBMITTED REPORTS -->
+                <div class="inline-cmd-table-box inline-rep-table-box" id="rep-inline-table-box" aria-live="polite">
+                    <div class="inline-cmd-header">
+                        <span class="node-badge" style="margin: 0;"><i class="fa-solid fa-table"></i> Recent Submitted Reports</span>
+                        <button type="button" class="inline-cmd-close" onclick="closeAllInlineDrawers()" title="Close Table" aria-label="Close Table">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                    <div style="max-height: 205px; overflow-y: auto;">
+                        <table class="inline-glass-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Jail Unit</th>
+                                    <th>Values Focus</th>
+                                    <th style="text-align: right;">File</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inline-rep-table-body">
+                                <tr>
+                                    <td colspan="4" style="text-align: center; color: #94a3b8; padding: 0.75rem;">Loading recent reports...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div style="margin-top: 0.65rem; padding-top: 0.55rem; border-top: 1px solid rgba(56, 189, 248, 0.2); display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;">
+                        <a href="Report.html" onclick="return requireAuth(event, 'Report.html')" class="inline-table-btn">
+                            <i class="fa-solid fa-plus"></i> Submit AAR
+                        </a>
+                        <a href="compliancekit.html" onclick="return requireAuth(event, 'compliancekit.html')" class="inline-table-btn" style="background: linear-gradient(135deg, #059669, #047857);">
+                            <i class="fa-solid fa-folder-plus"></i> Compliance Kit
+                        </a>
                     </div>
                 </div>
 
-                <!-- Right Column: Solid, Crisp RCS Logo Orbited by Vortex Strands -->
-                <div class="emblem-vortex-hub" id="emblem-hub">
-                    <img src="bjmp.png" alt="BJMP Regional Chaplaincy Section Logo" class="solid-rcs-emblem" id="solid-emblem" onerror="this.src='bjmp.png'">
+                <!-- STAGE 3 NODE: MEMORANDUM CIRCULAR -->
+                <button type="button" onclick="toggleInlineDrawer('mc', event)" class="orbit-node-card" id="s3-node-mc">
+                    <span class="node-badge gold"><i class="fa-solid fa-scale-balanced"></i> 2005 – 2026 Policy</span>
+                    <h3 class="node-title">Memorandum Circular</h3>
+                    <p class="node-desc">Click to display Memorandum Circular records right beside this seal.</p>
+                </button>
+
+                <!-- IN-PLACE FLOATING TABLE BOX FOR MEMORANDUM CIRCULAR -->
+                <div class="inline-cmd-table-box inline-mc-table-box" id="mc-inline-table-box" aria-live="polite">
+                    <div class="inline-cmd-header">
+                        <span class="node-badge gold" style="margin: 0;"><i class="fa-solid fa-scale-balanced"></i> Memorandum Circulars Registry</span>
+                        <button type="button" class="inline-cmd-close" onclick="closeAllInlineDrawers()" title="Close Table" aria-label="Close Table">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                    <div style="margin-bottom: 0.55rem;">
+                        <input type="text" id="inline-mc-search" placeholder="Filter circular no., subject, or year..." style="width: 100%; box-sizing: border-box; padding: 0.4rem 0.75rem; border-radius: 9999px; border: 1px solid rgba(251, 191, 36, 0.4); background: rgba(15, 23, 42, 0.85); color: #ffffff; font-size: 0.75rem;">
+                    </div>
+                    <div style="max-height: 200px; overflow-y: auto;">
+                        <table class="inline-glass-table">
+                            <thead>
+                                <tr>
+                                    <th>Doc No.</th>
+                                    <th>Year</th>
+                                    <th>Subject</th>
+                                    <th style="text-align: right;">Policy</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inline-mc-table-body">
+                                <tr>
+                                    <td colspan="4" style="text-align: center; color: #94a3b8; padding: 0.75rem;">Loading Memorandum Circulars...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div style="margin-top: 0.65rem; padding-top: 0.55rem; border-top: 1px solid rgba(251, 191, 36, 0.2); display: flex; justify-content: flex-end;">
+                        <a href="memorandum-circular.html" class="inline-table-btn" style="background: linear-gradient(135deg, #d97706, #b45309);">
+                            Full Circular Archive <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
                 </div>
+
+                <!-- STAGE 3 NODE: CONTACT -->
+                <a href="#contact" class="orbit-node-card" id="s3-node-con">
+                    <span class="node-badge gold"><i class="fa-solid fa-headset"></i> Regional Helpdesk</span>
+                    <h3 class="node-title">Contact</h3>
+                    <p class="node-desc">Coordinate directly with the BJMP NCR Regional Chaplaincy Office.</p>
+                </a>
             </div>
 
-            <!-- Right Scroll Progress Dots -->
-            <div class="vortex-progress-rail">
-                <div class="progress-dot active" id="dot-0"></div>
-                <div class="progress-dot" id="dot-1"></div>
-                <div class="progress-dot" id="dot-2"></div>
+            <!-- Right Progress Dots -->
+            <div class="choreo-progress-rail">
+                <div class="choreo-dot active" id="dot-0" title="Stage 1: BJMP Seal"></div>
+                <div class="choreo-dot" id="dot-1" title="Stage 2: Command Options"></div>
+                <div class="choreo-dot" id="dot-2" title="Stage 3: RCS Seal & Portals"></div>
             </div>
 
             <!-- Bottom Status Bar -->
             <div class="vortex-bottom-bar">
-                <span id="hero-live-clock" style="font-variant-numeric: tabular-nums; color: #0f294a;">Loading PST...</span>
-                <span class="scroll-cue"><i class="fa-solid fa-angles-down"></i> Scroll to animate vortex</span>
+                <span id="hero-live-clock" style="font-variant-numeric: tabular-nums; color: #e2e8f0;">Loading PST...</span>
+                <span class="scroll-cue" id="scroll-cue-text" style="color: #38bdf8;"><i class="fa-solid fa-angles-down"></i> Scroll down to reveal Command Options</span>
             </div>
         </div>
     </section>
 
-    <!-- PERSONAL USER RECORDS SECTION (Unlocks When Logged In) -->
-    <section id="my-records" class="editorial-section" style="display: none;">
+    <!-- =====================================================
+         2ND LAYER: CLEAN EDITORIAL FB ANNOUNCEMENTS STREAM
+         ===================================================== -->
+    <section id="fb-announcements" class="fb-editorial-section" aria-label="Chaplaincy Service Announcements">
         <div class="section-container">
-            <div class="section-header" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem;">
+            <div class="fb-editorial-header">
                 <div>
-                    <span class="card-tag" style="background: #dcfce7; color: #047857;"><i class="fa-solid fa-user-lock"></i> Personal Account Database</span>
-                    <h2 class="section-title">My Submitted Reports (<span id="personal-username-label"></span>)</h2>
-                    <p class="section-subtitle">Private database view showing only the AAR and Single Carpeta records uploaded under your registered account.</p>
+                    <span class="card-tag" style="background: #e0f2fe; color: #0369a1;">
+                        <i class="fa-brands fa-facebook"></i> BJMP Chaplaincy Service
+                    </span>
+                    <h2 class="section-title" style="margin-top: 0.35rem;">Featured Advisories &amp; Updates</h2>
+                    <p class="section-subtitle">Official pastoral announcements, spiritual formations, and regional updates.</p>
                 </div>
-                <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
-                    <input type="text" id="personal-search-input" class="form-input" placeholder="Filter my records..." style="width: 220px; border-radius: 9999px; padding: 0.55rem 1rem; background: #ffffff;">
-                    <button type="button" onclick="exportPersonalAarCsv()" class="btn-secondary-light">
-                        <i class="fa-solid fa-file-csv" style="color: #059669;"></i> Export CSV
-                    </button>
-                </div>
+                <a href="https://www.facebook.com/bjmpchaplaincyservice" target="_blank" rel="noopener noreferrer" class="btn-secondary-light">
+                    Visit Official Page <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
             </div>
 
-            <div class="table-card">
-                <h3 class="card-title" style="color: #0284c7; margin-bottom: 1rem;">My After Activity Reports (AAR)</h3>
-                <div class="table-wrap" style="margin-bottom: 2rem;">
-                    <table class="editorial-table">
-                        <thead>
-                            <tr>
-                                <th>Date Conducted</th>
-                                <th>Jail Unit</th>
-                                <th>Rank &amp; Full Name</th>
-                                <th>Values Focus</th>
-                                <th>Subject</th>
-                                <th>Attachment</th>
-                            </tr>
-                        </thead>
-                        <tbody id="personal-aar-body">
-                            <tr><td colspan="6" style="text-align: center; padding: 1.5rem;">Loading your AAR records...</td></tr>
-                        </tbody>
-                    </table>
+            <div class="fb-masonry-stream">
+                <div class="fb-stream-embed">
+                    <iframe src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2FBJMPCARCHAPLAINCY%2Fposts%2Fpfbid02YeBG6KB8M2vj3oR6bGmyHxeuz1fsmYXkHxdFgUvBWKtUGUxvz15SxxVyrB8ftPDyl&show_text=true&width=500" width="500" height="736" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
                 </div>
 
-                <h3 class="card-title" style="color: #059669; margin-bottom: 1rem;">My Single Carpeta Submissions</h3>
-                <div class="table-wrap">
-                    <table class="editorial-table">
-                        <thead>
-                            <tr>
-                                <th>Date Submitted</th>
-                                <th>Jail Unit</th>
-                                <th>Weekly Covered</th>
-                                <th>Population</th>
-                                <th>Encoded This Week</th>
-                                <th>Remaining PDL</th>
-                            </tr>
-                        </thead>
-                        <tbody id="personal-sc-body">
-                            <tr><td colspan="6" style="text-align: center; padding: 1.5rem;">Loading your Single Carpeta records...</td></tr>
-                        </tbody>
-                    </table>
+                <div class="fb-stream-embed">
+                    <iframe src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fbjmpchaplaincyservice%2Fposts%2Fpfbid036EBG5JVbawqjtufRqcMLfUThJfmKjHb35XSC62tqmJJXETZY4rrj2MYHJXBMhTuhl&show_text=true&width=500" width="500" height="250" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
+                </div>
+
+                <div class="fb-stream-embed">
+                    <iframe src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fbjmpchaplaincyservice%2Fposts%2Fpfbid02gGok2xknsKjppR63ocLJNmVCs96E8DthD5FZirs6i1pKvinnykdrszJHZypJRAsdl&show_text=true&width=500" width="500" height="250" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
+                </div>
+
+                <div class="fb-stream-embed">
+                    <iframe src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fbjmpchaplaincyservice%2Fposts%2Fpfbid02AV6wVzVHuDhDZPW1QgEYnheCLgEQMRVR93qGWiXvF9eyWrgkqDvFHQDeW1S8HcmEl&show_text=true&width=500" width="500" height="574" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
+                </div>
+
+                <div class="fb-stream-embed">
+                    <iframe src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fbjmpchaplaincyservice%2Fposts%2Fpfbid034SeTBB1FVTs6TYnNpFXFH334ZaryaMxCTJKq1rM2DY7ddyTBsgK2jVUojGjYsCbcl&show_text=true&width=500" width="500" height="574" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
                 </div>
             </div>
         </div>
     </section>
+
+    <!-- =====================================================
+         3RD LAYER: ORGANIZATIONAL CHART (6 MEMBERS + CLICK-TO-ENLARGE)
+         ===================================================== -->
+    <section id="org-chart" class="org-chart-section" aria-label="Regional Chaplaincy Section Organizational Chart">
+        <div class="section-container">
+            <div class="section-header" style="text-align: center; max-width: 720px; margin: 0 auto;">
+                <span class="card-tag" style="background: #fef3c7; color: #b45309;">
+                    <i class="fa-solid fa-sitemap"></i> Command &amp; Pastoral Structure
+                </span>
+                <h2 class="section-title">Regional Chaplaincy Section Organizational Chart</h2>
+                <p class="section-subtitle">Click any personnel portrait to enlarge and view their role; click again to return to chart view.</p>
+            </div>
+
+            <div class="org-tree-wrapper">
+                <!-- TIER 1: SECTION CHIEF (1 Member) -->
+                <div class="org-tier">
+                    <article class="org-member-card chief-card"
+                             data-name="JSINSP REV. FR. JUAN DELA CRUZ"
+                             data-role="Chief, Regional Chaplaincy Section"
+                             data-badge="Regional Section Chief"
+                             data-img="org-1.jpg"
+                             data-bio="Leads spiritual transformation programs, interfaith pastoral care, and Values Focus directives across all 34 BJMP-NCR jail facilities."
+                             onclick="enlargeOrgMember(this)">
+                        <div class="org-avatar-ring">
+                            <img src="org-1.jpg" alt="Chief, Regional Chaplaincy Section" onerror="this.src='rcs.png'">
+                        </div>
+                        <span class="org-role-pill">Section Chief</span>
+                        <h3 class="org-member-name">JSINSP REV. FR. JUAN DELA CRUZ</h3>
+                        <p class="org-member-designation">Chief, Regional Chaplaincy Section (NCR)</p>
+                        <span class="org-enlarge-hint"><i class="fa-solid fa-magnifying-glass-plus"></i> Click to enlarge</span>
+                    </article>
+                </div>
+
+                <!-- Connector Tier 1 -> Tier 2 -->
+                <div class="org-connector-stem"></div>
+                <div class="org-connector-bar-2"></div>
+                <div class="org-branch-drops two">
+                    <span></span>
+                    <span></span>
+                </div>
+
+                <!-- TIER 2: DEPUTY & PASTORAL COORDINATORS (2 Members) -->
+                <div class="org-tier">
+                    <article class="org-member-card"
+                             data-name="SINSP PASTOR RICARDO SANTOS"
+                             data-role="Assistant Chief / Interfaith Coordinator"
+                             data-badge="Assistant Section Chief"
+                             data-img="org-2.jpg"
+                             data-bio="Supervises ecumenical chaplaincy services, moral recovery formations, and religious volunteer accreditation across NCR units."
+                             onclick="enlargeOrgMember(this)">
+                        <div class="org-avatar-ring">
+                            <img src="org-2.jpg" alt="Assistant Chief" onerror="this.src='rcs.png'">
+                        </div>
+                        <span class="org-role-pill">Assistant Chief</span>
+                        <h3 class="org-member-name">SINSP PASTOR RICARDO SANTOS</h3>
+                        <p class="org-member-designation">Assistant Chief &amp; Interfaith Coordinator</p>
+                        <span class="org-enlarge-hint"><i class="fa-solid fa-magnifying-glass-plus"></i> Click to enlarge</span>
+                    </article>
+
+                    <article class="org-member-card"
+                             data-name="SJO4 MARIA CLARA REYES"
+                             data-role="Senior Chaplaincy Action PNCO"
+                             data-badge="Action PNCO"
+                             data-img="org-3.jpg"
+                             data-bio="Oversees regional Values Focus compliance tracking, Memorandum Circular dissemination, and inter-unit pastoral schedules."
+                             onclick="enlargeOrgMember(this)">
+                        <div class="org-avatar-ring">
+                            <img src="org-3.jpg" alt="Senior Chaplaincy Action PNCO" onerror="this.src='rcs.png'">
+                        </div>
+                        <span class="org-role-pill">Senior Action PNCO</span>
+                        <h3 class="org-member-name">SJO4 MARIA CLARA REYES</h3>
+                        <p class="org-member-designation">Senior Chaplaincy Action &amp; Operations PNCO</p>
+                        <span class="org-enlarge-hint"><i class="fa-solid fa-magnifying-glass-plus"></i> Click to enlarge</span>
+                    </article>
+                </div>
+
+                <!-- Connector Tier 2 -> Tier 3 -->
+                <div class="org-connector-stem"></div>
+                <div class="org-connector-bar-3"></div>
+                <div class="org-branch-drops three">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+                <!-- TIER 3: SECTION STAFF & COMPLIANCE SPECIALISTS (3 Members) -->
+                <div class="org-tier">
+                    <article class="org-member-card"
+                             data-name="SJO2 MARK ANTHONY BAUTISTA"
+                             data-role="After Activity Report (AAR) Coordinator"
+                             data-badge="AAR &amp; Reporting"
+                             data-img="org-4.jpg"
+                             data-bio="Consolidates weekly Values Focus After Activity Reports and validates unit-level spiritual formation submissions."
+                             onclick="enlargeOrgMember(this)">
+                        <div class="org-avatar-ring">
+                            <img src="org-4.jpg" alt="AAR Coordinator" onerror="this.src='rcs.png'">
+                        </div>
+                        <span class="org-role-pill">AAR Coordinator</span>
+                        <h3 class="org-member-name">SJO2 MARK ANTHONY BAUTISTA</h3>
+                        <p class="org-member-designation">Weekly AAR &amp; Values Focus Monitoring</p>
+                        <span class="org-enlarge-hint"><i class="fa-solid fa-magnifying-glass-plus"></i> Click to enlarge</span>
+                    </article>
+
+                    <article class="org-member-card"
+                             data-name="JO2 ANGELA MAE VILLANUEVA"
+                             data-role="Single Carpeta &amp; Compliance Kit Focal"
+                             data-badge="Compliance Kit"
+                             data-img="org-5.jpg"
+                             data-bio="Manages weekly Single Carpeta PDL compliance records, periodic audit kits, and warden-signed documentation."
+                             onclick="enlargeOrgMember(this)">
+                        <div class="org-avatar-ring">
+                            <img src="org-5.jpg" alt="Compliance Kit Focal" onerror="this.src='rcs.png'">
+                        </div>
+                        <span class="org-role-pill">Compliance Focal</span>
+                        <h3 class="org-member-name">JO2 ANGELA MAE VILLANUEVA</h3>
+                        <p class="org-member-designation">Single Carpeta &amp; Compliance Kit Specialist</p>
+                        <span class="org-enlarge-hint"><i class="fa-solid fa-magnifying-glass-plus"></i> Click to enlarge</span>
+                    </article>
+
+                    <article class="org-member-card"
+                             data-name="JO1 ANDREW AGAGON ANIWER"
+                             data-role="RCS Digital Portal &amp; Records Administrator"
+                             data-badge="Admin &amp; IT Support"
+                             data-img="org-6.jpg"
+                             data-bio="Administers the BJMP-NCR Regional Chaplaincy Command Portal, policy repository, and digital reporting systems."
+                             onclick="enlargeOrgMember(this)">
+                        <div class="org-avatar-ring">
+                            <img src="org-6.jpg" alt="Portal &amp; Records Administrator" onerror="this.src='rcs.png'">
+                        </div>
+                        <span class="org-role-pill">Admin &amp; Portal</span>
+                        <h3 class="org-member-name">JO1 ANDREW AGAGON ANIWER</h3>
+                        <p class="org-member-designation">RCS Command Portal &amp; Records Support</p>
+                        <span class="org-enlarge-hint"><i class="fa-solid fa-magnifying-glass-plus"></i> Click to enlarge</span>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ENLARGED PERSONNEL LIGHTBOX MODAL (Click anywhere to shrink back) -->
+    <div class="org-lightbox-backdrop" id="org-lightbox" onclick="shrinkOrgMember()">
+        <div class="org-enlarged-card" role="dialog" aria-modal="true" aria-labelledby="enlarged-member-name">
+            <div class="org-enlarged-avatar">
+                <img src="rcs.png" alt="Enlarged Personnel Portrait" id="enlarged-member-img" onerror="this.src='rcs.png'">
+            </div>
+            <span class="org-role-pill" id="enlarged-member-badge">Section Personnel</span>
+            <h3 class="org-enlarged-name" id="enlarged-member-name">Personnel Name</h3>
+            <div class="org-enlarged-role" id="enlarged-member-role">Designation</div>
+            <p class="org-enlarged-bio" id="enlarged-member-bio">Duties and responsibilities within the Regional Chaplaincy Section.</p>
+            <span class="org-shrink-pill">
+                <i class="fa-solid fa-compress"></i> Click anywhere to return to small size
+            </span>
+        </div>
+    </div>
 
     <!-- CORE PORTALS & MANDATES -->
-    <section id="portals" class="editorial-section blue-tint">
+    <section id="portals" class="editorial-section blue-tint" style="position: relative; z-index: 2;">
         <div class="section-container">
             <div class="section-header">
                 <span class="card-tag">Regional Operations</span>
@@ -242,7 +511,7 @@
                     </div>
                     <div>
                         <a href="memorandum-circular.html" class="btn-primary-gradient">
-                            Browse Circulars <i class="fa-solid fa-arrow-right"></i>
+                            Browse Full Archive <i class="fa-solid fa-arrow-right"></i>
                         </a>
                     </div>
                 </div>
@@ -250,28 +519,49 @@
         </div>
     </section>
 
-    <!-- LATEST MEMORANDUM CIRCULARS FEED -->
-    <section id="memorandum-circular" class="editorial-section">
+    <!-- MEMORANDUM CIRCULARS ALWAYS-VISIBLE TABLE -->
+    <section id="memorandum-circular" class="editorial-section" style="position: relative; z-index: 2;">
         <div class="section-container">
             <div class="section-header" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem;">
                 <div>
-                    <span class="card-tag" style="background: #fef3c7; color: #b45309;">Live Policy Feed</span>
-                    <h2 class="section-title">Latest Memorandum Circulars</h2>
-                    <p class="section-subtitle">Recent official BJMP directives synced directly from the regional repository.</p>
+                    <span class="card-tag" style="background: #fef3c7; color: #b45309;">Live Policy Repository</span>
+                    <h2 class="section-title">Memorandum Circulars Registry</h2>
+                    <p class="section-subtitle">Official BJMP directives synced directly from the regional repository.</p>
                 </div>
                 <a href="memorandum-circular.html" class="btn-secondary-light">Browse Full Archive →</a>
             </div>
 
-            <div id="latest-mc-feed" class="cards-3-grid">
-                <div class="editorial-card" style="grid-column: 1 / -1; text-align: center; color: #64748b;">
-                    Loading latest Memorandum Circulars...
+            <div id="mc-partial-table-container" class="mc-partial-table-box">
+                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                    <div>
+                        <span class="card-tag" style="background: #e0f2fe; color: #0369a1; margin-bottom: 0.25rem;">Policy Issuances</span>
+                        <h3 class="card-title" style="margin: 0; color: #0f294a;">Recent Memorandum Circulars</h3>
+                    </div>
+                    <input type="text" id="mc-partial-search" class="form-input" placeholder="Filter circular or year..." style="width: 240px; border-radius: 9999px; padding: 0.45rem 1rem;">
+                </div>
+
+                <div class="table-wrap">
+                    <table class="editorial-table">
+                        <thead>
+                            <tr>
+                                <th>Document No.</th>
+                                <th>Date Issued</th>
+                                <th>Year</th>
+                                <th>Subject / Policy Title</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="mc-partial-table-body">
+                            <tr><td colspan="5" style="text-align: center; padding: 1.5rem; color: #64748b;">Loading Memorandum Circular records...</td></tr>
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- CONTACT SECTION -->
-    <section id="contact" class="editorial-section blue-tint">
+    <section id="contact" class="editorial-section blue-tint" style="position: relative; z-index: 2;">
         <div class="section-container">
             <div class="section-header">
                 <span class="card-tag">Regional Helpdesk</span>
@@ -325,13 +615,14 @@
         </div>
     </section>
 
-    <footer class="editorial-footer">
+    <footer class="editorial-footer" style="position: relative; z-index: 2;">
         <div class="footer-inner">
             <p>&copy; 2026 BJMP Regional Chaplaincy Section. All rights reserved.</p>
             <div class="footer-links">
                 <a href="#home">Back to Top</a>
+                <a href="#org-chart">Organizational Chart</a>
                 <a href="compliancekit.html" onclick="return requireAuth(event, 'compliancekit.html')">Compliance Kit</a>
-                <a href="memorandum-circular.html">Memorandum Circulars</a>
+                <a href="#memorandum-circular" onclick="openMcPartialTable(event)">Memorandum Circulars</a>
                 <a href="Report.html" onclick="return requireAuth(event, 'Report.html')">AAR Portal</a>
             </div>
         </div>
@@ -339,139 +630,411 @@
 
     <script>
         /* =========================================================
-           1. ORBITING BLUE & GOLD VORTEX PARTICLES AROUND SOLID LOGO
+           1. ORGANIZATIONAL CHART CLICK-TO-ENLARGE & SHRINK HANDLER
            ========================================================= */
-        const canvas = document.getElementById('rcs-particle-canvas');
-        const ctx = canvas.getContext('2d');
-        const scrollTrack = document.getElementById('home');
-        const emblemEl = document.getElementById('solid-emblem');
+        const orgLightbox = document.getElementById('org-lightbox');
+        const enlargedImg = document.getElementById('enlarged-member-img');
+        const enlargedBadge = document.getElementById('enlarged-member-badge');
+        const enlargedName = document.getElementById('enlarged-member-name');
+        const enlargedRole = document.getElementById('enlarged-member-role');
+        const enlargedBio = document.getElementById('enlarged-member-bio');
 
-        let orbitParticles = [];
-        let scrollProgress = 0;
-        let mouse = { x: -9999, y: -9999 };
-        let animTime = 0;
-
-        const palette = ['#0284c7', '#1d4ed8', '#38bdf8', '#d97706', '#f59e0b'];
-
-        function initOrbitParticles() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-            orbitParticles = [];
-            const count = 260;
-
-            for (let i = 0; i < count; i++) {
-                orbitParticles.push({
-                    angle: (i / count) * Math.PI * 2 + Math.random() * 0.4,
-                    radiusOffset: 18 + Math.random() * 145,
-                    speed: (0.004 + Math.random() * 0.008) * (i % 2 === 0 ? 1 : -0.6),
-                    size: 1.8 + Math.random() * 2.4,
-                    color: palette[i % palette.length],
-                    waveSeed: Math.random() * Math.PI * 2,
-                    prevX: 0,
-                    prevY: 0,
-                    initialized: false
-                });
-            }
+        function enlargeOrgMember(cardEl) {
+            if (!orgLightbox || !cardEl) return;
+            enlargedImg.src = cardEl.dataset.img || 'rcs.png';
+            enlargedBadge.textContent = cardEl.dataset.badge || 'Section Personnel';
+            enlargedName.textContent = cardEl.dataset.name || '';
+            enlargedRole.textContent = cardEl.dataset.role || '';
+            enlargedBio.textContent = cardEl.dataset.bio || '';
+            orgLightbox.classList.add('open');
         }
 
-        function animateVortex() {
-            animTime += 0.025;
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-            // Locate the solid emblem center dynamically
-            const rect = emblemEl.getBoundingClientRect();
-            const cx = rect.left + rect.width / 2;
-            const cy = rect.top + rect.height / 2;
-            const baseRadius = rect.width * 0.52;
-
-            // Scroll expands the orbiting strands into a wide swirling vortex
-            const vortexExpand = Math.sin(scrollProgress * Math.PI); // peaks at mid-scroll
-
-            for (let i = 0; i < orbitParticles.length; i++) {
-                const p = orbitParticles[i];
-                p.angle += p.speed * (1 + vortexExpand * 2.4);
-
-                const wave = Math.sin(animTime * 1.4 + p.waveSeed) * (10 + vortexExpand * 24);
-                const r = baseRadius + p.radiusOffset * (0.35 + vortexExpand * 1.15) + wave;
-
-                let tx = cx + Math.cos(p.angle) * r;
-                let ty = cy + Math.sin(p.angle) * r * (0.92 - vortexExpand * 0.12);
-
-                // Subtle cursor interaction
-                const dx = tx - mouse.x;
-                const dy = ty - mouse.y;
-                const dist = Math.hypot(dx, dy);
-                if (dist < 95 && dist > 0) {
-                    const push = ((95 - dist) / 95) * 22;
-                    tx += (dx / dist) * push;
-                    ty += (dy / dist) * push;
-                }
-
-                if (!p.initialized) {
-                    p.prevX = tx;
-                    p.prevY = ty;
-                    p.initialized = true;
-                }
-
-                // Glowing strand trail
-                ctx.beginPath();
-                ctx.moveTo(p.prevX, p.prevY);
-                ctx.lineTo(tx, ty);
-                ctx.strokeStyle = p.color;
-                ctx.globalAlpha = 0.25 + vortexExpand * 0.45;
-                ctx.lineWidth = p.size;
-                ctx.stroke();
-
-                // Particle node
-                ctx.globalAlpha = 0.75;
-                ctx.fillStyle = p.color;
-                ctx.beginPath();
-                ctx.arc(tx, ty, p.size, 0, Math.PI * 2);
-                ctx.fill();
-
-                p.prevX = tx;
-                p.prevY = ty;
-            }
-
-            ctx.globalAlpha = 1;
-            requestAnimationFrame(animateVortex);
+        function shrinkOrgMember() {
+            if (!orgLightbox) return;
+            orgLightbox.classList.remove('open');
         }
 
-        window.addEventListener('scroll', () => {
-            const rect = scrollTrack.getBoundingClientRect();
-            const maxScroll = rect.height - window.innerHeight;
-            const raw = Math.min(Math.max(-rect.top / maxScroll, 0), 1);
-            scrollProgress = raw;
-
-            // Gentle scale pulse on solid emblem while scrolling
-            const scale = 1 + Math.sin(raw * Math.PI) * 0.06;
-            emblemEl.style.transform = `scale(${scale.toFixed(3)})`;
-
-            const stageIdx = raw < 0.34 ? 0 : raw < 0.68 ? 1 : 2;
-            for (let s = 0; s < 3; s++) {
-                document.getElementById(`stage-${s}`).classList.toggle('active', s === stageIdx);
-                document.getElementById(`dot-${s}`).classList.toggle('active', s === stageIdx);
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && orgLightbox?.classList.contains('open')) {
+                shrinkOrgMember();
             }
         });
-
-        window.addEventListener('mousemove', (e) => {
-            mouse.x = e.clientX;
-            mouse.y = e.clientY;
-        });
-
-        window.addEventListener('resize', initOrbitParticles);
-        initOrbitParticles();
-        animateVortex();
 
         /* =========================================================
-           2. SUPABASE AUTH, PERSONAL RECORDS & PORTAL DATA
+           2. 3-STAGE SNAKE ORBIT + HEADER LOGO VORTEX RETURN
+           ========================================================= */
+        const canvas = document.getElementById('rcs-snake-canvas');
+        const ctx = canvas.getContext('2d');
+        const scrollTrack = document.getElementById('home');
+        const emblemHub = document.getElementById('emblem-hub');
+        const headerBrandImg = document.getElementById('header-brand-img');
+        const logoBjmp = document.getElementById('logo-bjmp');
+        const logoRcs = document.getElementById('logo-rcs');
+        const stageCaption = document.getElementById('choreo-stage-caption');
+        const introTimerPill = document.getElementById('intro-timer-pill');
+        const introTimerText = document.getElementById('intro-timer-text');
+        const scrollCueText = document.getElementById('scroll-cue-text');
+
+        // Unified controller for in-place floating tables (cmd, rep, mc)
+        const drawers = {
+            cmd: { btn: document.getElementById('s2-node-cmd'), box: document.getElementById('cmd-inline-table-box') },
+            rep: { btn: document.getElementById('s3-node-rep'), box: document.getElementById('rep-inline-table-box') },
+            mc:  { btn: document.getElementById('s3-node-mc'),  box: document.getElementById('mc-inline-table-box') }
+        };
+        let activeDrawerKey = null;
+
+        function toggleInlineDrawer(key, event) {
+            if (event) event.preventDefault();
+            const willOpen = activeDrawerKey !== key;
+            closeAllInlineDrawers();
+            if (willOpen && drawers[key]) {
+                activeDrawerKey = key;
+                drawers[key].box.classList.add('visible');
+                drawers[key].btn.classList.add('is-open');
+            }
+        }
+
+        function closeAllInlineDrawers() {
+            activeDrawerKey = null;
+            Object.values(drawers).forEach(d => {
+                if (d.box) d.box.classList.remove('visible');
+                if (d.btn) d.btn.classList.remove('is-open');
+            });
+        }
+
+        const stage2Nodes = [
+            document.getElementById('s2-node-aar'),
+            document.getElementById('s2-node-kit'),
+            document.getElementById('s2-node-cmd')
+        ];
+        const stage3Nodes = [
+            document.getElementById('s3-node-rep'),
+            document.getElementById('s3-node-mc'),
+            document.getElementById('s3-node-con')
+        ];
+
+        const INTRO_DELAY_MS = 5000;
+        let pageStartTime = performance.now();
+        let introCompleted = false;
+
+        let targetProgress = 0;
+        let currentProgress = 0;
+        let animTime = 0;
+        let isHeroVisible = true;
+        let stage3SnakeBurst = 0;
+        let wasStage3 = false;
+
+        const snakes = [
+            { angle: 0, speed: 0.042, length: 2.3, radiusMult: 1.12, width: 4.2, color: '#38bdf8', headColor: '#ffffff', phase: 0 },
+            { angle: Math.PI, speed: 0.042, length: 2.3, radiusMult: 1.12, width: 4.2, color: '#fbbf24', headColor: '#fef08a', phase: Math.PI },
+            { angle: Math.PI * 0.5, speed: -0.032, length: 1.8, radiusMult: 1.32, width: 2.8, color: '#0284c7', headColor: '#bae6fd', phase: 1.4 },
+            { angle: Math.PI * 1.5, speed: -0.032, length: 1.8, radiusMult: 1.32, width: 2.8, color: '#f59e0b', headColor: '#fde68a', phase: 3.1 }
+        ];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function skipIntroDelay() {
+            introCompleted = true;
+            introTimerPill.classList.add('hidden');
+            if (window.scrollY < 40) {
+                window.scrollTo({ top: window.innerHeight * 0.85, behavior: 'smooth' });
+            }
+        }
+
+        function updateScrollTarget() {
+            const rect = scrollTrack.getBoundingClientRect();
+            const maxScroll = rect.height - window.innerHeight;
+            isHeroVisible = rect.bottom > 0;
+
+            if (maxScroll <= 0) return;
+            targetProgress = Math.min(Math.max(-rect.top / maxScroll, 0), 1);
+
+            if (targetProgress > 0.03 && !introCompleted) {
+                introCompleted = true;
+                introTimerPill.classList.add('hidden');
+            }
+        }
+        window.addEventListener('scroll', updateScrollTarget, { passive: true });
+
+        function drawConcentricFloorRipples(cx, floorY, baseRx, expansion) {
+            const ringCount = 6;
+            ctx.save();
+            for (let i = 0; i < ringCount; i++) {
+                const waveOffset = ((animTime * 0.35 + i / ringCount) % 1);
+                const rx = baseRx * (0.65 + waveOffset * 2.1 + expansion * 0.45);
+                const ry = rx * 0.24;
+                const alpha = (1 - waveOffset) * 0.38;
+
+                ctx.beginPath();
+                ctx.ellipse(cx, floorY, rx, ry, 0, 0, Math.PI * 2);
+                ctx.strokeStyle = i % 2 === 0
+                    ? `rgba(56, 189, 248, ${alpha.toFixed(3)})`
+                    : `rgba(251, 191, 36, ${(alpha * 0.75).toFixed(3)})`;
+                ctx.lineWidth = 2.0 - waveOffset * 1.1;
+                ctx.stroke();
+            }
+            ctx.restore();
+        }
+
+        function drawSnakeOrbit(cx, cy, baseRadius, intensity, alphaScale = 1.0, slitherAmp = 7) {
+            if (intensity <= 0.02 || alphaScale <= 0.01) return;
+
+            ctx.save();
+            ctx.lineCap = 'round';
+
+            for (let s = 0; s < snakes.length; s++) {
+                const sn = snakes[s];
+                sn.angle += sn.speed * (0.75 + intensity * 0.85);
+
+                const segments = 28;
+                const orbitR = baseRadius * sn.radiusMult;
+
+                for (let i = 0; i < segments; i++) {
+                    const t1 = i / segments;
+                    const t2 = (i + 1) / segments;
+                    const a1 = sn.angle - sn.length * (1 - t1);
+                    const a2 = sn.angle - sn.length * (1 - t2);
+
+                    const slither1 = Math.sin(a1 * 4 + animTime * 3.2 + sn.phase) * slitherAmp * intensity;
+                    const slither2 = Math.sin(a2 * 4 + animTime * 3.2 + sn.phase) * slitherAmp * intensity;
+
+                    const r1 = orbitR + slither1;
+                    const r2 = orbitR + slither2;
+
+                    const x1 = cx + Math.cos(a1) * r1;
+                    const y1 = cy + Math.sin(a1) * r1 * 0.94;
+                    const x2 = cx + Math.cos(a2) * r2;
+                    const y2 = cy + Math.sin(a2) * r2 * 0.94;
+
+                    ctx.beginPath();
+                    ctx.moveTo(x1, y1);
+                    ctx.lineTo(x2, y2);
+                    ctx.strokeStyle = sn.color;
+                    ctx.globalAlpha = Math.pow(t1, 1.6) * 0.9 * intensity * alphaScale;
+                    ctx.lineWidth = Math.max(0.8, (sn.width * (baseRadius / 110)) * t1);
+                    ctx.stroke();
+                }
+
+                const headSlither = Math.sin(sn.angle * 4 + animTime * 3.2 + sn.phase) * slitherAmp * intensity;
+                const hx = cx + Math.cos(sn.angle) * (orbitR + headSlither);
+                const hy = cy + Math.sin(sn.angle) * (orbitR + headSlither) * 0.94;
+
+                ctx.globalAlpha = intensity * alphaScale;
+                ctx.fillStyle = sn.headColor;
+                ctx.beginPath();
+                ctx.arc(hx, hy, Math.max(1.5, sn.width * (baseRadius / 110) * 1.15), 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            ctx.restore();
+        }
+
+        function animateChoreography(nowMs) {
+            requestAnimationFrame(animateChoreography);
+
+            animTime += 0.025;
+            const elapsed = (nowMs || performance.now()) - pageStartTime;
+
+            if (!introCompleted) {
+                const remainingSec = Math.max(0, Math.ceil((INTRO_DELAY_MS - elapsed) / 1000));
+                if (elapsed >= INTRO_DELAY_MS) {
+                    introCompleted = true;
+                    introTimerPill.classList.add('hidden');
+                } else {
+                    introTimerText.textContent = `Orbiting BJMP Seal (${remainingSec}s)...`;
+                }
+            }
+
+            currentProgress += (targetProgress - currentProgress) * 0.085;
+
+            const isStage1 = currentProgress < 0.22;
+            const isStage2 = currentProgress >= 0.22 && currentProgress < 0.58;
+            const isStage3 = currentProgress >= 0.58;
+
+            if (!isStage2 && activeDrawerKey === 'cmd') {
+                closeAllInlineDrawers();
+            }
+            if (!isStage3 && (activeDrawerKey === 'rep' || activeDrawerKey === 'mc')) {
+                closeAllInlineDrawers();
+            }
+
+            if (isStage3 && !wasStage3) {
+                stage3SnakeBurst = 1.0;
+            }
+            wasStage3 = isStage3;
+            if (stage3SnakeBurst > 0) {
+                stage3SnakeBurst = Math.max(0, stage3SnakeBurst - 0.006);
+            }
+
+            document.getElementById('dot-0').classList.toggle('active', isStage1);
+            document.getElementById('dot-1').classList.toggle('active', isStage2);
+            document.getElementById('dot-2').classList.toggle('active', isStage3);
+
+            const morphT = Math.min(1, Math.max(0, (currentProgress - 0.50) / 0.18));
+            const pulse = 1 + Math.sin(currentProgress * Math.PI * 2) * 0.05;
+
+            logoBjmp.style.opacity = (1 - morphT).toFixed(3);
+            logoBjmp.style.transform = `scale(${((1 - morphT * 0.24) * pulse).toFixed(3)})`;
+
+            logoRcs.style.opacity = morphT.toFixed(3);
+            logoRcs.style.transform = `scale(${((0.76 + morphT * 0.24) * pulse).toFixed(3)})`;
+
+            stage2Nodes.forEach(node => node.classList.toggle('active', isStage2));
+            stage3Nodes.forEach(node => node.classList.toggle('active', isStage3));
+
+            if (isStage3) {
+                stageCaption.textContent = 'Regional Chaplaincy Section Seal Active — Click Submitted Reports or Memorandum Circular to view tables.';
+                scrollCueText.innerHTML = '<i class="fa-solid fa-angles-up"></i> RCS Seal Active • Scroll up to return to BJMP Seal';
+            } else if (isStage2) {
+                stageCaption.textContent = 'Click Chaplaincy Command Modules to open the portals table right beside it, or keep scrolling for RCS Seal.';
+                scrollCueText.innerHTML = '<i class="fa-solid fa-angles-down"></i> Scroll down to morph into RCS Seal';
+            } else {
+                stageCaption.textContent = introCompleted
+                    ? 'BJMP Seal Ready — Scroll down to reveal Command Modules, Featured Advisories, and Organizational Chart.'
+                    : 'Initializing Regional Command Seal... Watch the energy serpent orbit the BJMP Emblem.';
+                scrollCueText.innerHTML = '<i class="fa-solid fa-angles-down"></i> Scroll down to reveal Command Options';
+            }
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            if (isHeroVisible) {
+                const rect = emblemHub.getBoundingClientRect();
+                const cx = rect.left + rect.width / 2;
+                const cy = rect.top + rect.height / 2;
+                const baseRadius = rect.width * 0.48;
+
+                const glowGrad = ctx.createRadialGradient(cx, cy, baseRadius * 0.2, cx, cy, baseRadius * 2.1);
+                glowGrad.addColorStop(0, isStage3 ? 'rgba(251, 191, 36, 0.22)' : 'rgba(56, 189, 248, 0.24)');
+                glowGrad.addColorStop(0.55, 'rgba(2, 132, 199, 0.10)');
+                glowGrad.addColorStop(1, 'rgba(5, 10, 24, 0)');
+                ctx.fillStyle = glowGrad;
+                ctx.beginPath();
+                ctx.arc(cx, cy, baseRadius * 2.1, 0, Math.PI * 2);
+                ctx.fill();
+
+                const floorY = cy + rect.height * 0.46;
+                drawConcentricFloorRipples(cx, floorY, baseRadius * 1.15, currentProgress);
+
+                let snakeIntensity = 0.38;
+                if (isStage1) {
+                    snakeIntensity = 1.0;
+                } else if (isStage3) {
+                    snakeIntensity = Math.max(0.65, stage3SnakeBurst);
+                }
+
+                drawSnakeOrbit(cx, cy, baseRadius, snakeIntensity, 1.0, 7);
+            } else if (headerBrandImg) {
+                const hRect = headerBrandImg.getBoundingClientRect();
+                if (hRect.width > 0) {
+                    const hcx = hRect.left + hRect.width / 2;
+                    const hcy = hRect.top + hRect.height / 2;
+                    const hRadius = hRect.width * 0.54;
+                    drawSnakeOrbit(hcx, hcy, hRadius, 0.9, 0.92, 2.2);
+                }
+            }
+        }
+
+        updateScrollTarget();
+        requestAnimationFrame(animateChoreography);
+
+        /* =========================================================
+           3. MEMORANDUM CIRCULARS TABLES (IN-PLACE + ALWAYS-VISIBLE BOARD)
+           ========================================================= */
+        let cachedMcRecords = [];
+
+        function renderMcPartialTable(filterTerm = '') {
+            const tbody = document.getElementById('mc-partial-table-body');
+            if (!tbody) return;
+            const q = filterTerm.toLowerCase();
+
+            const filtered = cachedMcRecords.filter(mc =>
+                (mc.doc_no || '').toLowerCase().includes(q) ||
+                (mc.subject || '').toLowerCase().includes(q) ||
+                String(mc.year || '').includes(q) ||
+                (mc.date_issued || '').toLowerCase().includes(q)
+            ).slice(0, 10);
+
+            if (!filtered.length) {
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; padding: 1.5rem; color: #64748b;">No matching Memorandum Circular records found.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(mc => `
+                <tr>
+                    <td style="font-weight: 800; color: #b45309; white-space: nowrap;">${mc.doc_no || 'N/A'}</td>
+                    <td style="white-space: nowrap;">${mc.date_issued || 'N/A'}</td>
+                    <td><span class="card-tag" style="margin: 0; background: #fef3c7; color: #b45309;">${mc.year || ''}</span></td>
+                    <td style="font-weight: 600; color: #0f294a;">${mc.subject || 'N/A'}</td>
+                    <td>
+                        <a href="${mc.file_url}" target="_blank" rel="noopener noreferrer" class="btn-primary-gradient" style="padding: 0.35rem 0.9rem; font-size: 0.75rem; white-space: nowrap;">
+                            View PDF <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function renderInlineMcTable(filterTerm = '') {
+            const tbody = document.getElementById('inline-mc-table-body');
+            if (!tbody) return;
+            const q = filterTerm.toLowerCase();
+
+            const filtered = cachedMcRecords.filter(mc =>
+                (mc.doc_no || '').toLowerCase().includes(q) ||
+                (mc.subject || '').toLowerCase().includes(q) ||
+                String(mc.year || '').includes(q)
+            ).slice(0, 6);
+
+            if (!filtered.length) {
+                tbody.innerHTML = `<tr><td colspan="4" style="text-align: center; color: #94a3b8; padding: 0.75rem;">No Memorandum Circulars found.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(mc => `
+                <tr>
+                    <td style="font-weight: 700; color: #fbbf24; white-space: nowrap;">${mc.doc_no || 'N/A'}</td>
+                    <td style="font-size: 0.72rem;">${mc.year || ''}</td>
+                    <td style="max-width: 190px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${(mc.subject || '').replace(/"/g, '&quot;')}">${mc.subject || 'N/A'}</td>
+                    <td style="text-align: right;">
+                        <a href="${mc.file_url}" target="_blank" rel="noopener noreferrer" class="inline-table-btn">View</a>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        document.getElementById('inline-mc-search')?.addEventListener('input', (e) => {
+            renderInlineMcTable(e.target.value.trim());
+        });
+
+        function openMcPartialTable(event) {
+            if (event) event.preventDefault();
+            const container = document.getElementById('mc-partial-table-container');
+            const section = document.getElementById('memorandum-circular');
+
+            if (container) {
+                container.classList.add('highlighted');
+                setTimeout(() => container.classList.remove('highlighted'), 1800);
+            }
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        document.getElementById('mc-partial-search')?.addEventListener('input', (e) => {
+            renderMcPartialTable(e.target.value.trim());
+        });
+
+        /* =========================================================
+           4. SUPABASE AUTH & PORTAL TABLES
            ========================================================= */
         const SUPABASE_URL = 'https://ibdeplhebknhyidqywns.supabase.co';
         const SUPABASE_KEY = 'sb_publishable_158pAO69sV1qQ9kOgl7NTg_rKlU-V5F';
         const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-        let cachedPersonalAar = [];
-        let cachedPersonalSc = [];
 
         function isUserLoggedIn() {
             return sessionStorage.getItem('isLoggedIn') === 'true' && Boolean(sessionStorage.getItem('userId'));
@@ -495,7 +1058,6 @@
             if (!isUserLoggedIn()) return;
 
             const username = sessionStorage.getItem('username') || 'User';
-            const userId = sessionStorage.getItem('userId');
 
             document.getElementById('desktop-auth-area').innerHTML = `
                 <span style="color: #0369a1; background: #e0f2fe; border: 1px solid #bae6fd; padding: 0.38rem 0.9rem; border-radius: 9999px; font-size: 0.82rem; font-weight: 700;">
@@ -508,144 +1070,66 @@
                 <div style="text-align: center; color: #0369a1; font-weight: 700; margin-bottom: 0.5rem;">Signed in as ${username}</div>
                 <button type="button" onclick="logoutUser()" class="btn-primary-gradient" style="width: 100%; justify-content: center;">Logout</button>
             `;
-
-            document.getElementById('nav-my-records').style.display = 'inline-block';
-            document.getElementById('mobile-my-records').style.display = 'block';
-            document.getElementById('my-records').style.display = 'block';
-            document.getElementById('personal-username-label').textContent = username;
-
-            loadPersonalDatabase(userId, username);
         }
 
-        function renderPersonalTables(filterTerm = '') {
-            const q = filterTerm.toLowerCase();
-            const aarBody = document.getElementById('personal-aar-body');
-            const scBody = document.getElementById('personal-sc-body');
-
-            const filteredAar = cachedPersonalAar.filter(r =>
-                (r.jail_unit || '').toLowerCase().includes(q) ||
-                (r.activity_type || '').toLowerCase().includes(q) ||
-                (r.sender_name || '').toLowerCase().includes(q) ||
-                (r.activity_date || '').includes(q)
-            );
-
-            if (!filteredAar.length) {
-                aarBody.innerHTML = `<tr><td colspan="6" style="text-align: center; padding: 1.5rem; color: #64748b;">No After Activity Reports found under your account.</td></tr>`;
-            } else {
-                aarBody.innerHTML = filteredAar.map(r => `
-                    <tr>
-                        <td>${r.activity_date || 'N/A'}</td>
-                        <td style="font-weight: 700; color: #0284c7;">${r.jail_unit || 'N/A'}</td>
-                        <td>${r.fullname_rank || 'N/A'}</td>
-                        <td>${r.activity_type || 'N/A'}</td>
-                        <td>${r.sender_name || 'N/A'}</td>
-                        <td>${r.file_url ? `<a href="${r.file_url}" target="_blank" class="btn-primary-gradient" style="padding: 0.32rem 0.85rem; font-size: 0.75rem;">View</a>` : 'None'}</td>
-                    </tr>
-                `).join('');
-            }
-
-            const filteredSc = cachedPersonalSc.filter(s =>
-                (s.jail_unit || '').toLowerCase().includes(q) ||
-                (s.weekly_covered || '').toLowerCase().includes(q) ||
-                (s.date_submitted || '').includes(q)
-            );
-
-            if (!filteredSc.length) {
-                scBody.innerHTML = `<tr><td colspan="6" style="text-align: center; padding: 1.5rem; color: #64748b;">No Single Carpeta records found under your account.</td></tr>`;
-            } else {
-                scBody.innerHTML = filteredSc.map(s => `
-                    <tr>
-                        <td>${s.date_submitted || 'N/A'}</td>
-                        <td style="font-weight: 700; color: #0284c7;">${s.jail_unit}</td>
-                        <td>${s.weekly_covered}</td>
-                        <td>${s.jail_population}</td>
-                        <td>${s.encoded_this_week}</td>
-                        <td style="color: #dc2626; font-weight: 800;">${s.remaining_pdl}</td>
-                    </tr>
-                `).join('');
-            }
-        }
-
-        async function loadPersonalDatabase(userId, username) {
-            const filterParts = [];
-            if (userId) filterParts.push(`user_id.eq.${userId}`);
-            if (username) filterParts.push(`submitted_by.eq."${username}"`);
-            const orFilter = filterParts.join(',');
-
+        // Populate Stage 3 In-Place "Submitted Reports" Table Drawer
+        (async () => {
+            const inlineRepBody = document.getElementById('inline-rep-table-body');
+            if (!inlineRepBody) return;
             try {
-                const [aarRes, scRes] = await Promise.all([
-                    supabaseClient.from('aar_submissions').select('*').or(orFilter).order('created_at', { ascending: false }),
-                    supabaseClient.from('single_carpeta_submissions').select('*').or(orFilter).order('created_at', { ascending: false })
-                ]);
-                cachedPersonalAar = aarRes.data || [];
-                cachedPersonalSc = scRes.data || [];
-                renderPersonalTables();
+                const { data, error } = await supabaseClient
+                    .from('aar_submissions')
+                    .select('activity_date, jail_unit, activity_type, file_url')
+                    .order('created_at', { ascending: false })
+                    .limit(6);
+
+                if (error || !data || !data.length) {
+                    inlineRepBody.innerHTML = `
+                        <tr>
+                            <td colspan="4" style="text-align: center; color: #94a3b8; padding: 0.75rem;">
+                                No recent public AAR submissions yet. Use the buttons below to submit.
+                            </td>
+                        </tr>`;
+                    return;
+                }
+
+                inlineRepBody.innerHTML = data.map(r => `
+                    <tr>
+                        <td style="white-space: nowrap; font-size: 0.72rem;">${r.activity_date || 'N/A'}</td>
+                        <td style="font-weight: 700; color: #ffffff;">${r.jail_unit || 'N/A'}</td>
+                        <td>${r.activity_type || 'Values Focus'}</td>
+                        <td style="text-align: right;">
+                            ${r.file_url
+                                ? `<a href="${r.file_url}" target="_blank" class="inline-table-btn">View</a>`
+                                : `<span style="color: #64748b; font-size: 0.7rem;">Filed</span>`}
+                        </td>
+                    </tr>
+                `).join('');
             } catch (err) {
-                console.error('Personal DB error:', err);
+                console.error('Inline reports error:', err);
             }
-        }
-
-        document.getElementById('personal-search-input')?.addEventListener('input', (e) => {
-            renderPersonalTables(e.target.value.trim());
-        });
-
-        function exportPersonalAarCsv() {
-            if (!cachedPersonalAar.length) {
-                alert('No AAR records available to export.');
-                return;
-            }
-            const headers = ['Date Conducted', 'Jail Unit', 'Rank & Full Name', 'Values Focus', 'Subject', 'Attachment URL'];
-            const rows = cachedPersonalAar.map(r => [
-                r.activity_date || '',
-                `"${(r.jail_unit || '').replace(/"/g, '""')}"`,
-                `"${(r.fullname_rank || '').replace(/"/g, '""')}"`,
-                `"${(r.activity_type || '').replace(/"/g, '""')}"`,
-                `"${(r.sender_name || '').replace(/"/g, '""')}"`,
-                r.file_url || ''
-            ].join(','));
-            const csv = [headers.join(','), ...rows].join('\n');
-            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `BJMP_RCS_My_AAR_${new Date().toISOString().slice(0, 10)}.csv`;
-            a.click();
-            URL.revokeObjectURL(url);
-        }
+        })();
 
         initUserSessionUI();
 
-        // Load Latest 3 Memorandum Circulars
+        // Load Latest Memorandum Circulars into Always-Visible Table & Stage 3 Drawer
         (async () => {
-            const feedEl = document.getElementById('latest-mc-feed');
             try {
                 const { data, error } = await supabaseClient
                     .from('memorandum_circulars')
                     .select('*')
                     .order('created_at', { ascending: false })
-                    .limit(3);
+                    .limit(15);
 
                 if (error || !data || !data.length) {
-                    feedEl.innerHTML = `<div class="editorial-card" style="grid-column: 1 / -1; text-align: center; color: #64748b;">No Memorandum Circulars published yet.</div>`;
+                    renderMcPartialTable();
+                    renderInlineMcTable();
                     return;
                 }
 
-                feedEl.innerHTML = data.map(mc => `
-                    <article class="editorial-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 1rem;">
-                        <div>
-                            <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
-                                <span class="card-tag" style="margin: 0; background: #fef3c7; color: #b45309;">${mc.doc_no}</span>
-                                <span style="font-size: 0.78rem; color: #64748b; font-weight: 700;">${mc.date_issued} ${mc.year}</span>
-                            </div>
-                            <h3 class="card-title" style="font-size: 1.02rem; line-height: 1.45;">${mc.subject}</h3>
-                        </div>
-                        <div style="padding-top: 0.85rem; border-top: 1px solid #f1f5f9; display: flex; justify-content: flex-end;">
-                            <a href="${mc.file_url}" target="_blank" rel="noopener noreferrer" class="btn-primary-gradient" style="padding: 0.45rem 1.1rem; font-size: 0.78rem;">
-                                View Policy <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                            </a>
-                        </div>
-                    </article>
-                `).join('');
+                cachedMcRecords = data;
+                renderMcPartialTable();
+                renderInlineMcTable();
             } catch (err) {
                 console.error('Feed load error:', err);
             }
